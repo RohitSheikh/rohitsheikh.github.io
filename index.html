@@ -73,10 +73,10 @@ h2{font-size:clamp(34px,4.8vw,60px);font-weight:900;letter-spacing:-.03em;line-h
 @keyframes blink{50%{opacity:0}}
 @keyframes fade{to{opacity:1}}
 .hstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:44px;max-width:none;opacity:0;animation:fade .8s .9s forwards}
-.hstats div{text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:18px;padding:20px 14px}
+.hstats div{text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:18px;padding:20px 10px}
 .hstats b{display:block;font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1}
 .hstats b.word{font-size:clamp(20px,2vw,27px);line-height:1.4;white-space:nowrap}
-.hstats span{display:block;font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.35}
+.hstats span{display:block;font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
 .cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);text-decoration:none}
 .cue i{width:22px;height:34px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
 .cue i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:3px;background:var(--acc);animation:wheel 1.6s infinite}
@@ -235,9 +235,9 @@ footer a{color:var(--light)}
  .rbi{grid-template-columns:1fr;padding:0 4px 26px 4px}
  .rbi img{width:100%;max-width:300px;height:240px}
  .cgrid{grid-template-columns:1fr}
- .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats div:last-child{grid-column:span 2}
+ .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats .wide{grid-column:span 2;order:9}
 }
-@media (max-width:1180px) and (min-width:981px){.skgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1180px) and (min-width:981px){.skgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.hstats span{font-size:12px}}
 @media (max-width:560px){.skgrid{grid-template-columns:1fr}}
 @media (hover:none){.peek{display:none}}
 @media (prefers-reduced-motion:reduce){
@@ -272,8 +272,8 @@ footer a{color:var(--light)}
   <div class="roles" aria-live="off"><span id="role"></span><span class="cur"></span></div>
   <div class="hstats">
     <div><b data-n="9" data-suf="+">9+</b><span>years in consumer tech &amp; fintech</span></div>
-    <div><b data-n="400" data-suf="+">400+</b><span>people led at Navi</span></div>
-    <div><b data-n="30" data-pre="$" data-suf="M">$30M</b><span>ARR built at Zomato, North East</span></div><div><b class="word">Best in Class</b><span>input metrics among tier 2 cities</span></div>
+    <div><b data-n="400" data-suf="+">400+</b><span>Telecollections team led at Navi</span></div>
+    <div><b data-n="30" data-pre="$" data-suf="M">$30M</b><span>ARR built at Zomato, North East</span></div><div class="wide"><b class="word">Best in Class</b><span>input metrics among tier 2 cities at CARS24, North East</span></div>
     <div><b class="word">Multiple</b><span>apps for daily use built and live</span></div>
   </div>
 </div>
