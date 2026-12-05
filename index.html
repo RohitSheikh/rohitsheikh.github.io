@@ -93,6 +93,8 @@ h2{font-size:clamp(38px,5.6vw,72px);font-weight:900;letter-spacing:-.035em;line-
 .orb{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
 .orb .o{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;background:radial-gradient(circle at 35% 30%,#3a1c7a,#170636 70%);border:1.5px solid rgba(220,203,255,.25);transition:transform .35s,box-shadow .35s,border-color .35s}
 .orb .o em{font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.orb .o img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#fff;display:block}
+.pc .co{display:flex;align-items:center;gap:10px}.pc .co img{width:30px;height:30px;border-radius:8px;object-fit:cover;background:#fff}
 .orb .d{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-align:center;line-height:1.4}
 .orb .d b{display:block;color:var(--light);font-weight:500}
 .orb:hover .o{transform:translateY(-4px)}
@@ -426,38 +428,38 @@ const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));watch();
 
 /* ---------- experience timeline ---------- */
 const JOBS=[
- {co:'Navi',ic:'N',col:'#7c4dff',role:'Growth Manager, Health Insurance',when:'May 2025 — Now',loc:'Bangalore',y:'2025',
-  pts:['Built the offline telesales team end to end: hiring, daily performance management and better lead allocation','Designed channel strategy and targeting from data cuts','Now leading growth strategy and app top-of-funnel'],
-  k:[[60,'~','%','Top-of-Funnel Growth'],[50,'~','%','More New Sales in 4 Months']]},
- {co:'Navi',ic:'N',col:'#7c4dff',role:'Head of Control Tower',when:'Oct 2024 — May 2025',loc:'Bangalore',y:'2024',
+ {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Business Manager, Navi General Insurance',when:'May 2025 — Now',loc:'Bangalore',y:'2025',
+  pts:['Built an AI sales bot from scratch for motor insurance, achieving a conversion rate of over 5%','Built the offline telesales team end to end: hiring, daily performance management and better lead allocation','Designed channel strategy and targeting from data cuts','Now leading growth strategy and app top-of-funnel'],
+  k:[[5,'','%+','AI Sales Bot Conversion'],[60,'~','%','Top-of-Funnel Growth'],[50,'~','%','More New Sales in 4 Months']]},
+ {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Head of Control Tower',when:'Oct 2024 — May 2025',loc:'Bangalore',y:'2024',
   pts:['Built the Control Tower team from 0 to 1 with live tracking across Collections, Video KYC, Customer Experience and Claims','Designed one review framework to catch problems early across teams','Ran weekly reviews of 60+ low-performing agencies; contactability rose 12%'],
   k:[[55,'','%','Agencies Improved Target Achievement'],[12,'+','%','Contactability'],[null,'0 → 1','','Team Built']]},
- {co:'Navi',ic:'N',col:'#7c4dff',role:'Program Manager, Collections',when:'Jan 2024 — Oct 2024',loc:'Bangalore',y:'2024',
+ {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Program Manager, Collections',when:'Jan 2024 — Oct 2024',loc:'Bangalore',y:'2024',
   pts:['Introduced performance and language based case allocation, cutting collection time by ~2.5 days','Led vendor onboarding and cost work; contactability up 14%','Built tools with product and tech that cut escalations and kept collections RBI-compliant'],
   k:[[20,'~','%','Vendor Cost Reduction'],[14,'+','%','Telecalling Contactability'],[2.5,'~',' days','Faster Collection Time']]},
- {co:'Navi',ic:'N',col:'#7c4dff',role:'Operations Manager, Collections',when:'Dec 2022 — Jan 2024',loc:'Bangalore',y:'2022',
+ {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Operations Manager, Collections',when:'Dec 2022 — Jan 2024',loc:'Bangalore',y:'2022',
   pts:['Led a ~400-member telecollections team; EMI collection efficiency up 32 basis points in 10 months','Redesigned agent tools and workflows with product and analytics; suspicious cases fell to near zero','Set up reviews, performance-based allocation and incentives for top performers','Recognised: Spearhead award (2024) and best ever EMI collection efficiency'],
   k:[[400,'~','','Member Team Led'],[32,'+',' bps','EMI Collection Efficiency'],[null,'Best Ever','','EMI Collection Efficiency']]},
- {co:'CARS24',ic:'C',col:'#3d5be0',role:'General Manager, Business',when:'May 2021 — Oct 2022',loc:'Gurgaon',y:'2021',
+ {logo:'cars24',co:'CARS24',ic:'C',col:'#3d5be0',role:'General Manager, Business',when:'May 2021 — Oct 2022',loc:'Gurgaon',y:'2021',
   pts:['As Business Head, North East: led a 45+ member team and took the regional P&L to break even','As GM, New Initiatives: grew revenue through partnerships and zero-cost channels in metro cities','Recognised for the best input metrics in the Tier 2 group for 6 months'],
   k:[[45,'','+','Member Team Led'],[null,'Break-even','','Regional P&L'],[3,'','%','Bottom-Line Growth in 4 Months']]},
- {co:'Dwelly',ic:'D',col:'#2f9e7a',role:'Co-founder and Head of Supply',when:'Nov 2019 — May 2021',loc:'Guwahati',y:'2019',
+ {logo:'dwelly',co:'Dwelly',ic:'D',col:'#2f9e7a',role:'Co-founder and Head of Supply',when:'Nov 2019 — May 2021',loc:'Guwahati',y:'2019',
   pts:['Co-founded a property management partner that maintained, managed and maximised returns on homes for their owners','Built supply and owner relationships from scratch'],
   k:[[110,'','','Homes Managed at Peak'],[null,'0 → 1','','Company Built']]},
- {co:'Zomato',ic:'Z',col:'#d0344f',role:'Cluster Business Head, North East',when:'Jul 2018 — Nov 2019',loc:'Guwahati',y:'2018',
+ {logo:'zomato',co:'Zomato',ic:'Z',col:'#d0344f',role:'Cluster Business Head, North East',when:'Jul 2018 — Nov 2019',loc:'Guwahati',y:'2018',
   pts:['Launched and scaled online ordering to 11 cities in the North East within a year','Led marketing, partnerships and sales strategy with a 70+ member team'],
   k:[[30,'$','M','ARR Revenue'],[11,'','','Cities Launched in 1 Year'],[70,'','+','Member Team Led']]}
 ];
 const kv=k=>k[0]===null?k[1]:k[1]+k[0]+k[2];
 const tin=$('#track .in');
-tin.insertAdjacentHTML('beforeend',JOBS.map((j,i)=>`<button class="orb" data-i="${i}" aria-label="${esc(j.co+', '+j.role)}"><span class="o"><em style="background:${j.col}">${j.ic}</em></span><span class="d"><b>${esc(j.co)}</b>${j.y}</span><span class="kp">${esc(kv(j.k[0]))}</span></button>`).join(''));
+tin.insertAdjacentHTML('beforeend',JOBS.map((j,i)=>`<button class="orb" data-i="${i}" aria-label="${esc(j.co+', '+j.role)}"><span class="o"><img src="assets/logos/${j.logo}.png" alt="${esc(j.co)} logo" width="58" height="58"></span><span class="d"><b>${esc(j.co)}</b>${j.y}</span><span class="kp">${esc(kv(j.k[0]))}</span></button>`).join(''));
 let cur=0,timer=null;
 function show(i,first){
   cur=(i+JOBS.length)%JOBS.length;const j=JOBS[cur];
   $$('.orb').forEach(o=>o.classList.toggle('on',+o.dataset.i===cur));
   const pc=$('#pc'),pm=$('#pm');
   const paint=()=>{
-    pc.innerHTML=`<div class="when">${esc(j.when)} | ${esc(j.loc)}</div><h3>${esc(j.role)}</h3><div class="co">${esc(j.co)}</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
+    pc.innerHTML=`<div class="when">${esc(j.when)} | ${esc(j.loc)}</div><h3>${esc(j.role)}</h3><div class="co"><img src="assets/logos/${j.logo}.png" alt="" width="30" height="30">${esc(j.co)}</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
     pm.innerHTML=`<div class="tag" style="color:#ece3ff">Key Numbers</div><div class="kn">${j.k.map((k,x)=>`<div class="kb" style="--d:${x*120}ms"><b ${k[0]===null?'':`data-n="${k[0]}" data-pre="${k[1]}" data-suf="${k[2]}"`}>${esc(kv(k))}</b><span>${esc(k[3])}</span></div>`).join('')}</div><div class="ctrl"><button id="prev" aria-label="Previous role">←</button><button id="next" aria-label="Next role">→</button><span>${String(cur+1).padStart(2,'0')} / ${String(JOBS.length).padStart(2,'0')}</span></div>`;
     pm.querySelectorAll('[data-n]').forEach(count);
     $('#prev').onclick=()=>{show(cur-1);stopAuto()};$('#next').onclick=()=>{show(cur+1);stopAuto()};
@@ -475,7 +477,7 @@ $('#experience').addEventListener('pointerenter',stopAuto);
 /* ---------- projects accordion ---------- */
 const P=[
 ['Health Policy Ka Sach','Money','health-policy-ka-sach/','Upload a health insurance policy and see the hidden catches in simple words.',
- 'Most people buy health insurance without reading the 40-page policy, and find the catches only when a claim is cut. Upload the policy PDF and the app reads it on your phone. It finds room-rent limits, co-pay, waiting periods, disease caps and exclusions. Each catch is explained in plain words and marked by how serious it is. It comes from my own work in health insurance at Navi.'],
+ 'Most people buy health insurance without reading the 40-page policy, and find the catches only when a claim is cut. Upload the policy PDF and the app reads it on your phone. It finds room-rent limits, co-pay, waiting periods, disease caps and exclusions. Each catch is explained in plain words and marked by how serious it is. It comes from my own work in insurance at Navi.'],
 ['Gold Bill Check','Money','gold-bill-check/','Check a gold jewellery bill: fair price, markup and old-gold value.',
  'Jewellery bills mix gold rate, making charges, wastage and GST, so overcharging is easy to hide. Enter the weight, purity and the numbers on your bill. The app works out what a fair price would be and shows any extra markup in rupees. It also tells you roughly what your old gold should fetch in exchange. I built it as my own idea, for a purchase almost every Indian family makes.'],
 ['Salary Slip Explained','Money','salary-slip-explained/','Every payslip deduction explained, plus tax you could save.',
