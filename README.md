@@ -2,7 +2,7 @@
 
 Small, private apps for everyday Indian life. Each app runs in the browser: no sign-in, no server, nothing uploaded.
 
-Live site: https://iamatifayub-hash.github.io
+Live site: https://iamatifayub-hash.github.io (profile of Atif Ayub, with all apps below it). Plain list of apps: https://iamatifayub-hash.github.io/apps/
 
 | App | Area | What it does |
 | --- | --- | --- |
