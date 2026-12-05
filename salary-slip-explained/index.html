@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary Slip Explained</title>
+<meta name="description" content="Every line of your payslip explained in simple words: PF, TDS, professional tax, HRA. Checks if the cuts look right and shows tax you could save.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.ln{padding:12px 0;border-top:1px solid var(--line)}
+.ln .t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.ln p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.flow{display:flex;height:22px;border-radius:8px;overflow:hidden;margin:12px 0 6px;font-size:12px;font-weight:700;color:#fff}
+.flow span{display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.save{background:var(--okbg);border-radius:16px;padding:14px 16px;margin-top:16px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Salary Slip Explained</h1>
+  <p class="lede">Type the numbers from your payslip, or paste its text. See what every cut means, whether it looks right, and how much tax you could still save.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>This month's payslip</h2>
+    <details style="margin-bottom:14px"><summary style="cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center">Paste payslip text to fill these in</summary><textarea id="paste" placeholder="Basic 40,000&#10;HRA 20,000&#10;Provident Fund 4,800 ..."></textarea><button id="fill" style="margin-top:8px">Fill from text</button><p class="hint" id="fmsg"></p></details>
+    <h3>Earnings</h3>
+    <div id="earn" class="two"></div>
+    <h3>Deductions</h3>
+    <div id="ded" class="two"></div>
+    <div class="f"><span class="lab">Tax regime you chose at work</span><div class="seg" id="reg"><button data-v="new">New regime</button><button data-v="old">Old regime</button></div></div>
+    <label class="chk"><input type="checkbox" id="renting"> I live on rent</label>
+    <div class="two" id="rentBox" hidden><div class="f"><label for="rent">Monthly rent</label><div class="unit"><input id="rent" type="number" inputmode="numeric" value="18000"><span>₹</span></div></div><label class="chk"><input type="checkbox" id="metro" checked> Delhi, Mumbai, Kolkata or Chennai</label></div>
+    <p class="hint">Sample numbers are filled in. Nothing leaves this device.</p>
+  </div>
+  <div class="card w sticky" aria-live="polite" id="out"></div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Salary Slip Explained, part of <a href="../">Pocket Apps</a>. Uses tax rules for FY 2025-26; a guide, not tax advice.</div></footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/tax.js"></script>
+<script>
+{
+const {$,esc,inr}=PA;
+const E=[['basic','Basic pay',40000,/basic/i],['hra','HRA',20000,/\bhra\b|house rent/i],['special','Special allowance',22000,/special/i],['other','Other allowances (LTA, conveyance)',3000,/lta|conveyance|other allow|transport/i]];
+const D=[['pf','Provident Fund (your share)',4800,/provident|\bepf\b|\bpf\b/i],['pt','Professional tax',200,/professional|\bp\.?\s?tax\b|\bpt\b/i],['tds','Income tax (TDS)',6500,/\btds\b|income tax/i],['ins','Other (insurance, food, loan)',0,/insurance|canteen|meal|loan|recovery|lwf/i]];
+const field=([id,l,v])=>`<div class="f"><label for="${id}">${l}</label><div class="unit"><input id="${id}" type="number" inputmode="numeric" min="0" value="${v}"><span>₹</span></div></div>`;
+$('#earn').innerHTML=E.map(field).join('');$('#ded').innerHTML=D.map(field).join('');
+let reg='new';PA.seg($('#reg'),reg,v=>{reg=v;draw()});
+const val=id=>Math.max(0,+$('#'+id).value||0);
+$('#renting').addEventListener('change',e=>{$('#rentBox').hidden=!e.target.checked;draw()});
+$('#fill').addEventListener('click',()=>{let n=0;const lines=$('#paste').value.split(/\n/);
+  for(const [id,,,re] of [...E,...D]){const l=lines.find(x=>re.test(x)&&/\d/.test(x));if(l){const m=l.replace(re,'').match(/(\d[\d,]*(\.\d+)?)/);if(m){$('#'+id).value=Math.round(+m[1].replace(/,/g,''));n++}}}
+  $('#fmsg').textContent=n?`Filled ${n} line${n>1?'s':''}. Check them below.`:'Could not find the usual lines. Type the numbers instead.';draw()});
+function draw(){
+  const b=val('basic'),h=val('hra'),sp=val('special'),ot=val('other'),pf=val('pf'),pt=val('pt'),tds=val('tds'),ins=val('ins');
+  const gross=b+h+sp+ot,dd=pf+pt+tds+ins,net=gross-dd;
+  const rent=$('#renting').checked?val('rent'):0;
+  const r=Tax.calc({salary:gross*12,basic:b*12,hra:h*12,rent:rent*12,metro:$('#metro').checked,c80:pf*12,pt:pt*12});
+  const yearTax=r[reg].tax,monthTax=yearTax/12,diff=tds-monthTax;
+  const pfExp=Math.min(b,15000)*.12,pfFull=b*.12;
+  const pfOk=Math.abs(pf-pfFull)<=50||Math.abs(pf-1800)<=50;
+  const lines=[
+   ['Basic pay',b,`The base of your salary. PF, HRA and gratuity are worked out from this. It is ${gross?Math.round(100*b/gross):0}% of your gross; 40 to 50% is common.`],
+   ['HRA',h,rent?`House Rent Allowance. Because you pay rent, about ${inr(r.old.hra/12)} a month of it can be tax-free in the old regime.`:'House Rent Allowance. Fully taxable unless you pay rent and pick the old regime.'],
+   ['Special allowance',sp,'A balancing amount to reach your total pay. Fully taxable.'],
+   ['Provident Fund',-pf,pfOk?`12% of basic goes to your PF, and your employer adds about the same. This is your savings, not a loss. It counts under 80C.`:`Usually 12% of basic (${inr(pfFull)}) or 12% of ₹15,000 (${inr(1800)}). Yours is ${inr(pf)}. Ask HR why if you did not choose a voluntary PF.`],
+   ['Professional tax',-pt,pt>300?'This looks high. Professional tax is at most ₹2,500 a year; most states cut ₹200 a month.':'A state tax on jobs, at most ₹2,500 a year. Some states, like Delhi, have none.'],
+   ['Income tax (TDS)',-tds,`Tax cut in advance on your yearly income. On this salary in the ${reg} regime, a full year's tax is about ${inr(yearTax)}, so about ${inr(monthTax)} a month. ${Math.abs(diff)<Math.max(300,monthTax*.1)?'Your TDS looks right.':diff>0?`Yours is ${inr(diff)} higher. You may get a refund, or HR may be catching up on earlier months.`:`Yours is ${inr(-diff)} lower. You may owe tax at year end; check your investment declaration.`}`],
+   ...(ins?[['Other deductions',-ins,'Insurance, meals, loan recovery or welfare fund. Ask HR for the breakup if you do not recognise it.']]:[])
+  ];
+  const c80left=Math.max(0,150000-pf*12),oldSave=r.old.tax<r.new.tax;
+  $('#out').innerHTML=`<span class="lab">Take-home this month</span><div class="big">${inr(net)}</div><p class="hint" style="margin:4px 0 0">Out of ${inr(gross)} gross. ${gross?Math.round(100*dd/gross):0}% is deducted.</p>
+    <div class="flow"><span style="flex:${net};background:var(--deep)">Take-home</span><span style="flex:${pf||0.0001};background:var(--mid)">PF</span><span style="flex:${tds||0.0001};background:var(--bad)">Tax</span><span style="flex:${pt+ins||0.0001};background:var(--soft)"></span></div>
+    ${lines.map(([t,v,p])=>`<div class="ln"><div class="t"><span>${t}</span><span>${v<0?'−':''}${inr(Math.abs(v))}</span></div><p>${esc(p)}</p></div>`).join('')}
+    <div class="save"><h3>Tax you could save</h3><ul class="clean">
+      <li>On this pay, the new regime costs ${inr(r.new.tax)} a year and the old regime ${inr(r.old.tax)} (with your PF${rent?' and rent':''} counted). ${oldSave?'The old regime is cheaper for you.':'The new regime is cheaper unless you add more deductions.'}</li>
+      ${reg==='old'||oldSave?`<li>80C has room for ${inr(c80left)} more this year (PPF, ELSS, life insurance, children's school fees).</li><li>NPS can save on another ₹50,000 under 80CCD(1B).</li><li>Health insurance for you and your parents counts under 80D.</li>`:`<li>Ask HR about employer NPS: it saves tax even in the new regime, up to 14% of basic.</li>`}
+      <li>See every option in <a href="../old-vs-new-tax-regime/">Old vs New Tax Regime</a>.</li></ul></div>`;
+}
+document.addEventListener('input',e=>{if(e.target.matches('#earn input,#ded input,#rent,#metro'))draw()});
+draw();
+}
+</script>
+</body>
+</html>

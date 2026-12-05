@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatkal Booking Planner</title>
+<meta name="description" content="The exact Tatkal booking time for your journey, a live countdown, which quota to try and a minute-by-minute checklist with backup options.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.cd div{background:var(--deep);color:#fff;border-radius:14px;padding:10px;text-align:center;font-size:13px}
+.cd b{display:block;font-size:clamp(26px,4vw,36px);font-weight:900;font-variant-numeric:tabular-nums}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+.tl b{white-space:nowrap;color:var(--acc)}
+.q{display:grid;gap:10px}
+.q div{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Tatkal Booking Planner</h1>
+  <p class="lede">Know the exact minute Tatkal opens for your train, what to keep ready, which quota to try, and the backup if seats go in seconds.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Your journey</h2>
+    <div class="f"><label for="jd">Date the train leaves its first station</label><input type="date" id="jd"><span class="hint">Tatkal opens by the train's starting date, not your boarding date. Check it on IRCTC if you board midway.</span></div>
+    <div class="f"><span class="lab">Class</span><div class="seg" id="cls"><button data-v="ac">AC (1A, 2A, 3A, CC, EC)</button><button data-v="sl">Sleeper or 2S</button></div></div>
+    <div class="two"><div class="f"><label for="from">From</label><input id="from" value="New Delhi"></div><div class="f"><label for="to">To</label><input id="to" value="Lucknow"></div></div>
+    <div class="f"><label for="pax">Passengers</label><input id="pax" type="number" inputmode="numeric" min="1" max="4" value="2"><span class="hint">Tatkal allows up to 4 per ticket.</span></div>
+  </div>
+  <div class="card w sticky" aria-live="polite"><span class="lab">Tatkal opens</span><div class="big" id="open" style="font-size:clamp(30px,4.6vw,46px)"></div><div class="cd" id="cd"></div><p class="hint" id="gen"></p></div>
+</div></section>
+<section class="band" style="background:var(--panel)"><div class="wrap tool">
+  <div class="card w"><h2>On booking day</h2><div class="tl" id="tl"></div></div>
+  <div><h2>Which quota to try</h2><div class="q">
+    <div><h3>Tatkal</h3><p class="hint" style="margin:0">Fixed extra charge over the normal fare. Goes in the first one or two minutes on busy routes. Not refundable once confirmed.</p></div>
+    <div><h3>Premium Tatkal</h3><p class="hint" style="margin:0">Same opening time, but the fare rises as seats fill. Often still available when Tatkal is gone. Costs more.</p></div>
+    <div><h3>General waitlist with alternate trains (VIKALP)</h3><p class="hint" style="margin:0">Book early, up to 60 days ahead, and tick the alternate-trains option so you can be moved to another train.</p></div>
+    <div><h3>Lower berth or ladies quota</h3><p class="hint" style="margin:0">Senior citizens, women over 45 and pregnant women can get lower berths; women travelling alone can use the ladies quota on many trains.</p></div>
+  </div></div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Tatkal Booking Planner, part of <a href="../">Pocket Apps</a>. Rules change; check the latest on IRCTC before you book.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc}=PA;
+const d=new Date();d.setDate(d.getDate()+2);$('#jd').value=PA.ymd(d);
+let cls='ac';PA.seg($('#cls'),cls,v=>{cls=v;draw()});
+let openAt=null;
+const enc=encodeURIComponent;
+function draw(){
+  if(!$('#jd').value)return;const [y,m,dd]=$('#jd').value.split('-').map(Number);
+  openAt=new Date(y,m-1,dd-1,cls==='ac'?10:11,0);
+  const gen=new Date(y,m-1,dd-60,8,0);
+  $('#open').textContent=openAt.toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  $('#gen').innerHTML=`Normal booking for this date ${gen<new Date()?'opened':'opens'} on ${gen.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} at 8 am (60 days ahead). Premium Tatkal opens at the same time as Tatkal.`;
+  const t=(h,mi)=>new Date(openAt.getFullYear(),openAt.getMonth(),openAt.getDate(),h,mi).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+  const H=openAt.getHours();
+  $('#tl').innerHTML=[[t(H-1,0),'Charge your phone, use Wi-Fi or strong data, close other apps.'],[t(H-1,30),'Check your IRCTC account is Aadhaar-verified (needed for online Tatkal) and the Master List has all passengers with ID details.'],[t(H-1,45),`Keep UPI or the IRCTC wallet ready with enough money for ${Math.max(1,+$('#pax').value||1)} passenger${(+$('#pax').value||1)>1?'s':''}.`],[t(H-1,55),'Log in. Search your train, select Tatkal quota and the class, but do not refresh again and again.'],[t(H,0),'Click Book Now exactly at the hour. Pick passengers from the Master List, pay with UPI.'],[t(H,3),`If Tatkal shows waitlist, switch to Premium Tatkal right away, or try <a href="https://www.irctc.co.in/">another train</a> on ${esc($('#from').value)} to ${esc($('#to').value)}.`]]
+    .map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('');
+}
+function tick(){if(!openAt)return;let s=Math.max(0,Math.floor((openAt-Date.now())/1000));const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600);s%=3600;const M=Math.floor(s/60),S=s%60;
+  $('#cd').innerHTML=openAt<Date.now()?'<div style="grid-column:1/-1">Tatkal booking for this date is already open</div>':[[D,'days'],[H,'hours'],[M,'min'],[S,'sec']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b>${l}</div>`).join('')}
+document.addEventListener('input',e=>{if(e.target.matches('input'))draw()});
+draw();tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>

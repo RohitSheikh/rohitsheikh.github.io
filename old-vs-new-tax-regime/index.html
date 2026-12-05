@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old vs New Tax Regime</title>
+<meta name="description" content="Type the numbers from your Form 16 and AIS. See your tax in the old and new regime in rupees, which one wins, and the documents you still need.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.vs div{border-radius:18px;padding:14px 16px;background:var(--panel)}
+.vs div.win{background:var(--deep);color:#fff}
+.vs b{display:block;font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.docs label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);min-height:44px}
+.docs small{display:block;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Old vs New Tax Regime</h1>
+  <p class="lede">Which regime saves you more? Type the yearly numbers from your Form 16 and AIS and see both, in rupees, with the documents you still need.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Your year</h2>
+    <p class="hint" style="margin:0 0 14px">Yearly amounts. Gross salary is in Form 16 Part B; interest and other income are in your AIS. Sample numbers are filled in.</p>
+    <div id="inc" class="two"></div>
+    <h3>For the old regime</h3>
+    <div id="ded" class="two"></div>
+    <label class="chk"><input type="checkbox" id="metro" checked> I live in Delhi, Mumbai, Kolkata or Chennai</label>
+  </div>
+  <div class="sticky" aria-live="polite"><div class="card w" id="out"></div></div>
+</div></section>
+<section class="band" style="background:var(--panel)"><div class="wrap"><h2>Documents to keep ready</h2><p class="hint" style="font-size:16px">Tick what you have. Saved on this phone.</p><div class="docs card w" id="docs"></div></div></section>
+</main>
+<footer class="foot band"><div class="wrap">Old vs New Tax Regime, part of <a href="../">Pocket Apps</a>. Rules for FY 2025-26 (AY 2026-27), residents under 60. Check for later budget changes. A guide, not tax advice.</div></footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/tax.js"></script>
+<script>
+{
+const {$,esc,inr}=PA;
+const I=[['salary','Gross salary',1800000,'Before standard deduction'],['basic','Basic pay (year)',720000,'For HRA and NPS limits'],['other','Interest and other income',35000,'Savings, FD interest, rent received'],['nps2','Employer NPS (80CCD(2))',0,'Counts in both regimes']];
+const D=[['c80','80C investments',150000,'EPF, PPF, ELSS, LIC, tuition fees; max 1.5 lakh'],['d80','Health insurance (80D)',25000,'Self, family and parents'],['nps1b','Your own NPS (80CCD(1B))',50000,'Max 50,000'],['hra','HRA received (year)',288000,''],['rent','Rent paid (year)',240000,'0 if you do not pay rent'],['homeLoan','Home loan interest',0,'Self-occupied; max 2 lakh'],['pt','Professional tax',2400,'']];
+const fld=([id,l,v,h])=>`<div class="f"><label for="${id}">${l}</label><div class="unit"><input id="${id}" type="number" inputmode="numeric" min="0" value="${v}"><span>₹</span></div>${h?`<span class="hint">${h}</span>`:''}</div>`;
+const sv=PA.load('regime',{});
+$('#inc').innerHTML=I.map(x=>fld([x[0],x[1],sv[x[0]]??x[2],x[3]])).join('');$('#ded').innerHTML=D.map(x=>fld([x[0],x[1],sv[x[0]]??x[2],x[3]])).join('');
+const DOCS=[['Form 16 from your employer','Part A has TDS, Part B has salary details'],['AIS and Form 26AS','Download from the income tax portal; match every income'],['Bank interest certificates','Savings and FD interest is taxable'],['Rent receipts','Needed for HRA in the old regime'],["Landlord's PAN",'Needed if rent is over ₹1 lakh a year'],['80C proofs','PPF, ELSS, LIC, tuition fee receipts'],['Health insurance receipts','For 80D'],['Home loan interest certificate','From your bank, for section 24(b)'],['Capital gains statement','From your broker or mutual fund, if you sold anything'],['Bank account details','Pre-validated on the portal, for your refund']];
+let ticks=PA.load('regime-docs',{});
+$('#docs').innerHTML=DOCS.map(([d,h],i)=>`<label><input type="checkbox" data-i="${i}" ${ticks[i]?'checked':''}><span>${d}<small>${h}</small></span></label>`).join('');
+$('#docs').addEventListener('change',e=>{ticks[e.target.dataset.i]=e.target.checked;PA.save('regime-docs',ticks)});
+function draw(){
+  const d={};for(const [id] of [...I,...D])d[id]=Math.max(0,+$('#'+id).value||0);d.metro=$('#metro').checked;PA.save('regime',d);
+  const r=Tax.calc(d),n=r.new,o=r.old,win=n.tax<=o.tax?'new':'old',save=Math.abs(n.tax-o.tax);
+  // how much more old-regime deduction would flip the result
+  let flip=null;if(win==='new'){for(let x=0;x<=1000000;x+=5000){const t=Tax.calc({...d,homeLoan:d.homeLoan+x});if(t.old.tax<t.new.tax){flip=x;break}}}
+  const row=(l,a,b)=>`<tr><td>${l}</td><td class="n">${a}</td><td class="n">${b}</td></tr>`;
+  $('#out').innerHTML=`<span class="lab">${win==='new'?'The new regime':'The old regime'} saves you</span><div class="big">${inr(save)}</div>
+    <div class="vs"><div class="${win==='new'?'win':''}">New regime<b>${inr(n.tax)}</b>tax for the year</div><div class="${win==='old'?'win':''}">Old regime<b>${inr(o.tax)}</b>tax for the year</div></div>
+    <div class="scroll"><table><tr><th>Step</th><th class="n">New</th><th class="n">Old</th></tr>
+    ${row('Income',inr(d.salary+d.other),inr(d.salary+d.other))}${row('Standard deduction','−'+inr(n.std),'−'+inr(o.std))}${row('HRA exemption','–','−'+inr(o.hra))}${row('Professional tax','–','−'+inr(o.pt))}
+    ${Object.entries(o.ded).map(([k,v])=>row(k,k==='Employer NPS'?'−'+inr(n.nps2):'–',v?'−'+inr(v):'–')).join('')}
+    ${row('Taxable income',inr(n.taxable),inr(o.taxable))}${row('Rebate (87A)',n.rebate?'−'+inr(n.rebate):'–',o.rebate?'−'+inr(o.rebate):'–')}<tr class="tot"><td>Tax with 4% cess</td><td class="n">${inr(n.tax)}</td><td class="n">${inr(o.tax)}</td></tr></table></div>
+    <p class="hint" style="margin-top:12px">${win==='new'?(flip!=null?`The old regime wins only if you add about ${inr(flip)} more in deductions.`:'Even large extra deductions would not make the old regime cheaper here.'):'Tell your employer you choose the old regime, so TDS is cut correctly. Salaried people can still switch when filing the return.'} Income up to ₹12.75 lakh (salary) is tax-free in the new regime.</p>`;
+}
+document.addEventListener('input',e=>{if(e.target.closest('#inc,#ded')||e.target.id==='metro')draw()});
+draw();
+}
+</script>
+</body>
+</html>
