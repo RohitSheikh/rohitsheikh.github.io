@@ -92,7 +92,7 @@ function yogas(c){
  if(p.Sun.sign===p.Mercury.sign)Y.push(['Budhaditya','Sun and Mercury sit together. It is linked with a sharp mind and good communication']);
  if(p.Moon.sign===p.Mars.sign||[7].includes(fromMoon('Mars')))Y.push(['Chandra Mangal','Moon and Mars connect. It is linked with drive to earn and act']);
  for(const [q,nm] of [['Mars','Ruchaka'],['Mercury','Bhadra'],['Jupiter','Hamsa'],['Venus','Malavya'],['Saturn','Sasa']]){
-  if([1,4,7,10].includes(p[q].house)&&(p[q].dignity==='exalted'||p[q].dignity==='own sign'))Y.push([nm,`${q} is strong in a key house. This is one of the five "great person" yogas`]);
+  if([1,4,7,10].includes(p[q].house)&&(p[q].dignity==='exalted'||p[q].dignity==='own sign'))Y.push([nm,`${q} is strong in a key house. This is one of the five "great person" yogas`,q]);
  }
  const ninthL=c.houseLord(9),tenthL=c.houseLord(10);
  if(ninthL!==tenthL&&p[ninthL].sign===p[tenthL].sign)Y.push(['Dharma Karma Adhipati','The lords of luck and career sit together. It is linked with a meaningful career']);
