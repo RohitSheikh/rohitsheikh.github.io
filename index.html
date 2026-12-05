@@ -361,8 +361,10 @@ $('#yr').textContent=new Date().getFullYear();
   const N=window.innerWidth<700?150:240,pts=[];
   for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.39996;pts.push([Math.cos(t)*r,y,Math.sin(t)*r,Math.random()*6.28])}
   // what I've worked on, orbiting the network
-  const ICONS=[['🍔','Food'],['🛵','Delivery'],['🚗','Cars'],['🏠','Homes'],['₹','Loans'],['🛡️','Insurance'],['📱','Apps'],['🛒','Commerce']];
-  const orbit=ICONS.map((ic,i)=>({ic:ic[0],a:i/ICONS.length*6.283,r:1.28+(i%2)*.24,tilt:.35+(i%3)*.18,sp:.0011+(i%4)*.00025}));
+  // company logos, plus what each company does: Navi (UPI, loans, insurance, app), Zomato (food, delivery), CARS24 (cars, keys), Dwelly (homes, apartments)
+  const ICONS=['img:navi','🍔','UPI','img:cars24','🏠','🛵','img:zomato','🛡️','🔑','img:dwelly','₹','🚗','📱','🏢'];
+  const IMG={};['navi','zomato','cars24','dwelly'].forEach(n=>{const im=new Image();im.src='assets/logos/'+n+'.png';IMG[n]=im});
+  const orbit=ICONS.map((ic,i)=>({ic,a:i/ICONS.length*6.283,r:1.2+(i%3)*.15,tilt:.35+(i%3)*.18,sp:.0009+(i%4)*.0002}));
   let pulses=[];
   let mx=0,my=0,tmx=0,tmy=0,scrollK=0,rot=0;
   function size(){dpr=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
@@ -391,7 +393,11 @@ $('#yr').textContent=new Date().getFullYear();
       cx.strokeStyle=`rgba(167,123,255,${(.12*al).toFixed(3)})`;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p[0],p[1]);cx.stroke();
       const gl=cx.createRadialGradient(p[0],p[1],0,p[0],p[1],sz*1.6);gl.addColorStop(0,`rgba(167,123,255,${(.45*al).toFixed(3)})`);gl.addColorStop(1,'rgba(167,123,255,0)');cx.fillStyle=gl;cx.beginPath();cx.arc(p[0],p[1],sz*1.6,0,6.283);cx.fill();
       cx.fillStyle=`rgba(30,10,70,${(.85*al).toFixed(3)})`;cx.strokeStyle=`rgba(220,203,255,${(.55*al).toFixed(3)})`;cx.lineWidth=1;cx.beginPath();cx.arc(p[0],p[1],sz*.78,0,6.283);cx.fill();cx.stroke();
-      cx.globalAlpha=al;cx.font=`${Math.round(sz*.8)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Ubuntu,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=o.ic==='₹'?'#fff':'#fff';cx.fillText(o.ic,p[0],p[1]+1);cx.globalAlpha=1;
+      cx.globalAlpha=al;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';
+      if(o.ic.startsWith('img:')){const im=IMG[o.ic.slice(4)];if(im.complete&&im.naturalWidth){const rr=sz*.7;cx.save();cx.beginPath();cx.arc(p[0],p[1],rr,0,6.283);cx.clip();cx.drawImage(im,p[0]-rr,p[1]-rr,rr*2,rr*2);cx.restore()}}
+      else if(o.ic==='UPI'){cx.font=`900 ${Math.round(sz*.42)}px Ubuntu,sans-serif`;cx.fillText('UPI',p[0],p[1]+1)}
+      else{cx.font=`${Math.round(sz*.8)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Ubuntu,sans-serif`;cx.fillText(o.ic,p[0],p[1]+1)}
+      cx.globalAlpha=1;
       if(!reduce&&Math.random()<.006)pulses.push({o,k:0});
     }
     // pulses: orders and users flowing from the network to each product
