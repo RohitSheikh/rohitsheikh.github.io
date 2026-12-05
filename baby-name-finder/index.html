@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baby Name Finder</title>
+<meta name="description" content="Baby names by nakshatra letter, meaning, religion and numerology, with a check that the name sounds good with your surname.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.nm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 0;border-top:1px solid var(--line)}
+.nm b{font-size:20px;color:var(--acc)}
+.nm small{grid-column:1/-1;color:var(--soft);font-size:14px}
+.star{border:0;background:none;font-size:22px;min-height:40px;padding:0 6px;color:var(--mid)}
+.sy{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Baby Name Finder</h1>
+  <p class="lede">Names that start with your baby's nakshatra letter, with meanings, numerology and a check that the name flows well with your surname.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>About the baby</h2>
+    <div class="f"><span class="lab">Find the nakshatra</span><div class="seg" id="mode"><button data-v="birth">From birth time</button><button data-v="pick">I know it</button><button data-v="any">Skip</button></div></div>
+    <div id="birth" class="three"><div class="f"><label for="d">Birth date</label><input type="date" id="d"></div><div class="f"><label for="t">Time (IST)</label><input type="time" id="t" value="10:00"></div><div class="f"><label for="c">City</label><select id="c"></select></div></div>
+    <div id="pick" class="f" hidden><label for="nk">Nakshatra</label><select id="nk"></select></div>
+    <div id="nakInfo" class="hint"></div>
+    <div class="two" style="margin-top:12px"><div class="f"><label for="g">Gender</label><select id="g"><option value="">Any</option><option value="b">Boy</option><option value="g">Girl</option></select></div>
+      <div class="f"><label for="r">Tradition</label><select id="r"><option value="">All</option><option value="H">Hindu</option><option value="M">Muslim</option><option value="S">Sikh</option><option value="C">Christian</option></select></div></div>
+    <div class="two"><div class="f"><label for="sur">Surname</label><input id="sur" value="Sharma"></div><div class="f"><label for="q">Meaning has</label><input id="q" placeholder="light, sun, peace"></div></div>
+    <div class="f"><label for="num">Lucky number (optional)</label><select id="num"><option value="">Any</option></select></div>
+  </div>
+  <div class="card w sticky" aria-live="polite"><h2 id="rh">Names</h2><div id="out"></div><div id="fav"></div></div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Baby Name Finder, part of <a href="../">Pocket Apps</a>. Numerology uses the Chaldean system. A first version with about 170 names; more are coming.</div></footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/lib/astronomy.min.js"></script>
+<script src="../assets/jyotish.js"></script>
+<script>
+{
+const {$,esc}=PA,J=Jyotish;
+const SY=[['Chu','Che','Cho','La'],['Li','Lu','Le','Lo'],['A','I','U','E'],['O','Va','Vi','Vu'],['Ve','Vo','Ka','Ki'],['Ku','Gha','Na','Chha'],['Ke','Ko','Ha','Hi'],['Hu','He','Ho','Da'],['Di','Du','De','Do'],['Ma','Mi','Mu','Me'],['Mo','Ta','Ti','Tu'],['Te','To','Pa','Pi'],['Pu','Sha','Na','Tha'],['Pe','Po','Ra','Ri'],['Ru','Re','Ro','Ta'],['Ti','Tu','Te','To'],['Na','Ni','Nu','Ne'],['No','Ya','Yi','Yu'],['Ye','Yo','Bha','Bhi'],['Bhu','Dha','Pha','Dha'],['Bhe','Bho','Ja','Ji'],['Ju','Je','Jo','Gha'],['Ga','Gi','Gu','Ge'],['Go','Sa','Si','Su'],['Se','So','Da','Di'],['Du','Tha','Jha','Da'],['De','Do','Cha','Chi']];
+const RAW=`Aarav|b|Peaceful|H;Aditya|b|The sun|H;Advik|b|Unique|H;Arjun|b|Bright, the Pandava archer|H;Ishaan|b|Lord Shiva; the north-east|H;Uday|b|Rising, dawn|H;Eshan|b|Desirous, a name of Shiva|H;Om|b|The sacred sound|H;Vansh|b|Lineage, family|H;Vivaan|b|Full of life|H;Vihaan|b|Dawn, a new beginning|H;Varun|b|God of water|H;Vedant|b|The end of the Vedas, wisdom|H;Kartik|b|A holy month; Lord Kartikeya|H;Kiaan|b|Grace of God|H;Kunal|b|Lotus; bright eyes|H;Kush|b|Son of Lord Ram|H;Keshav|b|Lord Krishna|H;Harsh|b|Joy|H;Hitesh|b|Lord of goodness|H;Himanshu|b|The moon|H;Hemant|b|Early winter|H;Daksh|b|Skilled, capable|H;Darsh|b|Sight, vision|H;Dev|b|God|H;Divyansh|b|Part of the divine|H;Devansh|b|Part of God|H;Manav|b|Human|H;Mihir|b|The sun|H;Mukul|b|Bud|H;Mehul|b|Rain|H;Mohit|b|Charmed|H;Tanmay|b|Absorbed, engrossed|H;Tushar|b|Snow, cold spray|H;Tejas|b|Radiance|H;Parth|b|Arjun, the archer|H;Pranav|b|The sacred Om|H;Pushkar|b|Lotus; a holy lake|H;Shaurya|b|Bravery|H;Nakul|b|One of the Pandavas|H;Naman|b|Salutation|H;Raghav|b|Lord Ram|H;Rahul|b|Efficient; son of Buddha|H;Rishi|b|Sage|H;Ritvik|b|Priest|H;Rudra|b|Lord Shiva|H;Reyansh|b|Ray of light|H;Rohan|b|Ascending|H;Tanish|b|Ambition|H;Nikhil|b|Whole, complete|H;Neel|b|Blue|H;Naitik|b|Moral|H;Yash|b|Fame, glory|H;Yuvan|b|Young|H;Yatin|b|Devotee, ascetic|H;Yogesh|b|Lord of yoga|H;Bhavesh|b|Lord of the world|H;Bhuvan|b|The world|H;Dhairya|b|Patience|H;Jay|b|Victory|H;Jatin|b|Lord Shiva|H;Jishnu|b|Triumphant; Arjun|H;Jeet|b|Victory|H;Jugal|b|A pair, Radha-Krishna|H;Gaurav|b|Pride, honour|H;Girish|b|Lord of the mountains|H;Gopal|b|Lord Krishna|H;Sahil|b|Shore|H;Siddharth|b|One who has achieved, the Buddha|H;Suraj|b|The sun|H;Sohan|b|Handsome|H;Somesh|b|Lord of the moon|H;Devesh|b|God of gods|H;Chirag|b|Lamp|H;Chintan|b|Thought|H;Chetan|b|Consciousness|H;Laksh|b|Aim, target|H;Lalit|b|Beautiful|H;Lokesh|b|Lord of the world|H;Lohit|b|Red; the Brahmaputra|H;Krish|b|Short for Krishna|H;Kabir|b|Great; the poet-saint|H;Dhruv|b|Pole star, steady|H;Aadhya|g|The first power, Durga|H;Ananya|g|Unique|H;Aanya|g|Gracious|H;Ishita|g|Mastery, wealth|H;Isha|g|Goddess|H;Ira|g|Saraswati; the earth|H;Urvi|g|The earth|H;Oviya|g|Artist, painter|H;Vanya|g|Gracious gift of God|H;Vedika|g|Altar; wisdom|H;Kavya|g|Poetry|H;Kiara|g|Bright, clear|H;Kriti|g|Creation, work of art|H;Kashvi|g|Shining|H;Khushi|g|Happiness|H;Harini|g|Deer|H;Hiral|g|Lustrous|H;Damini|g|Lightning|H;Disha|g|Direction|H;Diya|g|Lamp|H;Devika|g|Little goddess|H;Meera|g|Devotee of Krishna|H;Mahi|g|The earth|H;Mansi|g|Of the mind; spirited|H;Mitali|g|Friendship|H;Mohini|g|Enchanting|H;Myra|g|Beloved; sweet|H;Tara|g|Star|H;Tanvi|g|Delicate|H;Trisha|g|Desire, thirst|H;Pari|g|Fairy|H;Pihu|g|A bird's chirp|H;Prisha|g|Beloved, gift of God|H;Pooja|g|Worship|H;Prachi|g|The east|H;Riya|g|Singer|H;Riddhi|g|Prosperity|H;Rashi|g|Collection; zodiac sign|H;Ruhi|g|Soul|H;Rupal|g|Silver|H;Revati|g|Prosperity; a nakshatra|H;Navya|g|New, young|H;Nisha|g|Night|H;Nidhi|g|Treasure|H;Neha|g|Love, rain|H;Yamini|g|Night|H;Yashvi|g|Fame|H;Bhavya|g|Grand|H;Bhoomi|g|The earth|H;Jahnavi|g|The river Ganga|H;Jiya|g|Heart|H;Juhi|g|A jasmine flower|H;Gauri|g|Goddess Parvati|H;Gargi|g|A Vedic scholar|H;Saanvi|g|Goddess Lakshmi|H;Siya|g|Goddess Sita|H;Sneha|g|Affection|H;Sonal|g|Golden|H;Charvi|g|Beautiful|H;Chhavi|g|Image, reflection|H;Lavanya|g|Grace|H;Leela|g|Divine play|H;Lipika|g|Writing|H;Ayaan|b|Gift of God|M;Arham|b|Merciful|M;Zayan|b|Beauty, grace|M;Rayyan|b|Gate of heaven|M;Ibrahim|b|Name of a prophet|M;Yusuf|b|Name of a prophet|M;Hamza|b|Lion, strong|M;Faiz|b|Victorious, generous|M;Imran|b|Prosperity|M;Danish|b|Knowledge|M;Arsh|b|Throne, heaven|M;Rehan|b|Sweet basil, fragrance|M;Kabir|b|Great|M;Aaira|g|Respectable|M;Zara|g|Radiance, princess|M;Inaya|g|Care, concern|M;Ayesha|g|Alive, living|M;Fatima|g|One who abstains; daughter of the Prophet|M;Mariam|g|Mary; pious|M;Sana|g|Radiance, praise|M;Alina|g|Noble, soft|M;Hiba|g|Gift|M;Noor|g|Light|M;Rida|g|Contentment|M;Sara|g|Pure, happy|M;Zoya|g|Alive, loving|M;Gurpreet|g|Love of the Guru|S;Harleen|g|Absorbed in God|S;Jaspreet|g|Love of praise|S;Simran|g|Remembrance of God|S;Sukhmani|g|Pearl of peace|S;Navneet|g|Ever new|S;Manveer|b|Brave heart|S;Arjan|b|Bright, shining|S;Ravneet|b|Like the sun|S;Harjot|b|Light of God|S;Gurveer|b|Brave warrior of the Guru|S;Aaron|b|Exalted|C;Daniel|b|God is my judge|C;Joel|b|The Lord is God|C;Ryan|b|Little king|C;Joshua|b|God is salvation|C;Anna|g|Grace|C;Sarah|g|Princess|C;Tessa|g|Harvester|C;Eva|g|Life|C;Maria|g|Beloved; star of the sea|C`;
+const NAMES=RAW.split(';').map(x=>{const [n,g,m,r]=x.split('|');return {n,g,m,r}});
+const CH={a:1,b:2,c:3,d:4,e:5,f:8,g:3,h:5,i:1,j:1,k:2,l:3,m:4,n:5,o:7,p:8,q:1,r:2,s:3,t:4,u:6,v:6,w:6,x:5,y:1,z:7};
+const NM={1:'leader, independent',2:'gentle, a peacemaker',3:'creative, cheerful',4:'steady, hard-working',5:'curious, loves freedom',6:'caring, family-minded',7:'thoughtful, spiritual',8:'ambitious, practical',9:'kind, generous'};
+const numOf=s=>{let n=[...s.toLowerCase()].reduce((t,c)=>t+(CH[c]||0),0);while(n>9)n=[...String(n)].reduce((t,d)=>t+ +d,0);return n};
+$('#num').innerHTML='<option value="">Any</option>'+[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n}: ${NM[n]}</option>`).join('');
+$('#c').innerHTML=Object.keys(J.CITIES).sort().map(x=>`<option>${x}</option>`).join('');$('#c').value='Delhi';
+$('#nk').innerHTML=J.NAK.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+$('#d').value=PA.ymd(new Date(Date.now()-20*864e5));
+let mode='birth',favs=PA.load('names-fav',[]);
+PA.seg($('#mode'),mode,v=>{mode=v;$('#birth').hidden=v!=='birth';$('#pick').hidden=v!=='pick';draw()});
+// does the name start with the syllable? (loose English spelling)
+const starts=(name,s)=>{const n=name.toLowerCase(),x=s.toLowerCase();if(x==='a')return /^a(?!a?i)/.test(n)||/^aa/.test(n);if(x==='ta'||x==='da'||x==='na')return n.startsWith(x)&&!n.startsWith(x[0]+'h');if(x==='i')return n.startsWith('i');return n.startsWith(x)};
+function flow(n,s){
+  if(!s)return '';const a=n.toLowerCase(),b=s.toLowerCase(),tips=[];
+  if(a.slice(-1)===b[0])tips.push(`ends with the sound your surname starts with, so "${n} ${s}" can blur together`);
+  if(a.slice(-2)===b.slice(-2))tips.push('rhymes with the surname');
+  if(a[0]===b[0])tips.push('same first letter as the surname, which some love');
+  const syl=w=>(w.toLowerCase().match(/[aeiouy]+/g)||[]).length,t=syl(n)+syl(s);
+  if(t>6)tips.push('long when said in full');
+  return tips.length?`With ${esc(s)}: ${esc(tips.join('; '))}.`:`Flows well with ${esc(s)}.`;
+}
+function draw(){
+  let nak=null;
+  if(mode==='birth'&&$('#d').value){const [y,m,d]=$('#d').value.split('-').map(Number),[h,mi]=($('#t').value||'10:00').split(':').map(Number);const c=J.chart(J.ist(y,m,d,h,mi));nak={i:c.nak,p:c.pada}}
+  if(mode==='pick')nak={i:+$('#nk').value,p:0};
+  const sy=nak?(nak.p?[SY[nak.i][nak.p-1]]:SY[nak.i]):null;
+  $('#nakInfo').innerHTML=nak?`${J.NAK[nak.i]}${nak.p?` nakshatra, pada ${nak.p}`:''}. Lucky starting sound${sy.length>1?'s':''}: <span class="sy">${sy.map(s=>`<span class="pill p-mid">${s}</span>`).join('')}</span>${nak.p?`<span class="hint">All four for this nakshatra: ${SY[nak.i].join(', ')}</span>`:''}`:'';
+  const g=$('#g').value,r=$('#r').value,q=$('#q').value.trim().toLowerCase(),num=+$('#num').value,sur=$('#sur').value.trim();
+  let pool=NAMES.filter(x=>(!g||x.g===g)&&(!r||x.r===r)&&(!q||x.m.toLowerCase().includes(q))&&(!num||numOf(x.n)===num));
+  let list=sy?pool.filter(x=>sy.some(s=>starts(x.n,s))):pool,wide=false;
+  if(sy&&!list.length&&nak.p){list=pool.filter(x=>SY[nak.i].some(s=>starts(x.n,s)));wide=true}
+  $('#rh').textContent=`${list.length} name${list.length===1?'':'s'}${sy?` starting with ${(wide?SY[nak.i]:sy).join(', ')}`:''}`;
+  const card=x=>`<div class="nm"><b>${esc(x.n)}</b><button class="star" data-n="${esc(x.n)}" aria-label="Save ${esc(x.n)}" aria-pressed="${favs.includes(x.n)}">${favs.includes(x.n)?'★':'☆'}</button><small>${esc(x.m)}. ${x.g==='b'?'Boy':'Girl'}, ${{H:'Hindu',M:'Muslim',S:'Sikh',C:'Christian'}[x.r]}. Number ${numOf(x.n)}: ${NM[numOf(x.n)]}. ${flow(x.n,sur)}</small></div>`;
+  $('#out').innerHTML=(wide?'<p class="hint">No names in this list for that exact sound, so here are names for the whole nakshatra.</p>':'')+(list.length?list.slice(0,40).map(card).join(''):'<p class="empty">No names match. Try fewer filters.</p>');
+  const fl=NAMES.filter(x=>favs.includes(x.n));
+  $('#fav').innerHTML=fl.length?`<h3 style="margin-top:20px">Your shortlist</h3>${fl.map(card).join('')}`:'';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const n=b.dataset.n;favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];PA.save('names-fav',favs);draw()});
+for(const id of ['d','t','c','nk','g','r','q','num','sur'])$('#'+id).addEventListener('input',draw);
+draw();
+}
+</script>
+</body>
+</html>

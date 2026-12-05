@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date Night Planner</title>
+<meta name="description" content="Give a budget and a vibe; get a date night plan with a backup ready, a budget split, a timeline and one-tap search links.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.plan{border-radius:20px;padding:18px 20px;margin-bottom:14px}
+.plan.a{background:var(--deep);color:#fff}.plan.a .hint{color:#e3d6ff}.plan.a a.btn{background:#fff;color:var(--deep);border-color:#fff}
+.plan.b{background:var(--panel)}
+.plan h3{font-size:22px;font-weight:900;margin:4px 0 6px}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0}
+.tl b{white-space:nowrap}
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:8px 0}
+.split i{display:block;height:100%}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Date Night Planner</h1>
+  <p class="lede">Pick your city, budget and vibe. Get a full plan with a backup ready, so nothing ruins the night.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Tell us the night</h2>
+    <div class="two"><div class="f"><label for="city">City and area</label><input id="city" value="Bandra, Mumbai"></div>
+      <div class="f"><label for="bud">Budget for two</label><div class="unit"><input id="bud" type="number" inputmode="numeric" min="500" step="100" value="3000"><span>₹</span></div></div></div>
+    <div class="f"><span class="lab">Vibe</span><div class="seg" id="vibe"><button data-v="romantic">Romantic</button><button data-v="fun">Fun</button><button data-v="chill">Chill</button><button data-v="foodie">Foodie</button><button data-v="outdoor">Outdoors</button></div></div>
+    <div class="f"><span class="lab">Food</span><div class="seg" id="food"><button data-v="any">Anything</button><button data-v="veg">Pure veg</button><button data-v="jain">Jain</button></div></div>
+    <div class="two"><div class="f"><label for="when">Day</label><input id="when" type="date"></div><div class="f"><label for="start">Start time</label><input id="start" type="time" value="19:30"></div></div>
+    <p class="hint">This planner can't book tables for you. It builds the plan and opens the search, so you can book on Swiggy Dineout, Zomato or by phone.</p>
+  </div>
+  <div class="sticky" aria-live="polite" id="out"></div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Date Night Planner, part of <a href="../">Pocket Apps</a>.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc,inr}=PA;
+const V={
+ romantic:{a:['Rooftop or candle-lit restaurant','rooftop romantic restaurant'],b:['Quiet fine-dine with live music','fine dining live music restaurant'],act:'Short walk by the sea front or a lit-up promenade',actQ:'promenade sea face walk',dessert:'dessert cafe',tip:'Ask for a corner or window table when you book, and mention it is a date.',split:[.7,.15,.15]},
+ fun:{a:['Bowling or arcade, then a casual diner','bowling alley'],b:['Board game cafe','board game cafe'],act:'Karaoke night or a stand-up comedy show',actQ:'comedy show tonight',dessert:'ice cream parlour',tip:'Book the activity slot first, then the food near it.',split:[.45,.4,.15]},
+ chill:{a:['Cosy cafe with good coffee and books','cozy cafe'],b:['Rooftop with a long sunset view','sunset rooftop cafe'],act:'Late-evening drive with a kulfi or chai stop',actQ:'famous chai kulfi stall',dessert:'kulfi',tip:'Pick a place you can sit for two hours without being rushed.',split:[.75,.1,.15]},
+ foodie:{a:['Chef\'s tasting menu or a famous local favourite','best restaurant tasting menu'],b:['Street-food trail of 3 famous stalls','famous street food'],act:'Dessert crawl: two dessert spots in one evening',actQ:'famous dessert shop',dessert:'mithai shop',tip:'Check the menu online and pre-order the signature dish if they allow it.',split:[.8,.05,.15]},
+ outdoor:{a:['Picnic or sunset at a lake, fort or viewpoint','sunset point'],b:['Garden or open-air restaurant','open air garden restaurant'],act:'Stargazing at a safe, well-lit viewpoint',actQ:'viewpoint',dessert:'cafe',tip:'Check the weather and sunset time. Carry a mat, water and mosquito spray.',split:[.55,.3,.15]}
+};
+let vibe='romantic',food='any';PA.seg($('#vibe'),vibe,v=>{vibe=v;draw()});PA.seg($('#food'),food,v=>{food=v;draw()});
+const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));$('#when').value=PA.ymd(d);
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const add=(t,m)=>{const [h,mi]=t.split(':').map(Number),x=h*60+mi+m;return `${((Math.floor(x/60)+11)%12)+1}:${String(x%60).padStart(2,'0')} ${Math.floor(x/60)%24>=12?'pm':'am'}`};
+function draw(){
+  const v=V[vibe],city=$('#city').value.trim()||'my city',bud=Math.max(500,+$('#bud').value||0),st=$('#start').value||'19:30';
+  const fq=food==='veg'?'pure veg ':food==='jain'?'jain food ':'';
+  const tier=bud<1500?'budget':bud<4000?'mid-range':'premium';
+  const [fo,ac,ds]=v.split.map(x=>Math.round(bud*x/50)*50);
+  const day=new Date($('#when').value||Date.now());
+  const plan=(cls,lab,p,q)=>`<div class="plan ${cls}"><span class="hint">${lab}</span><h3>${esc(p[0])}</h3><p class="hint" style="margin:0 0 10px">${fq?esc(fq.trim())+', ':''}${tier}, around ${inr(fo)} for two on food.</p>
+    <div class="row"><a class="btn" href="${gm(fq+p[1]+' near '+city)}">Find on Maps</a><a class="btn" href="https://www.swiggy.com/dineout">Swiggy Dineout</a><a class="btn" href="https://www.zomato.com">Zomato</a></div></div>`;
+  $('#out').innerHTML=plan('a','Plan A',v.a)+plan('b','Plan B, if A is full or it rains',v.b)+
+   `<div class="card w"><h3>The evening, ${day.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})}</h3>
+    <div class="tl"><b>${add(st,0)}</b><span>Meet and head to Plan A. Leave 20 minutes for traffic.</span><b>${add(st,15)}</b><span>Table time. Order the house special.</span><b>${add(st,105)}</b><span>${esc(v.act)}. <a href="${gm(v.actQ+' near '+city)}">Find one</a></span><b>${add(st,150)}</b><span>Dessert at a ${esc(v.dessert)}. <a href="${gm(v.dessert+' near '+city)}">Find one</a></span><b>${add(st,195)}</b><span>Head home. Book the cab before the last stop.</span></div>
+    <h3 style="margin-top:16px">Budget split for ${inr(bud)}</h3><div class="split"><i style="width:${v.split[0]*100}%;background:var(--deep)"></i><i style="width:${v.split[1]*100}%;background:var(--mid)"></i><i style="width:${v.split[2]*100}%;background:var(--line)"></i></div>
+    <table><tr><td>Food</td><td class="n">${inr(fo)}</td></tr><tr><td>Activity and travel</td><td class="n">${inr(ac)}</td></tr><tr><td>Dessert and buffer</td><td class="n">${inr(ds)}</td></tr></table>
+    <h3 style="margin-top:16px">Before you go</h3><ul class="clean"><li>${esc(v.tip)}</li><li>Book Plan A today. Save Plan B's number in case A is full.</li><li>Check if the place has a cover charge or a minimum spend on weekends.</li></ul></div>`;
+  PA.save('date',{city,bud,vibe,food});
+}
+const s=PA.load('date',null);if(s){$('#city').value=s.city;$('#bud').value=s.bud;vibe=s.vibe;food=s.food;PA.seg($('#vibe'),vibe,()=>{});PA.seg($('#food'),food,()=>{})}
+for(const id of ['city','bud','when','start'])$('#'+id).addEventListener('input',draw);
+draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrat Food Guide</title>
+<meta name="description" content="Pick your fast (Navratri, Ekadashi, Shivratri, Karva Chauth, Ramzan and more) and see what you can eat, what to avoid, simple recipes and where to order.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.fasts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.yn>div{border-radius:18px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips a,.chips span{font-size:14px;padding:5px 11px;border-radius:99px;background:var(--bg);text-decoration:none;color:var(--ink);min-height:32px;display:inline-flex;align-items:center}
+.rec{border-top:1px solid var(--line);padding:14px 0}
+.rec ol{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.yn{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Vrat Food Guide</h1>
+  <p class="lede">Pick your fast. See what you can eat, what to skip, three easy recipes, and tap any ingredient to order it.</p>
+</div></header>
+<main>
+<section class="band" style="padding-bottom:0"><div class="wrap"><div class="fasts seg" id="fasts"></div><p class="hint" id="rule"></p></div></section>
+<section class="band"><div class="wrap" id="out"></div></section>
+</main>
+<footer class="foot band"><div class="wrap">Vrat Food Guide, part of <a href="../">Pocket Apps</a>. Customs differ by family and region; follow yours. If you have diabetes, BP or are pregnant, ask your doctor before a long fast.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc}=PA;
+const V={
+ 'Navratri':{rule:'Nine days. Most families skip grains, pulses, onion, garlic and regular salt, and cook with sendha namak.',
+  yes:['Kuttu atta','Singhara atta','Rajgira','Samak rice','Sabudana','Potato','Sweet potato','Arbi','Pumpkin','Raw banana','Milk','Curd','Paneer','Makhana','Peanuts','Fruits','Sendha namak','Jeera','Black pepper','Ghee'],
+  no:['Wheat, rice, dal','Onion and garlic','Regular salt','Haldi and garam masala (in many homes)','Packaged snacks with salt','Alcohol, non-veg'],
+  rec:[['Sabudana khichdi','Soak 1 cup sabudana for 5 hours, drain.;Heat ghee, add jeera, green chilli and boiled potato cubes.;Add sabudana, crushed peanuts and sendha namak. Stir 5 minutes till clear.;Finish with lemon and coriander.'],['Kuttu puri with aloo','Knead kuttu atta with mashed boiled potato and sendha namak.;Roll small puris between sheets and fry in ghee.;For aloo: jeera in ghee, add boiled potato, tomato, sendha namak and pepper.'],['Makhana kheer','Roast 1 cup makhana in ghee, crush half.;Boil 1 litre milk, add makhana, cook 15 minutes.;Add sugar, cardamom and chopped nuts.']]},
+ 'Ekadashi':{rule:'Twice a month. The main rule is no grains or beans, especially no rice. Many eat one fruit-and-milk meal.',
+  yes:['Fruits','Milk','Curd','Paneer','Sabudana','Potato','Sweet potato','Makhana','Nuts','Kuttu atta','Singhara atta','Sendha namak','Coconut'],
+  no:['Rice in any form','Wheat, dal, beans','Onion and garlic','Regular salt (in many homes)','Non-veg, alcohol'],
+  rec:[['Fruit and nut bowl','Chop banana, apple, papaya and pomegranate.;Add curd or a little honey.;Top with soaked almonds and walnuts.'],['Shakarkandi chaat','Boil or roast sweet potato, cube it.;Toss with sendha namak, pepper, lemon and roasted jeera.'],['Sabudana vada','Mix soaked sabudana, mashed potato, crushed peanuts, green chilli and sendha namak.;Shape small patties.;Shallow fry or air fry till golden.']]},
+ 'Maha Shivratri':{rule:'One night. Many keep nirjala or phalahar fasts and break it the next morning. Milk and fruits are common offerings.',
+  yes:['Fruits','Milk','Thandai','Sabudana','Kuttu atta','Singhara atta','Potato','Makhana','Dry fruits','Curd','Sendha namak'],
+  no:['Grains and dal','Onion and garlic','Regular salt','Non-veg, alcohol'],
+  rec:[['Thandai','Soak almonds, saunf, khus khus, pepper and cardamom.;Grind to a paste, mix in cold milk with sugar.;Strain and chill.'],['Singhara atta halwa','Roast singhara atta in ghee till fragrant.;Add hot water and sugar, stir till thick.;Top with nuts.'],['Aloo tamatar sabzi (vrat)','Jeera in ghee, add boiled potato and tomato.;Sendha namak, pepper, green chilli. Simmer 5 minutes.']]},
+ 'Janmashtami':{rule:'Fast until midnight, when Krishna is born. Break with panchamrit and prasad.',
+  yes:['Milk','Makhan','Curd','Paneer','Fruits','Panjiri ingredients (dhaniya, makhana)','Sabudana','Kuttu atta','Sendha namak','Dry fruits'],
+  no:['Grains and dal','Onion and garlic','Non-veg, alcohol'],
+  rec:[['Panchamrit','Mix milk, curd, a spoon of ghee, honey and sugar.;Add tulsi leaves. Offer, then share.'],['Dhaniya panjiri','Roast coriander powder in ghee.;Add sugar powder, makhana, nuts and grated coconut.'],['Makhan mishri','Whip fresh white butter.;Mix with mishri crystals and a little cardamom.']]},
+ 'Karva Chauth':{rule:'Sunrise to moonrise, usually without water. Sargi is eaten before dawn; the fast is broken after seeing the moon.',
+  yes:['Sargi: fruits','Pheni or seviyan','Dry fruits','Coconut water','Paneer','Mathri','After moonrise: a full meal'],
+  no:['Very salty or spicy sargi (makes you thirsty)','Tea or coffee at sargi (dehydrates)'],
+  rec:[['Sargi pheni','Warm milk with sugar.;Pour over pheni and add chopped dry fruits. Eat before dawn.'],['Hydrating sargi plate','Coconut water, a banana, soaked almonds and dates.;Curd with a little sugar.;Plenty of water before sunrise.'],['Moonrise meal','Light dal, roti, a sabzi and kheer.;Start with water and fruit, eat slowly.']]},
+ 'Sawan Monday':{rule:'Mondays of Shravan, for Lord Shiva. Most eat one phalahar meal with sendha namak.',
+  yes:['Fruits','Milk','Curd','Sabudana','Potato','Samak rice','Kuttu atta','Makhana','Peanuts','Sendha namak'],
+  no:['Grains and dal','Onion and garlic','Regular salt','Non-veg, alcohol'],
+  rec:[['Samak rice pulao','Wash samak rice, soak 15 minutes.;Jeera in ghee, add potato cubes and samak.;Water, sendha namak, cook covered 10 minutes.'],['Curd and fruit raita','Whisk curd with sendha namak and roasted jeera.;Add chopped apple, pomegranate and cucumber.'],['Roasted makhana','Roast makhana in a little ghee till crisp.;Toss with sendha namak and pepper.']]},
+ 'Ramzan':{rule:'Dawn to sunset. Sehri before dawn should be slow-energy and hydrating; iftar opens with dates and water.',
+  yes:['Dates','Water and lemon water','Oats and dalia','Eggs','Curd','Fruits','Whole wheat roti','Dal','Chicken or paneer','Coconut water','Nuts'],
+  no:['Very salty or fried food at sehri','Too much tea or coffee','Sugary sherbets in excess','Overeating at iftar'],
+  rec:[['Sehri oats bowl','Cook oats in milk.;Add banana, chia or sabja seeds, dates and nuts.;Drink 2 to 3 glasses of water.'],['Iftar fruit chaat','Chop seasonal fruits, add chaat masala and lemon.;Serve with dates and water first.'],['Light dal khichdi','Pressure cook rice and moong dal with haldi and salt.;Tadka of jeera and ghee. Serve with curd.']]}
+};
+const shop=x=>'https://www.swiggy.com/instamart/search?query='+encodeURIComponent(x.replace(/\(.*?\)/g,'').trim());
+let cur=PA.load('vrat','Navratri');if(!V[cur])cur='Navratri';
+$('#fasts').innerHTML=Object.keys(V).map(k=>`<button data-v="${k}">${k}</button>`).join('');
+PA.seg($('#fasts'),cur,v=>{cur=v;PA.save('vrat',v);draw()});
+function draw(){
+  const f=V[cur];$('#rule').textContent=f.rule;
+  $('#out').innerHTML=`<div class="yn"><div class="p-ok"><h2 style="color:inherit">You can eat</h2><p class="hint" style="margin:0">Tap one to order it.</p><div class="chips">${f.yes.map(x=>`<a href="${shop(x)}">${esc(x)}</a>`).join('')}</div></div>
+    <div class="p-bad"><h2 style="color:inherit">Skip these</h2><div class="chips">${f.no.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>
+    <div class="card w" style="margin-top:18px"><h2>Three easy recipes</h2>${f.rec.map(([n,s])=>`<div class="rec"><h3>${esc(n)}</h3><ol>${s.split(';').map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>`;
+}
+draw();
+}
+</script>
+</body>
+</html>

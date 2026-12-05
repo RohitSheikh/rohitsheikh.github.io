@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Daily Rashifal</title>
+<meta name="description" content="A short daily rashifal from your own birth Moon sign, using today's Moon transit, read aloud in Hindi or English.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.day{background:var(--deep);color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px)}
+.day .hint{color:#e3d6ff}
+.day h2{color:#fff}
+.day p.say{font-size:19px;line-height:1.6;margin:10px 0 16px;font-family:Roboto,'Noto Sans Devanagari',sans-serif}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.facts div{background:#ffffff14;border-radius:14px;padding:10px 12px;font-size:14px}
+.facts b{display:block;font-size:18px}
+.day button{background:#fff;color:var(--deep);border-color:#fff}
+.day button[aria-pressed=true]{background:var(--mid);color:#fff;border-color:var(--mid)}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>My Daily Rashifal</h1>
+  <p class="lede">Not a generic sun-sign horoscope. It reads where the Moon is today compared with your birth Moon, the traditional way, and can say it out loud.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Your birth details</h2>
+    <p class="hint" style="margin:0 0 14px">Time in IST. Saved on this phone so tomorrow it opens ready. Sample details are filled in.</p>
+    <div class="three"><div class="f"><label for="d">Birth date</label><input type="date" id="d" value="1995-06-12"></div><div class="f"><label for="t">Birth time</label><input type="time" id="t" value="09:15"></div><div class="f"><label for="c">Birth city</label><select id="c"></select></div></div>
+    <div class="f"><label for="on">Rashifal for</label><input type="date" id="on"></div>
+    <p class="hint" id="natal"></p>
+    <h3 style="margin-top:18px">How it works</h3>
+    <p class="hint">The Moon moves through one rashi every two and a half days. Its house counted from your birth Moon sign (Chandra gochar) is read as good in houses 1, 3, 6, 7, 10 and 11, and as testing in the others. Tradition, for reflection, not prediction.</p>
+  </div>
+  <div class="day sticky" aria-live="polite">
+    <div class="row" style="justify-content:space-between"><span class="hint" id="date"></span><div class="seg" id="lang" style="flex:0 0 auto"><button data-v="en">English</button><button data-v="hi">हिंदी</button></div></div>
+    <h2 id="head" style="margin-top:12px"></h2>
+    <p class="say" id="say"></p>
+    <div class="row"><button id="speak">🔊 Read aloud</button><button id="copy">Copy for WhatsApp</button></div>
+    <p class="hint" id="msg" role="status"></p>
+    <div class="facts" id="facts"></div>
+  </div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">My Daily Rashifal, part of <a href="../">Pocket Apps</a>. Tamil and Bengali are coming in the next version.</div></footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/lib/astronomy.min.js"></script>
+<script src="../assets/jyotish.js"></script>
+<script>
+{
+const {$,esc}=PA,J=Jyotish;
+const RH=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+// [good?, english, hindi] for Moon in house 1..12 from birth Moon
+const G=[
+ [1,'A steady, comfortable day. You feel more like yourself. Good for self-care, family time and starting small things.','आज का दिन सुकून भरा है। मन शांत रहेगा। परिवार के साथ समय और छोटे नए काम शुरू करने के लिए अच्छा दिन।'],
+ [0,'Watch your words and your wallet. Small expenses add up and a sharp reply can hurt someone close. Keep it simple.','आज वाणी और खर्च पर ध्यान रखें। छोटे खर्च बढ़ सकते हैं और कड़वी बात अपनों को चुभ सकती है। सादगी रखें।'],
+ [1,'Energy and courage are high. A good day to make that call, send that message or finish a pending task. Siblings and friends help.','आज हिम्मत और ऊर्जा अच्छी है। रुका हुआ काम पूरा करें, ज़रूरी फ़ोन करें। भाई-बहन और दोस्त साथ देंगे।'],
+ [0,'The mind may feel restless or homesick. Avoid big decisions about home or property today. Rest early.','मन थोड़ा बेचैन रह सकता है। घर या संपत्ति से जुड़े बड़े फ़ैसले आज टालें। जल्दी आराम करें।'],
+ [0,'Worries about children, studies or plans may come up. Do not take risks with money. Steady work beats shortcuts today.','संतान, पढ़ाई या योजनाओं की चिंता हो सकती है। पैसों में जोखिम न लें। आज मेहनत ही काम आएगी।'],
+ [1,'You can beat pending problems today. Health improves, rivals step back and hard work is noticed. Clear old dues.','आज पुरानी परेशानियों पर जीत का दिन है। सेहत सुधरेगी, विरोधी शांत रहेंगे। पुराने काम और उधार निपटाएँ।'],
+ [1,'Good for partnership and love. Time with your partner or a meeting with a client goes well. Say yes to plans.','साझेदारी और रिश्तों के लिए अच्छा दिन। जीवनसाथी या ग्राहक से मुलाक़ात सफल रहेगी। योजनाओं को हाँ कहें।'],
+ [0,'A day to go slow. Delays or surprises are likely. Drive carefully, avoid arguments and keep your plans flexible.','आज धीरे चलें। देरी या अचानक बदलाव हो सकते हैं। सावधानी से गाड़ी चलाएँ, बहस से बचें।'],
+ [0,'Luck feels slow and elders may disagree. Avoid long journeys if you can. Prayer or a quiet walk helps the mind.','आज भाग्य थोड़ा धीमा है, बड़ों से मतभेद हो सकते हैं। लंबी यात्रा टालें। पूजा या शांत सैर से मन हल्का होगा।'],
+ [1,'Work goes well and people notice you. A good day for an interview, a pitch or asking for what you deserve.','काम में सफलता और पहचान मिलेगी। इंटरव्यू, नई बात रखने या अपना हक़ माँगने के लिए अच्छा दिन।'],
+ [1,'A day of gains. Money, good news or help from friends can come in. Great for networking and wishes.','लाभ का दिन है। पैसा, अच्छी ख़बर या दोस्तों की मदद मिल सकती है। मेल-जोल और इच्छाओं के लिए बढ़िया।'],
+ [0,'Expenses and tiredness are likely. Sleep well, avoid lending money and spend on what truly matters.','आज खर्च और थकान हो सकती है। नींद पूरी लें, उधार देने से बचें और ज़रूरी चीज़ों पर ही खर्च करें।']
+];
+const COL=[['White','सफ़ेद'],['Red','लाल'],['Green','हरा'],['Yellow','पीला'],['Pink','गुलाबी'],['Blue','नीला'],['Orange','नारंगी']]; // by weekday Sun..Sat
+let lang=PA.load('rashi-lang','en');PA.seg($('#lang'),lang,v=>{lang=v;PA.save('rashi-lang',v);draw()});
+$('#c').innerHTML=Object.keys(J.CITIES).sort().map(x=>`<option>${x}</option>`).join('');$('#c').value='Lucknow';
+const sv=PA.load('rashi',null);if(sv){$('#d').value=sv.d;$('#t').value=sv.t;$('#c').value=sv.c}
+$('#on').value=PA.ymd(new Date());
+let text='';
+function draw(){
+  if(!$('#d').value)return;
+  const [y,m,d]=$('#d').value.split('-').map(Number),[h,mi]=($('#t').value||'12:00').split(':').map(Number);
+  PA.save('rashi',{d:$('#d').value,t:$('#t').value,c:$('#c').value});
+  const natal=J.chart(J.ist(y,m,d,h,mi));
+  const [oy,om,od]=($('#on').value||PA.ymd(new Date())).split('-').map(Number),when=J.ist(oy,om,od,7,0),now=J.chart(when),ti=J.tithi(when);
+  const hs=((now.rashi-natal.rashi+12)%12)+1,g=G[hs-1],dt=new Date(oy,om-1,od),wd=dt.getDay(),num=((od+om+hs)%9)+1;
+  $('#natal').textContent=`Your birth Moon: ${J.RASHI[natal.rashi]}, ${J.NAK[natal.nak]} nakshatra.`;
+  $('#date').textContent=dt.toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'long'});
+  const hi=lang==='hi';
+  $('#head').textContent=hi?`${RH[natal.rashi]} राशि: ${g[0]?'शुभ दिन':'संभलकर चलें'}`:`${J.RASHI[natal.rashi].split(' ')[0]} rashi: ${g[0]?'a good day':'go carefully'}`;
+  text=hi?g[2]:g[1];$('#say').textContent=text;
+  $('#facts').innerHTML=`<div>${hi?'चंद्र':'Moon in'}<b>${hi?RH[now.rashi]:J.RASHI[now.rashi].split(' ')[0]}</b>${hi?`आपसे ${hs}वाँ भाव`:`house ${hs} from you`}</div><div>${hi?'तिथि':'Tithi'}<b>${ti.name}</b>${ti.paksha} paksha</div><div>${hi?'शुभ रंग, अंक':'Lucky colour, number'}<b>${COL[wd][hi?1:0]}, ${num}</b>${J.NAK[now.nak]}</div>`;
+}
+for(const id of ['d','t','c','on'])$('#'+id).addEventListener('change',draw);
+$('#speak').addEventListener('click',()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#head').textContent+'. '+text);u.lang=lang==='hi'?'hi-IN':'en-IN';
+  const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').startsWith(u.lang.slice(0,2)));if(v)u.voice=v;else if(lang==='hi')$('#msg').textContent='No Hindi voice on this device; it may read in English. Install a Hindi voice in your phone settings.';
+  speechSynthesis.speak(u)}catch(e){$('#msg').textContent='Reading aloud is not available in this browser.'}});
+$('#copy').addEventListener('click',()=>PA.copy(`${$('#head').textContent}\n${text}\n– My Daily Rashifal`,$('#msg')));
+draw();
+}
+</script>
+</body>
+</html>

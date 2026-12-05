@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubh Muhurat Finder</title>
+<meta name="description" content="Pick what you are planning and a month. See the best dates from the panchang: tithi, nakshatra, weekday, Kharmas and Rahu kaal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.cal .h{font-size:13px;color:var(--soft);text-align:center}
+.cal div.d{border-radius:10px;min-height:44px;display:grid;place-items:center;font-size:14px;font-weight:500;background:var(--bg)}
+.cal .s3{background:var(--deep);color:#fff}.cal .s2{background:var(--mid);color:#fff}.cal .s1{background:var(--panel)}.cal .x{color:var(--soft);text-decoration:line-through}
+.dt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.dt .when{font-weight:900;font-size:20px;color:var(--acc);white-space:nowrap}
+.dt small{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a><a href="#rules">How dates are picked</a></div>
+  <h1>Shubh Muhurat Finder</h1>
+  <p class="lede">Buying a car? Moving into a new home? Pick the occasion and the month. See the best dates from the panchang, with the reason for each.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>What are you planning?</h2>
+    <div class="f"><label for="what">Occasion</label><select id="what"></select></div>
+    <div class="two"><div class="f"><label for="mon">Month</label><input type="month" id="mon"></div><div class="f"><label for="city">City</label><select id="city"></select></div></div>
+    <div class="cal" id="cal"></div>
+    <p class="hint" style="margin-top:10px"><span class="pill p-mid" style="background:var(--deep);color:#fff">Best</span> <span class="pill" style="background:var(--mid);color:#fff">Good</span> <span class="pill p-mid">Okay</span> Crossed-out days fall on Amavasya, a Rikta tithi or Kharmas.</p>
+  </div>
+  <div class="card w sticky" aria-live="polite"><h2 id="rh">Best dates</h2><div id="out"></div></div>
+</div></section>
+<section class="band" id="rules" style="background:var(--panel)"><div class="wrap">
+  <h2>How dates are picked</h2>
+  <p class="hint" style="font-size:16px;max-width:74ch">Each day is read at sunrise in your city using the sidereal zodiac (Lahiri). Dates on Amavasya, a Rikta tithi (Chaturthi, Navami, Chaturdashi) or, for big starts, during Kharmas are left out. The rest score for a good nakshatra for the occasion, a good weekday and Shukla paksha, with a bonus for Guru Pushya and Ravi Pushya. Rahu kaal is shown so you can avoid that slot. Pandits also check lagna, yogas and family traditions, so confirm the final time with one.</p>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Shubh Muhurat Finder, part of <a href="../">Pocket Apps</a>.</div></footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/lib/astronomy.min.js"></script>
+<script src="../assets/jyotish.js"></script>
+<script>
+{
+const {$,esc}=PA,J=Jyotish,AS=Astronomy;
+const N=n=>J.NAK.indexOf(n);
+const O={
+ 'Buying a vehicle':{nak:['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Chitra','Swati','Anuradha','Shravana','Dhanishta','Shatabhisha','Revati'],wd:[1,3,4,5],big:false},
+ 'Griha pravesh (moving in)':{nak:['Rohini','Mrigashira','Uttara Phalguni','Chitra','Anuradha','Uttara Ashadha','Dhanishta','Shatabhisha','Uttara Bhadrapada','Revati'],wd:[1,3,4,5],big:true},
+ 'Buying property or land':{nak:['Rohini','Mrigashira','Punarvasu','Pushya','Uttara Phalguni','Uttara Ashadha','Uttara Bhadrapada','Revati','Anuradha'],wd:[1,3,4,5],big:true},
+ 'Starting a business or shop':{nak:['Ashwini','Rohini','Pushya','Uttara Phalguni','Hasta','Chitra','Anuradha','Uttara Ashadha','Shravana','Uttara Bhadrapada','Revati'],wd:[3,4,5],big:true},
+ 'Buying gold or jewellery':{nak:['Ashwini','Rohini','Pushya','Hasta','Chitra','Anuradha','Shravana','Revati'],wd:[3,4,5],big:false},
+ 'Naamkaran (naming)':{nak:['Ashwini','Rohini','Mrigashira','Punarvasu','Pushya','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Uttara Bhadrapada','Revati'],wd:[1,3,4,5],big:false},
+ 'Mundan':{nak:['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Chitra','Swati','Jyeshtha','Shravana','Dhanishta','Shatabhisha','Revati'],wd:[1,3,4,5],big:true}
+};
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],RAHU=[8,2,7,5,6,4,3];
+$('#what').innerHTML=Object.keys(O).map(k=>`<option>${k}</option>`).join('');
+$('#city').innerHTML=Object.keys(J.CITIES).sort().map(x=>`<option>${x}</option>`).join('');$('#city').value='Delhi';
+const t=new Date();$('#mon').value=PA.ymd(new Date(t.getFullYear(),t.getMonth()+1,1)).slice(0,7);
+const sv=PA.load('muhurat',null);if(sv){$('#what').value=sv.w;$('#city').value=sv.c}
+const hm=d=>d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
+function run(){
+  const o=O[$('#what').value],[y,m]=$('#mon').value.split('-').map(Number),[lat,lon]=J.CITIES[$('#city').value],obs=new AS.Observer(lat,lon,0);
+  PA.save('muhurat',{w:$('#what').value,c:$('#city').value});
+  const good=new Set(o.nak.map(N)),n=new Date(y,m,0).getDate(),days=[];
+  for(let d=1;d<=n;d++){
+    const mid=J.ist(y,m,d,0,0),rise=AS.SearchRiseSet(AS.Body.Sun,obs,+1,mid,1)?.date||J.ist(y,m,d,6,30),set=AS.SearchRiseSet(AS.Body.Sun,obs,-1,rise,1)?.date||J.ist(y,m,d,18,0);
+    const c=J.chart(rise),ti=J.tithi(rise),wd=new Date(y,m-1,d).getDay(),sunR=Math.floor(c.sun/30);
+    const why=[],no=[];let s=0;
+    if(ti.name==='Amavasya')no.push('Amavasya');if([4,9,14].includes(ti.num)&&ti.name!=='Purnima')no.push('Rikta tithi');if(o.big&&(sunR===8||sunR===11))no.push('Kharmas');
+    if(good.has(c.nak)){s+=2;why.push(`${J.NAK[c.nak]} nakshatra suits this`)}
+    if(o.wd.includes(wd)){s+=1;why.push(`${WD[wd]} is a good day`)}
+    if(ti.paksha==='Shukla'){s+=1;why.push('Shukla paksha (waxing Moon)')}
+    if(c.nak===N('Pushya')&&(wd===4||wd===0)){s+=2;why.push(wd===4?'Guru Pushya yoga':'Ravi Pushya yoga')}
+    const part=(set-rise)/8,rs=new Date(+rise+part*(RAHU[wd]-1)),re=new Date(+rs+part);
+    days.push({d,wd,s:no.length?-1:s,why,no,ti,nak:J.NAK[c.nak],rahu:`${hm(rs)} to ${hm(re)}`,rise:hm(rise)});
+  }
+  const first=(new Date(y,m-1,1).getDay()+6)%7;
+  $('#cal').innerHTML='Mon Tue Wed Thu Fri Sat Sun'.split(' ').map(x=>`<div class="h">${x}</div>`).join('')+'<div></div>'.repeat(first)+days.map(x=>`<div class="d ${x.s<0?'x':x.s>=5?'s3':x.s>=4?'s2':x.s>=3?'s1':''}" title="${x.nak}, ${x.ti.name}">${x.d}</div>`).join('');
+  const best=days.filter(x=>x.s>=3&&x.why.some(w=>w.includes('nakshatra'))).sort((a,b)=>b.s-a.s||a.d-b.d).slice(0,6).sort((a,b)=>a.d-b.d);
+  const mn=new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  $('#rh').textContent=best.length?`Best dates in ${mn}`:`No strong dates in ${mn}`;
+  $('#out').innerHTML=best.length?best.map(x=>`<div class="dt"><span class="when">${x.d} ${new Date(y,m-1,x.d).toLocaleDateString('en-IN',{month:'short'})}</span><div><b>${WD[x.wd]}</b> <span class="pill ${x.s>=5?'p-ok':'p-mid'}">${x.s>=5?'Best':'Good'}</span><br>${esc(x.why.join(', '))}.<br><small>${x.ti.paksha} ${x.ti.name}. Sunrise ${x.rise}. Avoid Rahu kaal ${x.rahu}.</small></div></div>`).join('')
+    :'<p>Most days this month fall on Kharmas, a Rikta tithi or an unsuitable nakshatra. Try the next month.</p>';
+}
+for(const id of ['what','mon','city'])$('#'+id).addEventListener('change',run);
+run();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival Party Planner</title>
+<meta name="description" content="Say the festival and how many guests. Get the menu, a shopping list with quantities, a vrat menu for those fasting, and the puja samagri list.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:8px 0 18px}
+.menu div{background:var(--panel);border-radius:14px;padding:10px 12px}
+.menu b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.list label{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);min-height:44px}
+.list label span{flex:1}
+.list label em{font-style:normal;font-weight:500;white-space:nowrap}
+.list label.done span{text-decoration:line-through;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Festival Party Planner</h1>
+  <p class="lede">"Diwali, 15 guests, 3 doing vrat." Get the menu, a shopping list sized for your guests, a separate vrat menu, and the puja samagri.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Your party</h2>
+    <div class="f"><label for="fest">Festival</label><select id="fest"></select></div>
+    <div class="two"><div class="f"><label for="n">Guests, including family</label><input id="n" type="number" inputmode="numeric" min="1" value="15"></div><div class="f"><label for="v">Of them, fasting</label><input id="v" type="number" inputmode="numeric" min="0" value="3"></div></div>
+    <div class="f"><span class="lab">Food</span><div class="seg" id="diet"><button data-v="veg">Veg</button><button data-v="jain">Jain (no onion, garlic)</button><button data-v="nonveg">Non-veg ok</button></div></div>
+    <p class="hint">Quantities assume one full meal per person, with a little extra. Tick items as you buy them; your ticks are saved on this phone.</p>
+    <div class="row"><button class="main" id="copy">Copy shopping list</button><a class="btn" href="https://www.swiggy.com/instamart">Open Instamart</a></div>
+    <p class="hint" id="msg" role="status"></p>
+  </div>
+  <div class="card w" aria-live="polite" id="out"></div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Festival Party Planner, part of <a href="../">Pocket Apps</a>.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc}=PA;
+// items: [name, per person, unit, section]
+const F={
+ 'Diwali':{menu:{Starters:['Paneer tikka','Hara bhara kebab'],Mains:['Chhole','Shahi paneer','Jeera rice','Puri'],Sweets:['Kaju katli (bought)','Gulab jamun']},nv:['Chicken tikka'],
+  items:[['Paneer',90,'g','Dairy'],['Kabuli chana (dry)',50,'g','Grocery'],['Basmati rice',70,'g','Grocery'],['Atta',80,'g','Grocery'],['Oil',40,'ml','Grocery'],['Onion',80,'g','Vegetables'],['Tomato',80,'g','Vegetables'],['Spinach and peas',60,'g','Vegetables'],['Cream',20,'ml','Dairy'],['Curd',60,'g','Dairy'],['Kaju katli',60,'g','Sweets'],['Gulab jamun mix',25,'g','Sweets'],['Dry fruit boxes for guests',0.2,'boxes','Gifts']],
+  samagri:['Lakshmi-Ganesh idol or photo','Diyas (21 or more) and cotton wicks','Ghee or oil for diyas','Rangoli colours','Kumkum, haldi, chawal (akshat)','Marigold flowers and garland','Kalash, mango leaves, coconut','Batasha, kheel and khil-batasha','Agarbatti, dhoop, camphor','New coins or a silver coin for puja']},
+ 'Holi':{menu:{Starters:['Dahi vada','Aloo tikki'],Mains:['Chhole bhature','Pulao'],Sweets:['Gujiya','Thandai']},nv:['Mutton curry'],
+  items:[['Urad dal',35,'g','Grocery'],['Curd',120,'g','Dairy'],['Potato',120,'g','Vegetables'],['Kabuli chana (dry)',50,'g','Grocery'],['Maida',80,'g','Grocery'],['Rice',60,'g','Grocery'],['Khoya',40,'g','Dairy'],['Milk for thandai',250,'ml','Dairy'],['Thandai masala',15,'g','Grocery'],['Oil',60,'ml','Grocery'],['Herbal gulal',50,'g','Festival']],
+  samagri:['Wood and cow-dung cakes for Holika (if your society does it)','Roli, chawal, haldi','Raw cotton thread (kachcha soot)','Coconut and new wheat or chana stalks','Water lota']},
+ 'Navratri':{menu:{Starters:['Sabudana vada','Makhana chaat'],Mains:['Kuttu puri','Aloo sabzi in sendha namak','Samak rice khichdi'],Sweets:['Singhare ka halwa','Fruit raita']},nv:[],
+  items:[['Sabudana',40,'g','Grocery'],['Kuttu atta',60,'g','Grocery'],['Singhara atta',30,'g','Grocery'],['Samak rice',50,'g','Grocery'],['Potato',150,'g','Vegetables'],['Makhana',15,'g','Grocery'],['Peanuts',20,'g','Grocery'],['Curd',100,'g','Dairy'],['Ghee',30,'g','Dairy'],['Sendha namak',5,'g','Grocery'],['Seasonal fruit',150,'g','Fruit']],
+  samagri:['Kalash, coconut and mango leaves','Red chunri for the Devi','Jau (barley) and soil for sowing','Akhand jyoti diya and ghee','Roli, chawal, moli','Flowers and garland','Kanya pujan gifts and dakshina']},
+ 'Ganesh Chaturthi':{menu:{Starters:['Kothimbir vadi'],Mains:['Puran poli','Batata bhaji','Masale bhat'],Sweets:['Ukadiche modak','Besan laddoo']},nv:[],
+  items:[['Rice flour',40,'g','Grocery'],['Fresh coconut',0.15,'pcs','Fruit'],['Jaggery',40,'g','Grocery'],['Chana dal',40,'g','Grocery'],['Atta',60,'g','Grocery'],['Potato',100,'g','Vegetables'],['Rice',70,'g','Grocery'],['Coriander',10,'g','Vegetables'],['Ghee',30,'g','Dairy'],['Besan',25,'g','Grocery']],
+  samagri:['Eco-friendly Ganesh idol','Durva grass (21 blades)','Red flowers, hibiscus','Modak for naivedya','Janeu, kumkum, haldi, akshat','Banana leaves','Aarti thali, camphor, ghee diya']},
+ 'Raksha Bandhan':{menu:{Starters:['Samosa (bought)'],Mains:['Dal makhani','Paneer butter masala','Naan or roti','Jeera rice'],Sweets:['Ghevar (bought)','Kheer']},nv:['Butter chicken'],
+  items:[['Black urad (whole)',30,'g','Grocery'],['Paneer',90,'g','Dairy'],['Butter',20,'g','Dairy'],['Atta',90,'g','Grocery'],['Rice',60,'g','Grocery'],['Milk for kheer',150,'ml','Dairy'],['Tomato',80,'g','Vegetables'],['Ghevar',0.3,'pcs','Sweets'],['Samosa',1.5,'pcs','Snacks']],
+  samagri:['Rakhis','Roli, chawal for tilak','Diya','Sweets for the thali','Gifts or envelopes']},
+ 'Eid ul-Fitr':{menu:{Starters:['Dahi baray','Fruit chaat'],Mains:['Veg biryani','Mirchi ka salan','Raita'],Sweets:['Sheer khurma','Seviyan']},nv:['Mutton biryani','Chicken korma'],
+  items:[['Basmati rice',90,'g','Grocery'],['Vermicelli (seviyan)',25,'g','Grocery'],['Milk',200,'ml','Dairy'],['Dates and dry fruits',30,'g','Grocery'],['Curd',120,'g','Dairy'],['Onion',100,'g','Vegetables'],['Mixed fruit',150,'g','Fruit'],['Ghee',30,'g','Dairy'],['Biryani masala',4,'g','Grocery']],
+  samagri:['Itr (attar)','Eidi envelopes for children','Fresh dates for breaking bread','Prayer mats cleaned and ready']},
+ 'Christmas':{menu:{Starters:['Veg cutlets','Cheese bites'],Mains:['Vegetable stew with appam','Roast potatoes'],Sweets:['Plum cake (bought)','Kulkuls']},nv:['Roast chicken','Fish fry'],
+  items:[['Rice flour for appam',60,'g','Grocery'],['Coconut milk',100,'ml','Grocery'],['Mixed vegetables',150,'g','Vegetables'],['Potato',150,'g','Vegetables'],['Cheese',30,'g','Dairy'],['Plum cake',80,'g','Sweets'],['Maida',30,'g','Grocery'],['Butter',20,'g','Dairy']],
+  samagri:['Tree and lights','Star for the door','Crib set','Candles','Small gifts for Secret Santa']},
+ 'Lohri / Makar Sankranti':{menu:{Starters:['Til and gur chikki','Popcorn and peanuts'],Mains:['Sarson ka saag','Makki ki roti','Gajar ka halwa'],Sweets:['Til laddoo','Rewari']},nv:[],
+  items:[['Sarson and palak',250,'g','Vegetables'],['Makki atta',90,'g','Grocery'],['Carrot',150,'g','Vegetables'],['Milk',100,'ml','Dairy'],['Til (sesame)',25,'g','Grocery'],['Jaggery',40,'g','Grocery'],['Peanuts',30,'g','Grocery'],['Popcorn kernels',20,'g','Grocery'],['White butter',20,'g','Dairy']],
+  samagri:['Wood for the bonfire','Rewari, gajak, peanuts and popcorn to offer','Til for the fire']}
+};
+const VRAT=[['Sabudana',50,'g'],['Kuttu atta',60,'g'],['Potato',150,'g'],['Peanuts',20,'g'],['Makhana',15,'g'],['Sendha namak',5,'g'],['Curd',100,'g'],['Seasonal fruit',150,'g']];
+const JAIN_BAN=/onion|garlic|potato|carrot|radish/i;
+$('#fest').innerHTML=Object.keys(F).map(k=>`<option>${k}</option>`).join('');
+let diet='veg',ticks=PA.load('fest-ticks',{});PA.seg($('#diet'),diet,v=>{diet=v;draw()});
+const sv=PA.load('fest',null);if(sv){$('#fest').value=sv.f;$('#n').value=sv.n;$('#v').value=sv.v}
+const qty=(per,unit,n)=>{let t=per*n*1.1;if(unit==='g'||unit==='ml'){const big=unit==='g'?'kg':'L';return t>=1000?`${(Math.ceil(t/250)*250/1000).toLocaleString('en-IN')} ${big}`:`${Math.ceil(t/50)*50} ${unit}`}return `${Math.ceil(t)} ${unit}`};
+let text='';
+function draw(){
+  const f=F[$('#fest').value],n=Math.max(1,+$('#n').value||1),v=Math.min(n,Math.max(0,+$('#v').value||0)),eat=n-v,key=$('#fest').value;
+  PA.save('fest',{f:key,n,v});
+  const items=f.items.filter(i=>diet!=='jain'||!JAIN_BAN.test(i[0])).map(i=>({name:i[0],q:qty(i[1],i[2],i[3]==='Gifts'?n:eat),sec:i[3]}));
+  if(diet==='jain')items.push({name:'Raw banana or arbi (for Jain sabzi)',q:qty(120,'g',eat),sec:'Vegetables'});
+  if(diet==='nonveg'&&f.nv.length)items.push({name:'Chicken or mutton',q:qty(150,'g',eat),sec:'Meat'});
+  const vit=v?VRAT.map(i=>({name:i[0]+' (vrat)',q:qty(i[1],i[2],v),sec:'Vrat'})):[];
+  const all=[...items,...vit],secs=[...new Set(all.map(i=>i.sec))];
+  const menu=Object.entries(f.menu).map(([k,a])=>[k,diet==='jain'?a.map(x=>x.replace(/Aloo |Batata /,'Kachche kele ki ')):a]);
+  if(diet==='nonveg'&&f.nv.length)menu.push(['Non-veg',f.nv]);
+  text=`${key} party for ${n} (${v} fasting)\n`+secs.map(s=>`\n${s}\n`+all.filter(i=>i.sec===s).map(i=>`- ${i.name}: ${i.q}`).join('\n')).join('\n')+`\n\nPuja samagri\n`+f.samagri.map(s=>'- '+s).join('\n');
+  const tk=k=>ticks[key+'|'+k];
+  $('#out').innerHTML=`<h2>${esc(key)} for ${n}</h2><p class="hint" style="margin:0 0 10px">${eat} eating the full menu${v?`, ${v} on the vrat menu`:''}.</p>
+    <div class="menu">${menu.map(([k,a])=>`<div><b>${esc(k)}</b>${a.map(esc).join(', ')}</div>`).join('')}${v?`<div><b>Vrat menu</b>Sabudana khichdi, kuttu puri, aloo in sendha namak, makhana kheer</div>`:''}</div>
+    <h3>Shopping list</h3><div class="list">${secs.map(s=>`<p class="hint" style="margin:12px 0 2px;font-weight:700">${esc(s)}</p>`+all.filter(i=>i.sec===s).map(i=>`<label class="${tk(i.name)?'done':''}"><input type="checkbox" data-k="${esc(i.name)}" ${tk(i.name)?'checked':''}><span>${esc(i.name)}</span><em>${i.q}</em></label>`).join('')).join('')}</div>
+    <h3 style="margin-top:18px">Puja samagri</h3><div class="list">${f.samagri.map(s=>`<label class="${tk(s)?'done':''}"><input type="checkbox" data-k="${esc(s)}" ${tk(s)?'checked':''}><span>${esc(s)}</span></label>`).join('')}</div>`;
+}
+$('#out').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const id=$('#fest').value+'|'+k;if(e.target.checked)ticks[id]=1;else delete ticks[id];PA.save('fest-ticks',ticks);e.target.closest('label').classList.toggle('done',e.target.checked)});
+for(const id of ['fest','n','v'])$('#'+id).addEventListener('input',draw);
+$('#copy').addEventListener('click',()=>PA.copy(text,$('#msg')));
+draw();
+}
+</script>
+</body>
+</html>
