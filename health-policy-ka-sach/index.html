@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Policy Ka Sach</title>
+<meta name="description" content="Upload your health insurance policy and see the hidden catches in simple words: room rent limits, co-pay, waiting periods, sub-limits and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.drop{display:grid;place-items:center;text-align:center;gap:4px;border:2px dashed var(--mid);border-radius:18px;padding:26px 16px;cursor:pointer;position:relative;background:var(--bg)}
+.drop strong{font-size:18px;color:var(--acc)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.find h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.find p{margin:6px 0}
+.q{border-left:4px solid var(--mid);padding:6px 12px;margin:8px 0;font-size:15px;background:var(--panel);border-radius:0 10px 10px 0}
+mark{background:var(--warnbg);color:inherit;border-radius:3px;padding:0 2px}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.tally div{border-radius:16px;padding:12px 14px}
+.tally b{display:block;font-size:34px;font-weight:900;line-height:1}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a><a href="#how">What it checks</a></div>
+  <h1>Health Policy Ka Sach</h1>
+  <p class="lede">Upload your health insurance policy or paste its wording. See the catches that cut claims, in simple words, with the exact line from your policy.</p>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Your policy</h2>
+    <label class="drop" for="file"><strong>Drop the policy PDF</strong><span>or tap to choose it (PDF or .txt)</span><input type="file" id="file" accept=".pdf,.txt,application/pdf,text/plain"></label>
+    <p class="hint">The file is read on this device. Nothing is uploaded. Scanned photo PDFs have no text to read; paste the wording instead.</p>
+    <div class="f" style="margin-top:14px"><label for="text">Or paste the policy wording</label><textarea id="text" style="min-height:220px"></textarea></div>
+    <div class="row"><button class="main" id="go">Check this policy</button><button id="sample">Load a sample policy</button><button id="clear">Clear</button></div>
+    <div class="status" id="status" role="status"></div>
+  </div>
+  <div class="card w sticky" aria-live="polite">
+    <h2 id="rhead">What we found</h2>
+    <div class="tally" id="tally"></div>
+    <div id="out"><p class="empty">Add a policy to see its catches here.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="how" style="background:var(--panel)"><div class="wrap">
+  <h2>What it checks</h2>
+  <p class="hint" style="font-size:16px;max-width:70ch">The clauses that most often surprise people at claim time. It reads wording, so always confirm with the policy schedule and your insurer or advisor before you buy or claim.</p>
+  <div class="grid" id="list"></div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">Health Policy Ka Sach, part of <a href="../">Pocket Apps</a>. A reading aid, not insurance advice.</div></footer>
+
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc}=PA;
+const SAMPLE=`SAMPLE POLICY WORDING (made up for this demo)
+Section 2.1 In-patient hospitalisation. We will cover reasonable and customary charges for hospitalisation of more than 24 hours.
+Room rent, boarding and nursing expenses are payable up to 1% of the sum insured per day and ICU charges up to 2% of the sum insured per day. If the insured person occupies a room with rent higher than the eligible limit, all associated medical expenses shall be payable in the same proportion as the eligible room rent bears to the actual room rent.
+Section 2.4 Pre-hospitalisation medical expenses incurred up to 30 days before admission and post-hospitalisation expenses up to 60 days after discharge are covered.
+Section 3.1 A co-payment of 20% shall apply on every admissible claim if the insured person is aged 61 years or above at the time of entry.
+Section 3.2 Zone based co-payment: if treatment is taken in a Zone A city while premium is paid for Zone B, an additional co-payment of 15% applies.
+Section 4.1 Pre-existing diseases shall be covered after a waiting period of 48 months of continuous coverage.
+Section 4.2 Specified diseases and procedures such as cataract, hernia, joint replacement and piles shall be covered after a waiting period of 24 months.
+Section 4.3 Expenses during the first 30 days from the policy start date are not covered except for accidents.
+Section 5.1 Cataract surgery is limited to Rs. 40,000 per eye. Knee replacement is capped at Rs. 1,50,000 per knee.
+Section 5.3 Consumables and non-payable items such as gloves, masks and PPE kits are not covered.
+Section 6.1 Restoration benefit: the sum insured will be restored once in a policy year if it is exhausted.
+Section 6.2 Cumulative bonus of 10% of the sum insured for every claim-free year, up to a maximum of 50%.
+Section 6.3 Road ambulance charges are covered up to Rs. 2,000 per hospitalisation.
+Section 7 Maternity expenses are not covered.
+Section 8 Day care procedures are covered.`;
+// kind: bad hurts at claim time, warn check this, good helps you
+const R=[
+ {id:'room',t:'Room rent limit',re:/room rent[^.]{0,140}?\d+(\.\d+)?\s*%|single private (a\/?c )?room|room (rent|category)[^.]{0,80}(limit|cap|restrict|eligible)/i,kind:'bad',why:'If your room costs more than the limit, most insurers cut the whole bill in the same ratio, not just the room. A ₹6,000 room on a ₹4,000 limit can cut every charge by a third.',ask:'Is there any room rent limit? Is there a proportionate deduction?'},
+ {id:'roomok',t:'No room rent limit',re:/no (room rent )?(limit|cap|sub-?limit)s? on room|any room (category|type)/i,kind:'good',why:'You can choose any room without your claim being cut.'},
+ {id:'copay',t:'Co-payment',re:/co-?pay(ment)?[^.]{0,120}?\d{1,2}\s*%/i,kind:'bad',why:'You pay this share of every claim yourself, every time.',ask:'Is there any co-payment, including for age or zone?'},
+ {id:'zone',t:'Zone or city based co-pay',re:/zone[^.]{0,160}co-?pay|co-?pay[^.]{0,160}zone/i,kind:'bad',why:'Treatment in a costlier city than the one you paid for adds extra co-pay.'},
+ {id:'ped',t:'Waiting period for existing illnesses',re:/pre-?existing[^.]{0,180}?\d{1,2}\s*(years?|months?)/i,kind:'warn',why:'Diseases you already have (like diabetes or BP) are not covered until this time passes. Two years or less is good; three or four is long.',ask:'What is the waiting period for pre-existing diseases?'},
+ {id:'spec',t:'Waiting period for listed illnesses',re:/(specific|specified|listed|named) (illness|disease|ailment|treatment|procedure)[^.]{0,180}?\d{1,2}\s*(years?|months?)/i,kind:'warn',why:'Common surgeries like cataract, hernia or knee replacement are not covered at first, even if you develop them after buying.',ask:'Which illnesses have a waiting period, and how long?'},
+ {id:'init',t:'First 30 days not covered',re:/(first|initial) (30|thirty) days/i,kind:'warn',why:'Illnesses in the first month are not covered, except accidents. Normal for new policies; it should not apply when you port or renew.'},
+ {id:'sub',t:'Sub-limits on treatments',re:/(cataract|knee|hernia|joint replacement|piles|hysterectomy|stone|modern treatment|ayush)[^.]{0,120}(limited to|capped|up to|maximum|sub-?limit)|(limited to|capped|sub-?limit)[^.]{0,120}(cataract|knee|hernia|joint|piles|hysterectomy)/i,kind:'bad',why:'These treatments are paid only up to a fixed amount, however big your sum insured is. The rest comes from your pocket.',ask:'Are there sub-limits on any treatment, like cataract or knee replacement?'},
+ {id:'cons',t:'Consumables not covered',re:/(consumables|non-?payable items)[^.]{0,120}(not (covered|payable)|excluded)/i,kind:'bad',why:'Gloves, masks, syringes and similar items can be 5 to 15% of a hospital bill. Without cover, you pay them.',ask:'Are consumables covered, or is there an add-on for them?'},
+ {id:'consok',t:'Consumables covered',re:/consumables[^.]{0,80}(are |shall be )?(covered|payable)(?! not)/i,kind:'good',why:'Small items on the bill are paid too.',not:/not (covered|payable)/i},
+ {id:'ded',t:'Deductible',re:/deductible[^.]{0,100}?(₹|rs\.?|inr)\s?[\d,]+/i,kind:'bad',why:'You pay this amount first on each claim or each year before the policy pays anything.'},
+ {id:'mat',t:'Maternity',re:/maternity[^.]{0,160}/i,kind:'warn',why:'Check whether delivery costs are covered and after how long. Many policies exclude it or need 2 to 4 years.'},
+ {id:'rest',t:'Sum insured restored',re:/(restoration|restore[sd]?|recharge|reinstatement)[^.]{0,80}(benefit|sum insured)/i,kind:'good',why:'If you use up your cover, it refills for a later claim in the same year. Check whether it works for the same illness.'},
+ {id:'ncb',t:'No-claim bonus',re:/(no.?claim bonus|cumulative bonus)[^.]{0,140}?\d{1,3}\s*%/i,kind:'good',why:'Your cover grows for every year without a claim.'},
+ {id:'pre',t:'Before and after hospital costs',re:/pre-?hospitali[sz]ation[^.]{0,120}?\d{2,3}\s*days/i,kind:'good',why:'Tests and medicines before admission and after discharge are paid for this many days. 30 and 60 days is standard; 60 and 180 is better.'},
+ {id:'day',t:'Day care treatments',re:/day ?care/i,kind:'good',why:'Treatments that need less than 24 hours in hospital, like chemotherapy or cataract, are covered.'},
+ {id:'amb',t:'Ambulance limit',re:/ambulance[^.]{0,100}?(₹|rs\.?|inr)\s?[\d,]+/i,kind:'warn',why:'Ambulance cost is paid only up to this amount.'},
+ {id:'mora',t:'Moratorium period',re:/moratorium/i,kind:'good',why:'After 5 continuous years (60 months), the insurer cannot reject a claim for non-disclosure, except for fraud.'}
+];
+const MUST=['room','copay','ped','spec','sub','cons'];
+const sentences=t=>t.replace(/\r/g,'').split(/(?<=[.;])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>3);
+function hl(s,re){const m=s.match(re);if(!m)return esc(s);const k=m.index;return esc(s.slice(0,k))+'<mark>'+esc(m[0])+'</mark>'+esc(s.slice(k+m[0].length))}
+$('#list').innerHTML=R.filter(r=>r.kind!=='good'||r.id==='rest').map(r=>`<div class="card w"><h3>${r.t}</h3><p class="hint" style="margin:0">${esc(r.why)}</p></div>`).join('');
+function check(){
+  const text=$('#text').value.trim();
+  if(text.length<40){$('#status').className='status err';$('#status').textContent='Add the policy wording first: a PDF, a .txt file or pasted text.';return}
+  const ss=sentences(text),found=[];
+  for(const r of R){const s=ss.find(x=>r.re.test(x)&&!(r.not&&r.not.test(x)));if(s)found.push({...r,s})}
+  const ids=new Set(found.map(f=>f.id));
+  if(ids.has('roomok'))found.splice(found.findIndex(f=>f.id==='room'),ids.has('room')?1:0);
+  const bad=found.filter(f=>f.kind==='bad'),warn=found.filter(f=>f.kind==='warn'),good=found.filter(f=>f.kind==='good');
+  const missing=MUST.filter(id=>!ids.has(id)&&!(id==='room'&&ids.has('roomok'))&&!(id==='cons'&&ids.has('consok'))).map(id=>R.find(r=>r.id===id));
+  $('#rhead').textContent=bad.length?`${bad.length} catch${bad.length>1?'es':''} that can cut a claim`:'No big catches found in this text';
+  $('#tally').innerHTML=`<div class="p-bad"><b>${bad.length}</b>Hurts claims</div><div class="p-warn"><b>${warn.length}</b>Check this</div><div class="p-ok"><b>${good.length}</b>Good for you</div>`;
+  const block=(arr,cls,lab)=>arr.map(f=>`<div class="item find"><h3>${esc(f.t)} <span class="pill ${cls}">${lab}</span></h3><p>${esc(f.why)}</p><div class="q">${hl(f.s,f.re)}</div></div>`).join('');
+  $('#out').innerHTML=block(bad,'p-bad','Hurts claims')+block(warn,'p-warn','Check this')+block(good,'p-ok','Good')+
+    (missing.length?`<div class="item"><h3>Not found in this text: ask your insurer</h3><ul class="clean">${missing.map(m=>`<li>${esc(m.ask)}</li>`).join('')}</ul></div>`:'');
+  $('#status').className='status';$('#status').textContent=`Read ${ss.length} sentences.`;
+  if(innerWidth<860)$('#rhead').scrollIntoView({behavior:'smooth'});
+}
+async function readPdf(f){
+  $('#status').className='status';$('#status').textContent='Reading the PDF…';
+  if(!window.pdfjsLib)await new Promise((ok,bad)=>{const s=document.createElement('script');s.src='../assets/lib/pdf.min.js';s.onload=ok;s.onerror=bad;document.head.append(s)});
+  pdfjsLib.GlobalWorkerOptions.workerSrc='../assets/lib/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let out='';
+  for(let i=1;i<=pdf.numPages;i++){const c=await (await pdf.getPage(i)).getTextContent();out+=c.items.map(it=>it.str+(it.hasEOL?'\n':' ')).join('')+'\n';$('#status').textContent=`Reading page ${i} of ${pdf.numPages}…`}
+  return out;
+}
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+  try{const t=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?await readPdf(f):await f.text();
+    if(t.trim().length<40){$('#status').className='status err';$('#status').textContent='This file has almost no text. It may be a scanned photo; paste the wording instead.';return}
+    $('#text').value=t;check()}catch(err){$('#status').className='status err';$('#status').textContent='Could not read that file. If it is password-protected, open it, copy the text and paste it here.'}});
+$('#go').addEventListener('click',check);
+$('#sample').addEventListener('click',()=>{$('#text').value=SAMPLE;check()});
+$('#clear').addEventListener('click',()=>{$('#text').value='';$('#out').innerHTML='<p class="empty">Add a policy to see its catches here.</p>';$('#tally').innerHTML='';$('#rhead').textContent='What we found';$('#status').textContent=''});
+$('#text').value=SAMPLE;check();$('#status').textContent='Showing a made-up sample policy. Upload or paste yours.';
+}
+</script>
+</body>
+</html>

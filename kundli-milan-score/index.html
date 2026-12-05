@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kundli Milan Score</title>
+<meta name="description" content="Enter both birth details and get the Ashtakoota guna milan score out of 36, a Mangal dosha check and a plain-language summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.person h3{color:var(--acc)}
+.kb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.kb .m{height:8px;border-radius:4px;background:var(--line);grid-column:1/-1;overflow:hidden}
+.kb .m i{display:block;height:100%;background:var(--acc)}
+.kb small{grid-column:1/-1;color:var(--soft);font-size:14px}
+.ring{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a><a href="#about">How it is scored</a></div>
+  <h1>Kundli Milan Score</h1>
+  <p class="lede">Enter both birth details. Get the traditional guna milan score out of 36, a Mangal dosha check and what it means in plain words.</p>
+</div></header>
+<main>
+<section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Birth details</h2>
+    <p class="hint" style="margin:0 0 14px">Times are Indian Standard Time. Pick the nearest city. Sample details are filled in.</p>
+    <div id="people"></div>
+    <div class="row"><button class="main" id="go">Match kundli</button></div>
+    <div class="status" id="status" role="status"></div>
+  </div>
+  <div class="card w sticky" aria-live="polite" id="res"></div>
+</div></section>
+<section class="band" id="about" style="background:var(--panel)"><div class="wrap">
+  <h2>How it is scored</h2>
+  <p class="hint" style="font-size:16px;max-width:72ch">Ashtakoota milan compares the Moon's nakshatra and rashi of the boy and the girl across 8 areas, worth 36 points in all. 18 or more is traditionally seen as acceptable. Positions use the sidereal zodiac with Lahiri ayanamsa. Families and pandits also look at exceptions (dosha parihar) and the full charts, which this first version does not cover. This is tradition, not science: a guide for a conversation, not a verdict on two people.</p>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">Kundli Milan Score, part of <a href="../">Pocket Apps</a>. Calculated on your device.</div></footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/lib/astronomy.min.js"></script>
+<script src="../assets/jyotish.js"></script>
+<script>
+{
+const {$,esc}=PA,J=Jyotish;
+const P=[{k:'b',lab:'Boy',name:'Rahul',date:'1996-03-14',time:'07:30',city:'Delhi'},{k:'g',lab:'Girl',name:'Priya',date:'1998-08-22',time:'18:45',city:'Pune'}];
+const saved=PA.load('kundli',null);if(saved)saved.forEach((s,i)=>Object.assign(P[i],s));
+const cityOpts=c=>Object.keys(J.CITIES).sort().map(x=>`<option${x===c?' selected':''}>${x}</option>`).join('');
+$('#people').innerHTML=P.map(p=>`<div class="person" style="margin-bottom:10px"><h3>${p.lab}</h3><div class="f"><label for="${p.k}n">Name</label><input id="${p.k}n" value="${esc(p.name)}"></div>
+  <div class="three"><div class="f"><label for="${p.k}d">Birth date</label><input type="date" id="${p.k}d" value="${p.date}"></div><div class="f"><label for="${p.k}t">Birth time</label><input type="time" id="${p.k}t" value="${p.time}"></div><div class="f"><label for="${p.k}c">Birth city</label><select id="${p.k}c">${cityOpts(p.city)}</select></div></div></div>`).join('');
+// tables
+const VARNA=[3,2,1,4,3,2,1,4,3,2,1,4]; // Aries.. by rashi: 4 Brahmin,3 Kshatriya,2 Vaishya,1 Shudra
+const VN={4:'Brahmin',3:'Kshatriya',2:'Vaishya',1:'Shudra'};
+const vashyaOf=(r,deg)=>{const h=(deg%30)<15;return r===0||r===1?'C':r===2||r===5||r===6||r===10?'M':r===3||r===11?'J':r===4?'V':r===7?'K':r===8?(h?'M':'C'):r===9?(h?'C':'J'):'M'};
+const VT={C:{C:2,M:1,J:1,V:.5,K:1},M:{C:1,M:2,J:.5,V:0,K:1},J:{C:1,M:.5,J:2,V:1,K:1},V:{C:.5,M:0,J:1,V:2,K:0},K:{C:1,M:1,J:1,V:0,K:2}};
+const VNm={C:'Chatushpada',M:'Manava',J:'Jalachara',V:'Vanachara',K:'Keeta'};
+const YONI=['Horse','Elephant','Sheep','Serpent','Serpent','Dog','Cat','Sheep','Cat','Rat','Rat','Cow','Buffalo','Tiger','Buffalo','Tiger','Deer','Deer','Dog','Monkey','Mongoose','Monkey','Lion','Horse','Lion','Cow','Elephant'];
+const ENEMY=[['Horse','Buffalo'],['Elephant','Lion'],['Sheep','Monkey'],['Serpent','Mongoose'],['Dog','Deer'],['Cat','Rat'],['Cow','Tiger']];
+const LORD=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
+const FR={Sun:{f:['Moon','Mars','Jupiter'],e:['Venus','Saturn']},Moon:{f:['Sun','Mercury'],e:[]},Mars:{f:['Sun','Moon','Jupiter'],e:['Mercury']},Mercury:{f:['Sun','Venus'],e:['Moon']},Jupiter:{f:['Sun','Moon','Mars'],e:['Mercury','Venus']},Venus:{f:['Mercury','Saturn'],e:['Sun','Moon']},Saturn:{f:['Mercury','Venus'],e:['Sun','Moon','Mars']}};
+const rel=(a,b)=>a===b?'s':FR[a].f.includes(b)?'f':FR[a].e.includes(b)?'e':'n';
+const GANA='DMRMDMDDRRMMDRDRDRRMMDRRMMD'; // D deva, M manushya, R rakshasa by nakshatra
+const GN={D:'Deva',M:'Manushya',R:'Rakshasa'};
+const NADI=[0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2],NN=['Adi','Madhya','Antya'];
+function koot(b,g){
+  const out=[];
+  out.push({n:'Varna',max:1,s:VARNA[b.rashi]>=VARNA[g.rashi]?1:0,d:`${VN[VARNA[b.rashi]]} and ${VN[VARNA[g.rashi]]}`,w:'Temperament and work outlook'});
+  const vb=vashyaOf(b.rashi,b.moon),vg=vashyaOf(g.rashi,g.moon);out.push({n:'Vashya',max:2,s:VT[vb][vg],d:`${VNm[vb]} and ${VNm[vg]}`,w:'Natural attraction and give-and-take'});
+  const t1=((b.nak-g.nak+27)%27)%9+1,t2=((g.nak-b.nak+27)%27)%9+1,bad=x=>[3,5,7].includes(x);out.push({n:'Tara',max:3,s:(bad(t1)?0:1.5)+(bad(t2)?0:1.5),d:`Counts ${t1} and ${t2}`,w:'Health and fortune together'});
+  const yb=YONI[b.nak],yg=YONI[g.nak],en=ENEMY.some(([x,y])=>(x===yb&&y===yg)||(x===yg&&y===yb));out.push({n:'Yoni',max:4,s:yb===yg?4:en?0:2,d:`${yb} and ${yg}`,w:'Physical and intimate compatibility'});
+  const lb=LORD[b.rashi],lg=LORD[g.rashi],r1=rel(lb,lg),r2=rel(lg,lb),pr=[r1,r2].sort().join('');
+  const gm=r1==='s'?5:{ff:5,fn:4,nn:3,ef:1,en:.5,ee:0}[pr];out.push({n:'Graha Maitri',max:5,s:gm,d:`${lb} and ${lg}`,w:'Mental friendship and outlook'});
+  const gb=GANA[b.nak],gg=GANA[g.nak],gp=[gb,gg].sort().join('');out.push({n:'Gana',max:6,s:gb===gg?6:{DM:5,MR:0,DR:1}[gp],d:`${GN[gb]} and ${GN[gg]}`,w:'Nature and behaviour'});
+  const d1=((b.rashi-g.rashi+12)%12)+1,d2=((g.rashi-b.rashi+12)%12)+1,pair=[d1,d2].sort((x,y)=>x-y).join('/');out.push({n:'Bhakoot',max:7,s:['2/12','5/9','6/8'].includes(pair)?0:7,d:`Rashis ${pair} apart`,w:'Family welfare, money and children'});
+  out.push({n:'Nadi',max:8,s:NADI[b.nak]===NADI[g.nak]?0:8,d:`${NN[NADI[b.nak]]} and ${NN[NADI[g.nak]]}`,w:'Health and genes, the heaviest koota'});
+  return out;
+}
+const MANGAL=[1,2,4,7,8,12];
+const house=(planet,from)=>((planet-from+12)%12)+1;
+function run(){
+  const C=P.map(p=>{p.name=$('#'+p.k+'n').value.trim()||p.lab;p.date=$('#'+p.k+'d').value;p.time=$('#'+p.k+'t').value||'12:00';p.city=$('#'+p.k+'c').value;
+    if(!p.date)return null;const [y,m,d]=p.date.split('-').map(Number),[h,mi]=p.time.split(':').map(Number),[lat,lon]=J.CITIES[p.city];
+    return {...J.chart(J.ist(y,m,d,h,mi),lat,lon),name:p.name}});
+  if(C.includes(null)){$('#status').className='status err';$('#status').textContent='Add both birth dates.';return}
+  PA.save('kundli',P.map(({name,date,time,city})=>({name,date,time,city})));
+  const [b,g]=C,K=koot(b,g),tot=K.reduce((s,k)=>s+k.s,0);
+  const verdict=tot>=28?['Very good match','p-ok']:tot>=18?['Acceptable match','p-mid']:['Below the usual 18','p-bad'];
+  const md=C.map(c=>{const hl=house(c.marsR,c.lagR),hm=house(c.marsR,c.rashi);return {l:MANGAL.includes(hl),m:MANGAL.includes(hm),hl,hm}});
+  const mdTxt=(c,x)=>`${esc(c.name)}: Mars in house ${x.hl} from lagna${x.l?' (Mangal dosha)':''}, house ${x.hm} from Moon${x.m?' (Mangal dosha)':''}.`;
+  const both=md[0].l===md[1].l;
+  const weak=K.filter(k=>k.s===0).map(k=>k.n);
+  $('#res').innerHTML=`<div class="ring"><div class="big">${tot}<span style="font-size:24px;color:var(--soft)">/36</span></div><span class="pill ${verdict[1]}">${verdict[0]}</span></div>
+    <p style="margin:0 0 10px"><b>${esc(b.name)}</b>: ${J.NAK[b.nak]} nakshatra (pada ${b.pada}), ${J.RASHI[b.rashi]} rashi, lagna ${J.RASHI[b.lagR]}.<br><b>${esc(g.name)}</b>: ${J.NAK[g.nak]} nakshatra (pada ${g.pada}), ${J.RASHI[g.rashi]} rashi, lagna ${J.RASHI[g.lagR]}.</p>
+    <p style="margin:0 0 6px">${tot>=18?`The score clears the traditional 18 out of 36.`:`The score is under the traditional 18 out of 36.`}${weak.length?` ${weak.join(' and ')} scored zero${weak.includes('Nadi')||weak.includes('Bhakoot')?', which families usually discuss with a pandit, as exceptions often apply':''}.`:' No koota scored zero.'}</p>
+    ${K.map(k=>`<div class="kb"><b>${k.n}</b><span>${k.s} / ${k.max}</span><div class="m"><i style="width:${100*k.s/k.max}%"></i></div><small>${k.w}. ${esc(k.d)}.</small></div>`).join('')}
+    <div class="kb"><b>Mangal dosha</b><span class="pill ${md[0].l||md[1].l?(both?'p-mid':'p-warn'):'p-ok'}">${md[0].l||md[1].l?(both?'Both have it: balanced':'Only one has it'):'None'}</span><small>${mdTxt(b,md[0])} ${mdTxt(g,md[1])} Traditionally, if both have it, it cancels out.</small></div>`;
+  $('#status').className='status';$('#status').textContent='';
+}
+$('#go').addEventListener('click',run);
+run();
+}
+</script>
+</body>
+</html>

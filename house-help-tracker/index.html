@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Help Tracker</title>
+<meta name="description" content="Track attendance, leaves, advances and monthly pay for your maid, cook or driver. Speak in Hinglish: 'Sunita aaj nahi aayi'.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .h{font-size:13px;color:var(--soft);text-align:center}
+.cal button{min-height:46px;padding:2px;border-radius:10px;font-size:14px;flex-direction:column;gap:0;line-height:1.1}
+.cal button small{font-size:11px;font-weight:700}
+.cal .P{background:var(--okbg);color:var(--ok);border-color:transparent}
+.cal .A{background:var(--badbg);color:var(--bad);border-color:transparent}
+.cal .H{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.cal .O{background:var(--panel);color:var(--soft)}
+.cal .fut{opacity:.35}
+.mic{border-radius:99px}
+.mic.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>House Help Tracker</h1>
+  <p class="lede">Attendance, leaves, advances and this month's pay for your maid, cook or driver. Tap a day, or just say it: "Sunita aaj nahi aayi".</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <div class="tabs" id="tabs"></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><button id="prevM" aria-label="Previous month">←</button><h2 id="mname" style="margin:0;font-size:22px"></h2><button id="nextM" aria-label="Next month">→</button></div>
+    <div class="cal" id="cal"></div>
+    <p class="hint">Tap a day to switch: present, absent, half day, holiday. Days are present unless you change them.</p>
+    <div class="row" style="margin-top:8px"><button class="mic" id="mic">🎙 Speak in Hinglish</button><input id="say" placeholder='Or type: "Sunita kal half day", "Ramesh ko 500 advance"' style="flex:1 1 220px"><button id="doSay">Add</button></div>
+    <p class="status" id="status" role="status"></p>
+  </div>
+  <div class="card w sticky">
+    <h2 id="pname">Pay this month</h2>
+    <div class="big" id="pay">₹0</div>
+    <table style="margin-top:12px" id="calc"></table>
+    <h3 style="margin-top:20px">Settings for <span id="sname"></span></h3>
+    <div class="two"><div class="f"><label for="nm">Name</label><input id="nm"></div><div class="f"><label for="role">Work</label><input id="role" placeholder="Cook, cleaning, driver"></div></div>
+    <div class="two"><div class="f"><label for="sal">Monthly pay</label><div class="unit"><input id="sal" type="number" inputmode="numeric" min="0"><span>₹</span></div></div><div class="f"><label for="pl">Paid leaves a month</label><input id="pl" type="number" inputmode="numeric" min="0" max="31"></div></div>
+    <div class="f"><label for="adv">Add advance or bonus (minus for bonus)</label><div class="row"><div class="unit" style="flex:1"><input id="adv" type="number" inputmode="numeric"><span>₹</span></div><button id="addAdv">Add</button></div></div>
+    <div class="row"><button id="addH">Add another person</button><button id="delH">Remove this person</button></div>
+    <p class="hint">Saved only on this phone.</p>
+  </div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">House Help Tracker, part of <a href="../">Pocket Apps</a>.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc,inr}=PA;
+const today=new Date();
+let S=PA.load('help',null);
+if(!S){const k=PA.ymd(new Date(today.getFullYear(),today.getMonth(),Math.max(1,today.getDate()-2))).slice(0,10),k2=PA.ymd(new Date(today.getFullYear(),today.getMonth(),Math.max(1,today.getDate()-5)));
+  S={cur:0,H:[{name:'Sunita',role:'Cleaning and dishes',sal:6000,pl:2,days:{[k]:'A',[k2]:'H'},adv:{}},{name:'Ramesh',role:'Cook',sal:9000,pl:2,days:{},adv:{}}]}}
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+const save=()=>PA.save('help',S),H=()=>S.H[S.cur];
+const mk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const NEXT={P:'A',A:'H',H:'O',O:'P'},LAB={P:'In',A:'Off',H:'Half',O:'Holiday'};
+function draw(){
+  if(!S.H.length)S.H.push({name:'New person',role:'',sal:5000,pl:2,days:{},adv:{}});
+  S.cur=Math.min(S.cur,S.H.length-1);const h=H();
+  $('#tabs').innerHTML=S.H.map((x,i)=>`<button aria-pressed="${i===S.cur}" data-i="${i}">${esc(x.name)}</button>`).join('');
+  $('#mname').textContent=view.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate(),first=(new Date(y,m,1).getDay()+6)%7;
+  let c='Mon Tue Wed Thu Fri Sat Sun'.split(' ').map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first);
+  let A=0,Hf=0,O=0,P=0,counted=0;
+  for(let d=1;d<=n;d++){const dt=new Date(y,m,d),k=PA.ymd(dt),fut=dt>today,st=h.days[k]||'P';
+    if(!fut){counted++;if(st==='A')A++;else if(st==='H')Hf++;else if(st==='O')O++;else P++}
+    c+=`<button class="${fut?'fut':st}" data-k="${k}" ${fut?'disabled':''} aria-label="${d} ${LAB[st]}">${d}<small>${fut?'':LAB[st]}</small></button>`}
+  $('#cal').innerHTML=c;
+  const leave=A+Hf/2,extra=Math.max(0,leave-h.pl),perDay=h.sal/n,ded=extra*perDay,adv=(h.adv[mk(view)]||[]).reduce((s,a)=>s+a,0),pay=h.sal-ded-adv;
+  $('#pname').textContent=`${h.name}'s pay for ${view.toLocaleDateString('en-IN',{month:'long'})}`;
+  $('#pay').textContent=inr(pay);
+  $('#calc').innerHTML=`<tr><td>Monthly pay</td><td class="n">${inr(h.sal)}</td></tr><tr><td>Leaves so far<br><small class="hint">${A} full, ${Hf} half, ${O} holidays (not counted)</small></td><td class="n">${leave} days</td></tr>
+    <tr><td>Paid leaves allowed</td><td class="n">${h.pl} days</td></tr><tr><td>Cut for ${extra} extra day${extra===1?'':'s'}<br><small class="hint">${inr(perDay)} a day (${inr(h.sal)} ÷ ${n} days)</small></td><td class="n">−${inr(ded)}</td></tr>
+    <tr><td>Advances this month${adv<0?' (net bonus)':''}</td><td class="n">${adv>=0?'−':'+'}${inr(Math.abs(adv))}</td></tr><tr class="tot"><td>To pay</td><td class="n">${inr(pay)}</td></tr>`;
+  $('#sname').textContent=h.name;$('#nm').value=h.name;$('#role').value=h.role;$('#sal').value=h.sal;$('#pl').value=h.pl;
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.cur=+b.dataset.i;save();draw()}});
+$('#cal').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const h=H(),k=b.dataset.k,n=NEXT[h.days[k]||'P'];if(n==='P')delete h.days[k];else h.days[k]=n;save();draw()});
+$('#prevM').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()});
+$('#nextM').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()});
+for(const id of ['nm','role','sal','pl'])$('#'+id).addEventListener('change',()=>{const h=H();h.name=$('#nm').value.trim()||h.name;h.role=$('#role').value.trim();h.sal=Math.max(0,+$('#sal').value||0);h.pl=Math.max(0,+$('#pl').value||0);save();draw()});
+$('#addAdv').addEventListener('click',()=>{const v=parseFloat($('#adv').value);if(!v)return;const k=mk(view);(H().adv[k]=H().adv[k]||[]).push(v);$('#adv').value='';save();draw()});
+$('#addH').addEventListener('click',()=>{S.H.push({name:'Person '+(S.H.length+1),role:'',sal:5000,pl:2,days:{},adv:{}});S.cur=S.H.length-1;save();draw();$('#nm').focus()});
+let armed=false;$('#delH').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='Tap again to remove';setTimeout(()=>{armed=false;e.target.textContent='Remove this person'},4000);return}S.H.splice(S.cur,1);S.cur=0;armed=false;e.target.textContent='Remove this person';save();draw()});
+// Hinglish commands
+function say(t){
+  const s=t.toLowerCase(),st=$('#status');
+  const h=S.H.find(x=>s.includes(x.name.toLowerCase()))||(S.H.length===1?S.H[0]:null);
+  if(!h){st.className='status err';st.textContent=`Say a name first: ${S.H.map(x=>x.name).join(', ')}.`;return}
+  const d=new Date(today);if(/\bkal\b|yesterday/.test(s))d.setDate(d.getDate()-1);if(/\bparso\b/.test(s))d.setDate(d.getDate()-2);const k=PA.ymd(d);
+  const num=s.match(/(\d[\d,]*)/);
+  if(/advance|udhaar|diye|diya|bonus/.test(s)&&num){const v=+num[1].replace(/,/g,'')*(/bonus/.test(s)?-1:1);(h.adv[k.slice(0,7)]=h.adv[k.slice(0,7)]||[]).push(v);st.className='status';st.textContent=`${h.name}: ${v>0?'advance':'bonus'} of ${inr(Math.abs(v))} added.`}
+  else if(/half|aadha|adha/.test(s)){h.days[k]='H';st.className='status';st.textContent=`${h.name}: half day on ${d.toLocaleDateString('en-IN')}.`}
+  else if(/nahi|nahin|absent|chhutti|chutti|leave|off/.test(s)){h.days[k]='A';st.className='status';st.textContent=`${h.name}: absent on ${d.toLocaleDateString('en-IN')}.`}
+  else if(/aayi|aaya|aai|aaye|present|aa gay/.test(s)){delete h.days[k];st.className='status';st.textContent=`${h.name}: present on ${d.toLocaleDateString('en-IN')}.`}
+  else{st.className='status err';st.textContent='Try: "Sunita aaj nahi aayi", "Ramesh kal half day", "Sunita ko 500 advance".';return}
+  S.cur=S.H.indexOf(h);view=new Date(d.getFullYear(),d.getMonth(),1);save();draw();
+}
+$('#doSay').addEventListener('click',()=>{say($('#say').value);$('#say').value=''});
+$('#say').addEventListener('keydown',e=>{if(e.key==='Enter'){say($('#say').value);$('#say').value=''}});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$('#mic').hidden=true;
+else{const r=new SR();r.lang='en-IN';r.interimResults=false;
+  r.onresult=e=>{const t=e.results[0][0].transcript;$('#say').value=t;say(t)};
+  r.onend=()=>$('#mic').classList.remove('on');r.onerror=()=>{$('#status').className='status err';$('#status').textContent='Could not hear that. Check microphone permission, or type instead.'};
+  $('#mic').addEventListener('click',()=>{try{r.start();$('#mic').classList.add('on');$('#status').className='status';$('#status').textContent='Listening…'}catch(e){}})}
+draw();
+}
+</script>
+</body>
+</html>

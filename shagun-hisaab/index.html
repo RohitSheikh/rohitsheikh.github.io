@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shagun Hisaab</title>
+<meta name="description" content="Keep track of shagun given and received at weddings and functions, and know what to give back.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.fam{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.fam:first-child{border-top:0}
+.fam .sub{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.fam .ent{grid-column:1/-1;display:none}
+.fam.open .ent{display:block}
+.ent table{font-size:14px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpis div{background:var(--bg);border-radius:14px;padding:10px 12px}
+.kpis b{display:block;font-size:clamp(20px,3vw,28px);font-weight:900;color:var(--acc);white-space:nowrap}
+.x{min-height:36px;padding:4px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Shagun Hisaab</h1>
+  <p class="lede">Note every lifafa you give and get. See the balance with each family, and a fair amount to give back next time.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Add an entry</h2>
+    <div class="f"><span class="lab">Type</span><div class="seg" id="dir"><button data-v="got">We received</button><button data-v="gave">We gave</button></div></div>
+    <div class="two">
+      <div class="f"><label for="who">Family or person</label><input id="who" list="names" autocomplete="off" placeholder="Sharma ji (Lajpat Nagar)"><datalist id="names"></datalist></div>
+      <div class="f"><label for="amt">Amount</label><div class="unit"><input id="amt" type="number" inputmode="numeric" min="0" placeholder="1101"><span>₹</span></div></div>
+    </div>
+    <div class="two">
+      <div class="f"><label for="ev">Occasion</label><input id="ev" list="evs" placeholder="Rohan's wedding"><datalist id="evs"><option>Wedding</option><option>Engagement</option><option>Griha pravesh</option><option>Mundan</option><option>Birthday</option><option>Diwali</option><option>Eid</option><option>Baby shower</option></datalist></div>
+      <div class="f"><label for="dt">Date</label><input id="dt" type="date"></div>
+    </div>
+    <div class="f"><label for="nt">Note (gift, gold, sweets)</label><input id="nt" placeholder="Optional"></div>
+    <div class="row"><button class="main" id="add">Save entry</button><span class="status" id="status" role="status" style="margin:0"></span></div>
+  </div>
+  <div class="card w sticky">
+    <h2>Balance by family</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="f"><label for="q" class="hint">Search</label><input id="q" placeholder="Name or occasion"></div>
+    <div id="list"></div>
+    <div class="row" style="margin-top:14px"><button id="copy">Copy as text</button><button id="reset">Clear all entries</button></div>
+    <p class="hint" id="copied" role="status"></p>
+    <p class="hint">Saved only in this browser on this phone. Copy it now and then to keep a backup.</p>
+  </div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Shagun Hisaab, part of <a href="../">Pocket Apps</a>.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc,inr}=PA;
+const SAMPLE=[{dir:'got',who:'Sharma family',amt:5100,ev:'Our wedding',dt:'2025-02-10',nt:''},{dir:'gave',who:'Sharma family',amt:2100,ev:'Rohan\'s engagement',dt:'2025-11-02',nt:''},{dir:'got',who:'Verma uncle',amt:1100,ev:'Griha pravesh',dt:'2025-06-15',nt:'Silver coin too'},{dir:'gave',who:'Gupta ji',amt:1100,ev:'Wedding',dt:'2025-12-01',nt:''},{dir:'got',who:'Gupta ji',amt:501,ev:'Mundan',dt:'2024-08-20',nt:''}];
+let E=PA.load('shagun',null),sample=false;if(!E){E=SAMPLE;sample=true}
+let dir='got';PA.seg($('#dir'),dir,v=>dir=v);
+$('#dt').value=PA.ymd(new Date());
+// shagun amounts end in 1: 1100 becomes 1101
+const shagun=n=>{n=Math.round(n);return n%10===0?n+1:n};
+function draw(){
+  const q=$('#q').value.trim().toLowerCase(),fam={};
+  for(const [i,e] of E.entries()){(fam[e.who]=fam[e.who]||{who:e.who,got:0,gave:0,list:[]});const f=fam[e.who];f[e.dir]+=e.amt;f.list.push({...e,i})}
+  const got=E.filter(e=>e.dir==='got').reduce((s,e)=>s+e.amt,0),gave=E.filter(e=>e.dir==='gave').reduce((s,e)=>s+e.amt,0);
+  $('#kpis').innerHTML=`<div>Received<b>${inr(got)}</b></div><div>Given<b>${inr(gave)}</b></div><div>Families<b>${Object.keys(fam).length}</b></div>`;
+  const fs=Object.values(fam).filter(f=>!q||f.who.toLowerCase().includes(q)||f.list.some(e=>(e.ev||'').toLowerCase().includes(q))).sort((a,b)=>Math.abs(b.got-b.gave)-Math.abs(a.got-a.gave));
+  $('#list').innerHTML=(sample?'<p class="hint">These are sample entries. Your first save replaces them.</p>':'')+(fs.length?fs.map(f=>{const bal=f.got-f.gave,last=[...f.list].sort((a,b)=>b.dt.localeCompare(a.dt))[0];
+    const lastGot=[...f.list].filter(e=>e.dir==='got').sort((a,b)=>b.dt.localeCompare(a.dt))[0];
+    return `<div class="fam" tabindex="0"><b>${esc(f.who)}</b><span class="pill ${bal>0?'p-warn':bal<0?'p-ok':'p-mid'}">${bal>0?'We owe about '+inr(bal):bal<0?'They owe '+inr(-bal):'Even'}</span>
+      <span class="sub">Got ${inr(f.got)}, gave ${inr(f.gave)}. ${lastGot?`For their ${inr(lastGot.amt)}, a usual return is <b>${inr(shagun(lastGot.amt))}</b> to <b>${inr(shagun(Math.ceil(lastGot.amt*1.1/100)*100))}</b>.`:''} Tap to see entries.</span>
+      <div class="ent"><table>${f.list.sort((a,b)=>b.dt.localeCompare(a.dt)).map(e=>`<tr><td>${esc(e.dt)}</td><td>${esc(e.ev||'')}${e.nt?' · '+esc(e.nt):''}</td><td class="n">${e.dir==='got'?'+':'−'}${inr(e.amt)}</td><td class="n"><button class="x" data-del="${e.i}" aria-label="Delete entry">Delete</button></td></tr>`).join('')}</table></div></div>`}).join(''):'<p class="empty">No entries yet.</p>');
+  $('#names').innerHTML=Object.keys(fam).map(n=>`<option value="${esc(n)}">`).join('');
+}
+$('#add').addEventListener('click',()=>{const who=$('#who').value.trim(),amt=parseFloat($('#amt').value);
+  if(!who||!(amt>0)){$('#status').className='status err';$('#status').textContent='Add a name and an amount.';return}
+  if(sample){E=[];sample=false}
+  E.push({dir,who,amt,ev:$('#ev').value.trim(),dt:$('#dt').value||PA.ymd(new Date()),nt:$('#nt').value.trim()});PA.save('shagun',E);
+  $('#status').className='status';$('#status').textContent='Saved.';$('#amt').value='';$('#nt').value='';draw()});
+$('#list').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();if(sample){E=E.filter((_,i)=>i!==+d.dataset.del)}else{E.splice(+d.dataset.del,1);PA.save('shagun',E)}draw();return}
+  const f=e.target.closest('.fam');if(f)f.classList.toggle('open')});
+$('#list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('fam'))e.target.classList.toggle('open')});
+$('#q').addEventListener('input',draw);
+$('#copy').addEventListener('click',()=>PA.copy(E.map(e=>`${e.dt}, ${e.who}, ${e.dir==='got'?'received':'gave'} ${e.amt}, ${e.ev}${e.nt?', '+e.nt:''}`).join('\n'),$('#copied')));
+let armed=false;$('#reset').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='Tap again to delete all';setTimeout(()=>{armed=false;e.target.textContent='Clear all entries'},4000);return}E=[];sample=false;PA.save('shagun',E);draw();e.target.textContent='Clear all entries';armed=false});
+draw();
+}
+</script>
+</body>
+</html>
