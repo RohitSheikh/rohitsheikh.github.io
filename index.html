@@ -170,6 +170,25 @@ h2{font-size:clamp(38px,5.6vw,72px);font-weight:900;letter-spacing:-.035em;line-
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips span{border:1px solid rgba(167,123,255,.3);background:rgba(167,123,255,.1);color:#efe7ff;padding:5px 12px;border-radius:99px;font-size:14px}
 
+.acad{margin-top:40px}
+.acad-row{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ablock{padding-right:28px}
+.ablock+.ablock{padding:0 0 0 28px;border-left:1px solid var(--line)}
+.skhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:44px 0 18px}
+.skhead h3{font-size:clamp(26px,2.6vw,32px);font-weight:900;letter-spacing:-.02em;margin:0}
+.skgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.skc{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:22px;padding:24px 20px 22px;transition:transform .35s,border-color .35s,box-shadow .35s}
+.skc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.skc::after{content:"";position:absolute;right:-50px;top:-50px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--c2),transparent 70%);opacity:.22;transition:opacity .35s,transform .5s}
+.skc:hover{transform:translateY(-6px);border-color:rgba(220,203,255,.38);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.skc:hover::after{opacity:.45;transform:scale(1.3)}
+.ski{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-size:18px;box-shadow:0 8px 24px rgba(124,77,255,.35)}
+.skc h4{margin:16px 0 4px;font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.skc p{min-height:2.8em;margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.4}
+.skc ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:9px}
+.skc li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#f1eaff}
+.skc li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--c1);box-shadow:0 0 10px var(--c1);transform:rotate(45deg)}
+
 /* contact */
 #contact .wrap{text-align:center}
 .big-cta{font-size:clamp(48px,9vw,128px);font-weight:900;letter-spacing:-.05em;line-height:.92;margin:18px 0 0}
@@ -195,6 +214,8 @@ footer a{color:var(--light)}
  .links{justify-content:space-between}.links a{padding:8px 6px;font-size:11px;letter-spacing:.02em;white-space:nowrap}.links a i{display:none}
  section{padding-top:130px}
  .panel,.edu-grid{grid-template-columns:1fr}
+ .acad-row{grid-template-columns:1fr;gap:26px}.ablock{padding:0}.ablock+.ablock{padding:26px 0 0;border-left:0;border-top:1px solid var(--line)}
+ .skgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .rh{grid-template-columns:44px minmax(0,1fr) 36px;gap:12px}
  .rh .s,.rh .c{display:none}
  .rbi{grid-template-columns:1fr;padding:0 4px 26px 4px}
@@ -202,6 +223,8 @@ footer a{color:var(--light)}
  .cgrid{grid-template-columns:1fr}
  .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (max-width:1180px) and (min-width:981px){.skgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.skgrid{grid-template-columns:1fr}}
 @media (hover:none){.peek{display:none}}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -246,28 +269,33 @@ footer a{color:var(--light)}
   <div class="tag rv">01 // <b>Education</b></div>
   <h2 class="rv">Where I learned</h2>
   <p class="sub rv">IIT Guwahati engineering, a Lean Six Sigma certification from KPMG, and skills built over 8+ years of running consumer businesses.</p>
-  <div class="edu-grid">
-    <div class="ecard rv">
-      <div class="ehead"><h3>Academic excellence</h3><span class="badge">Degree &amp; certification</span></div>
-      <div class="inst">
-        <div class="crest"><img src="assets/iitg-logo.png" alt="IIT Guwahati logo" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'IITG'}))"></div>
-        <div><h4>IIT Guwahati</h4><div class="deg">B.Tech, Chemical Science and Technology</div><div class="sm">Indian Institute of Technology Guwahati · 2012 – 2016</div></div>
+  <div class="ecard acad rv">
+    <div class="ehead"><h3>Academic Excellence</h3><span class="badge">Degree &amp; Certification</span></div>
+    <div class="acad-row">
+      <div class="ablock">
+        <div class="inst">
+          <div class="crest"><img src="assets/iitg-logo.png" alt="IIT Guwahati logo"></div>
+          <div><h4>IIT Guwahati</h4><div class="deg">B.Tech, Chemical Science &amp; Technology</div><div class="sm">Indian Institute of Technology Guwahati · 2012 – 2016</div></div>
+        </div>
+        <div class="caps"><span class="cap hl"><b>AIR 3740</b>·IIT-JEE 2012</span><span class="cap"><b>B.Tech</b>·Class of 2016</span></div>
       </div>
-      <div class="caps"><span class="cap hl"><b>AIR 3740</b>·IIT-JEE 2012</span><span class="cap"><b>B.Tech</b>·Class of 2016</span><span class="cap"><b>4 years</b>·Guwahati, Assam</span></div>
-      <div class="inst" style="margin-top:26px">
-        <div class="crest k"><b>KPMG</b></div>
-        <div><h4>Lean Six Sigma</h4><div class="deg">Certification by KPMG</div><div class="sm">Process improvement and waste reduction</div></div>
+      <div class="ablock">
+        <div class="inst">
+          <div class="crest k"><b>KPMG</b></div>
+          <div><h4>Lean Six Sigma</h4><div class="deg">Certification by KPMG</div><div class="sm">Process Improvement &amp; Waste Reduction</div></div>
+        </div>
+        <div class="caps"><span class="cap"><b>Certified</b>·KPMG</span><span class="cap"><b>Applied In</b>·Collections, Telesales, Control Tower</span></div>
       </div>
-      <div class="caps"><span class="cap"><b>Certified</b>·KPMG</span><span class="cap"><b>Used in</b>·collections, telesales and control tower</span></div>
     </div>
-    <div class="ecard rv">
-      <div class="ehead"><h3>Skills</h3><span class="badge">By category</span></div>
-      <div class="sk"><h5><i>◆</i>Strategy</h5><div class="chips"><span>Business strategy</span><span>Growth strategy</span><span>Go-to-market</span><span>P&amp;L ownership</span><span>Product strategy</span></div></div>
-      <div class="sk"><h5><i>●</i>Team building &amp; leadership</h5><div class="chips"><span>Building teams 0 to 1</span><span>Leading 400+ people</span><span>Hiring</span><span>Performance reviews</span><span>Incentive design</span><span>Stakeholder management</span></div></div>
-      <div class="sk"><h5><i>▲</i>Operations</h5><div class="chips"><span>Process design</span><span>Program management</span><span>Sales &amp; operations</span><span>Vendor management</span><span>Cost optimisation</span></div></div>
-      <div class="sk"><h5><i>■</i>Data &amp; growth</h5><div class="chips"><span>Data analysis</span><span>Live metric tracking</span><span>Funnel &amp; channel strategy</span><span>Growth marketing</span><span>User centricity</span></div></div>
-      <div class="sk"><h5><i>✦</i>AI &amp; building</h5><div class="chips"><span>Building apps with AI</span><span>AI workflows &amp; prompting</span><span>Shipping web apps</span><span>Rapid prototyping</span></div></div>
-    </div>
+  </div>
+
+  <div class="skhead rv"><h3>Skills</h3><span class="badge">5 Categories</span></div>
+  <div class="skgrid">
+    <div class="skc rv" style="--c1:#a77bff;--c2:#6d3fe0"><div class="ski">◆</div><h4>Strategy</h4><p>Where to play and how to win.</p><ul><li>Business Strategy</li><li>Go-To-Market</li><li>P&amp;L Ownership</li><li>Market Expansion</li><li>Product Strategy</li></ul></div>
+    <div class="skc rv" style="--c1:#d07bff;--c2:#9b3fc8"><div class="ski">●</div><h4>Leadership</h4><p>Building teams that hit targets.</p><ul><li>Team Building 0 → 1</li><li>Hiring &amp; Talent</li><li>Performance Management</li><li>Incentive Design</li><li>Stakeholder Management</li></ul></div>
+    <div class="skc rv" style="--c1:#8b9bff;--c2:#4f46e5"><div class="ski">▲</div><h4>Operations</h4><p>Making work run smoothly at scale.</p><ul><li>Process Design</li><li>Program Management</li><li>Lean Six Sigma</li><li>Vendor Management</li><li>Cost Optimisation</li></ul></div>
+    <div class="skc rv" style="--c1:#c9a8ff;--c2:#7c4dff"><div class="ski">■</div><h4>Data &amp; Growth</h4><p>Finding what users really do.</p><ul><li>Data Analysis</li><li>User Centricity</li><li>Growth Marketing</li><li>Funnel Strategy</li><li>Channel Strategy</li></ul></div>
+    <div class="skc rv" style="--c1:#f0b4ff;--c2:#a43fd8"><div class="ski">✦</div><h4>AI &amp; Building</h4><p>Turning ideas into live products.</p><ul><li>Building With AI</li><li>Prompt Engineering</li><li>Rapid Prototyping</li><li>Shipping Web Apps</li><li>21 Live Apps</li></ul></div>
   </div>
 </div></section>
 
