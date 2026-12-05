@@ -96,7 +96,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band" id="apps"><div class="wrap">
   <h2 class="sec">The apps</h2>
-  <p class="sub">Two are live and the rest are being built, one batch at a time. Each card says what it does in one line.</p>
+  <p class="sub">All 21 are live. Tap any card to open it. Each card says what it does in one line.</p>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -132,11 +132,11 @@ const A=[
  ['Old vs New Tax Regime','Money','Which tax regime saves you more, in rupees, plus the documents you are missing.','old-vs-new-tax-regime/'],
  ['Train Connection Check','Travel','Check whether a late train still makes your connection, with options if not.','train-connection-check/'],
  ['Tatkal Booking Planner','Travel','Exact booking time, best quota and backup trains for your route.','tatkal-booking-planner/'],
- ['Weekend Trip Finder','Travel','Three trips within 300 km of your city, with a day plan.'],
- ['Pilgrimage Planner','Faith','Char Dham, Vaishno Devi, Tirupati or Ajmer, planned with darshan and weather tips.'],
- ['Interview Practice (Hinglish)','Career','Mock interviews for bank PO, MBA and startup roles, with feedback in Hinglish.'],
- ['Resume to Website','Career','Turn a resume and projects into a simple website.'],
- ['NCERT Doubt Solver','Career','Step-by-step help for NCERT questions in your own language.']
+ ['Weekend Trip Finder','Travel','Three trips within 300 km of your city, with a day plan.','weekend-trip-finder/'],
+ ['Pilgrimage Planner','Faith','Char Dham, Vaishno Devi, Tirupati or Ajmer, planned with darshan and weather tips.','pilgrimage-planner/'],
+ ['Interview Practice (Hinglish)','Career','Mock interviews for bank PO, MBA and startup roles, with feedback in Hinglish.','interview-practice/'],
+ ['Resume to Website','Career','Turn a resume and projects into a simple website.','resume-to-website/'],
+ ['NCERT Doubt Solver','Career','Step-by-step help for NCERT questions in your own language.','ncert-doubt-solver/']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cats=['All',...new Set(A.map(a=>a[1]))];let cur='All';

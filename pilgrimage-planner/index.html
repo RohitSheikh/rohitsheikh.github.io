@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilgrimage Planner</title>
+<meta name="description" content="Plan Char Dham, Vaishno Devi, Tirupati, Ajmer Sharif, Kashi, Golden Temple, Shirdi, Puri or Amarnath: best months, weather warnings, darshan booking, day plan and packing list.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:10px 0 4px}
+.months span{font-size:12px;text-align:center;padding:6px 0;border-radius:6px;background:var(--line)}
+.months span.g{background:var(--ok);color:#fff}.months span.x{background:var(--bad);color:#fff}.months span.now{outline:2px solid var(--acc);outline-offset:1px}
+.alert{border-radius:16px;padding:14px 16px;margin:12px 0}
+.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+.day b{white-space:nowrap;color:var(--acc)}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Pilgrimage Planner</h1>
+  <p class="lede">Choose the yatra and your month. See if it is a good time, the weather to expect, how to book darshan, a day-by-day plan and what to pack.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Your yatra</h2>
+    <div class="f"><label for="p">Place</label><select id="p"></select></div>
+    <div class="two"><div class="f"><label for="m">Month</label><select id="m"></select></div><div class="f"><label for="from">Travelling from</label><input id="from" value="Delhi"></div></div>
+    <label class="chk"><input type="checkbox" id="elder"> Travelling with elders or small children</label>
+    <div id="side"></div>
+  </div>
+  <div class="card w sticky" id="out" aria-live="polite"></div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Pilgrimage Planner, part of <a href="../">Pocket Apps</a>. Dates, slots and rules change every year: confirm on the official site before you travel.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc}=PA;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+// good months, avoid months {m: reason}, days, reach, book [label,url], plan[], pack[], elder note
+const Y={
+ 'Char Dham (Uttarakhand)':{good:[5,6,9,10],avoid:{7:'Heavy monsoon: landslides often block roads',8:'Heavy monsoon: landslides often block roads',11:'Temples close for winter around Diwali-Bhai Dooj',12:'Temples closed for winter',1:'Temples closed for winter',2:'Temples closed for winter',3:'Temples closed for winter'},days:'10 to 12 days by road',reach:'Fly or train to Dehradun or Haridwar, then road. Helicopter to Kedarnath from Phata or Guptkashi.',
+  book:[['Compulsory yatra registration','https://registrationandtouristcare.uk.gov.in/'],['Kedarnath helicopter (IRCTC HeliYatra)','https://www.heliyatra.irctc.co.in/']],
+  plan:['Haridwar: Ganga aarti, rest','Drive to Barkot','Yamunotri trek (6 km) and back','Drive to Uttarkashi','Gangotri darshan','Drive to Guptkashi','Kedarnath trek (16 km) or helicopter','Darshan, return to Guptkashi','Drive to Badrinath, darshan, Mana village','Return to Rishikesh'],
+  pack:['Warm jacket, thermals, woollen cap','Rain poncho and waterproof shoes','Personal medicines, ORS, Diamox only if your doctor advises','ID card and registration printout','Torch and power bank'],elder:'Kedarnath and Yamunotri treks are steep and above 3,000 m. Book pony, palki or the helicopter, and get a health check before you go.'},
+ 'Vaishno Devi (Katra)':{good:[3,4,5,9,10,11],avoid:{7:'Monsoon: slippery track and landslide risk',8:'Monsoon: slippery track and landslide risk',1:'Very cold; snow near Bhairon temple'},days:'2 to 3 days',reach:'Train to Shri Mata Vaishno Devi Katra station, or fly to Jammu and drive 50 km.',
+  book:[['Yatra registration, helicopter, Bhawan stay','https://www.maavaishnodevi.org/']],
+  plan:['Reach Katra, collect RFID yatra card, rest','Start the 13 km climb before dawn, darshan at Bhawan, Bhairon temple','Descend, rest and return'],
+  pack:['Comfortable walking shoes','Light jacket (it is colder at the top)','Small backpack, water bottle','ID card for the RFID card','Rain cover in any season'],elder:'Take the battery car from Ardhkuwari, a pony or palki, or the helicopter from Katra to Sanjichhat.'},
+ 'Tirupati (Tirumala)':{good:[9,10,11,12,1,2],avoid:{4:'Very hot and very crowded in summer holidays',5:'Very hot and very crowded in summer holidays'},days:'2 days',reach:'Fly or train to Tirupati, then bus or taxi up the ghat road to Tirumala.',
+  book:[['Special entry darshan, rooms (TTD)','https://ttdevasthanams.ap.gov.in/']],
+  plan:['Reach Tirupati, go up to Tirumala, check in','Darshan at your slot time, then Akasa Ganga and Papavinasanam','Padmavathi temple at Tiruchanoor, return'],
+  pack:['Traditional dress: dhoti or kurta-pyjama for men, saree or salwar with dupatta for women','ID card used in booking','No phones or bags inside; use the free lockers'],elder:'Senior citizens and the differently abled have a separate darshan slot; book it on the TTD site.'},
+ 'Ajmer Sharif Dargah':{good:[10,11,12,1,2,3],avoid:{5:'Extreme heat, often above 45 °C',6:'Extreme heat, often above 45 °C'},days:'1 to 2 days',reach:'Train to Ajmer Junction, or fly to Kishangarh (30 km) or Jaipur (135 km).',
+  book:[['No booking needed; check the Urs dates if you want to avoid or join the crowds','https://dargah.gov.in/']],
+  plan:['Ziyarat at the dargah, offer chadar and flowers','Adhai Din ka Jhonpra, Ana Sagar lake, then Pushkar (15 km) if you like'],
+  pack:['A scarf or cap to cover your head','Light cotton clothes','Small change for donations'],elder:'Lanes near the dargah are crowded; go early morning and keep wallets in front pockets.'},
+ 'Kashi Vishwanath (Varanasi)':{good:[10,11,12,1,2,3],avoid:{5:'Very hot',6:'Very hot',7:'Ghats flood during monsoon; boat rides may stop',8:'Ghats flood during monsoon; boat rides may stop'},days:'2 to 3 days',reach:'Train to Varanasi Junction or Banaras, or fly to Varanasi airport.',
+  book:[['Sugam darshan and aarti tickets','https://shrikashivishwanath.org/']],
+  plan:['Evening Ganga aarti at Dashashwamedh Ghat','Dawn boat ride, Kashi Vishwanath darshan, Annapurna temple','Sarnath, Kaal Bhairav, return'],
+  pack:['Comfortable sandals (lots of walking on ghats)','A light shawl for dawn boat rides in winter','No phones, bags or pens inside the temple: lockers outside'],elder:'Use the Kashi Vishwanath Dham corridor entrance; e-rickshaws reach close to it.'},
+ 'Golden Temple (Amritsar)':{good:[10,11,12,2,3],avoid:{5:'Very hot',6:'Very hot',1:'Dense fog can delay trains and flights'},days:'2 days',reach:'Train to Amritsar Junction, or fly to Amritsar.',
+  book:[['No booking needed; free stay at the sarai is first come','https://sgpc.net/']],
+  plan:['Evening darshan, langar, Palki Sahib ceremony at night','Early morning darshan, Jallianwala Bagh, Partition Museum, Attari-Wagah ceremony in the afternoon'],
+  pack:['Head cover (scarves are given free too)','Socks are not allowed inside; leave shoes at the free shoe counter','Warm clothes in winter'],elder:'Wheelchairs are available at the main entrance; the parikrama is about 1 km of marble floor.'},
+ 'Shirdi Sai Baba':{good:[10,11,12,1,2,3],avoid:{5:'Hot and crowded'},days:'1 to 2 days',reach:'Train to Sainagar Shirdi, or fly to Shirdi airport. Mumbai and Pune are 4 to 6 hours by road.',
+  book:[['Darshan and aarti passes, rooms','https://online.sai.org.in/']],
+  plan:['Darshan and evening aarti','Kakad aarti at dawn, Dwarkamai, Chavadi, then Shani Shingnapur (70 km) if you like'],
+  pack:['Light clothes','ID for darshan passes','Small bag only; lockers available'],elder:'Senior citizen darshan queues are separate; ask at the gate.'},
+ 'Jagannath Puri':{good:[10,11,12,1,2],avoid:{4:'Hot and humid',5:'Hot and humid'},days:'2 to 3 days',reach:'Train to Puri, or fly to Bhubaneswar (60 km).',
+  book:[['Temple information; Rath Yatra dates','https://shreejagannatha.in/']],
+  plan:['Darshan at Jagannath temple (Hindus only inside), Mahaprasad at Ananda Bazar','Konark Sun Temple and Chandrabhaga beach','Chilika Lake or Bhubaneswar temples on the way back'],
+  pack:['No leather items, phones or cameras inside the temple','Cotton clothes, sunscreen','Cash for prasad'],elder:'Rath Yatra (June-July) has huge crowds; elders may prefer another month.'},
+ 'Amarnath':{good:[7,8],avoid:{1:'Closed',2:'Closed',3:'Closed',4:'Closed',5:'Closed',6:'Yatra usually starts late June or early July; check dates',9:'Closed after Raksha Bandhan',10:'Closed',11:'Closed',12:'Closed'},days:'4 to 5 days',reach:'Fly or train to Jammu or fly to Srinagar, then road to Baltal or Pahalgam base camps.',
+  book:[['Compulsory registration and health certificate (SASB)','https://jksasb.nic.in/']],
+  plan:['Reach Jammu or Srinagar','Drive to Baltal (short, steep) or Pahalgam (longer, gentler)','Trek or helicopter to the holy cave, darshan','Return to base camp','Drive back'],
+  pack:['Compulsory Health Certificate from an authorised doctor','Warm layers, raincoat, gloves','Good trekking shoes','Dry fruits, glucose'],elder:'There is an age limit for this yatra (usually 13 to 70); check the current rules before planning.'}
+};
+$('#p').innerHTML=Object.keys(Y).map(k=>`<option>${k}</option>`).join('');
+$('#m').innerHTML=MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');$('#m').value=new Date().getMonth()+2>12?1:new Date().getMonth()+2;
+const sv=PA.load('yatra',null);if(sv){$('#p').value=sv.p;$('#m').value=sv.m}
+function draw(){
+  const k=$('#p').value,y=Y[k],m=+$('#m').value,el=$('#elder').checked;PA.save('yatra',{p:k,m});
+  const ok=y.good.includes(m),bad=y.avoid[m];
+  $('#side').innerHTML=`<div class="months">${MON.map((x,i)=>`<span class="${y.good.includes(i+1)?'g':y.avoid[i+1]?'x':''} ${i+1===m?'now':''}" title="${x}">${x[0]}</span>`).join('')}</div><p class="hint">Green is the best time, red is best avoided.</p>
+    <h3 style="margin-top:14px">Getting there from ${esc($('#from').value||'your city')}</h3><p class="hint">${esc(y.reach)}</p>`;
+  $('#out').innerHTML=`<h2>${esc(k)}</h2><p class="hint" style="margin:0">${y.days}</p>
+    <div class="alert ${bad?'p-bad':ok?'p-ok':'p-warn'}"><b>${MON[m-1]}: ${bad?'not a good time':ok?'a good time to go':'possible, not the best'}</b><br>${esc(bad||(ok?'Pleasant weather and the yatra is open.':'Check the weather forecast and crowd days before you book.'))}</div>
+    <h3>Book before you go</h3><ul class="clean">${y.book.map(([l,u])=>`<li><a href="${u}">${esc(l)}</a></li>`).join('')}</ul>
+    <h3 style="margin-top:14px">Day by day</h3><div class="day">${y.plan.map((p,i)=>`<b>Day ${i+1}</b><span>${esc(p)}</span>`).join('')}</div>
+    <h3 style="margin-top:14px">Pack</h3><ul class="clean">${y.pack.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+    ${el?`<div class="alert p-warn"><b>With elders or children</b><br>${esc(y.elder)}</div>`:''}`;
+}
+for(const id of ['p','m','from','elder'])$('#'+id).addEventListener('input',draw);
+draw();
+}
+</script>
+</body>
+</html>

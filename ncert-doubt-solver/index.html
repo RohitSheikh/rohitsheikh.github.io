@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCERT Doubt Solver</title>
+<meta name="description" content="Snap or type a question from your NCERT book. Get the method step by step, the chapter it comes from, and a ready prompt to ask Claude for the full answer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 52px;border:1px solid var(--line);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.bar2{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}.bar2 i{display:block;height:100%;width:0;background:var(--acc)}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>NCERT Doubt Solver</h1>
+  <p class="lede">Stuck on a question? Snap the page or type it. See which chapter it is from, the method step by step, and get a ready prompt to ask Claude for the full answer.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Your question</h2>
+    <div class="two">
+      <div class="f"><label for="cls">Class</label><select id="cls"><option>6</option><option>7</option><option>8</option><option selected>9</option><option>10</option><option>11</option><option>12</option></select></div>
+      <div class="f"><label for="sub">Subject</label><select id="sub"><option value="auto">Find it for me</option><option>Maths</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>History</option><option>Geography</option><option>Civics</option><option>Economics</option><option>English</option></select></div>
+    </div>
+    <div class="f"><span class="lab">Explain in</span><div class="seg" id="lang"><button data-v="en">English</button><button data-v="hi">Hinglish</button><button data-v="hn">हिन्दी</button></div></div>
+    <div class="f"><label for="pic">Photo of the question (optional)</label><input type="file" id="pic" accept="image/*" capture="environment"><span class="hint">Printed text reads best. Handwriting may not work. The photo stays on your phone.</span><div class="bar2" id="prog" hidden><i></i></div></div>
+    <div class="f"><label for="q">Question</label><textarea id="q" style="min-height:120px">Solve the quadratic equation 2x² − 7x + 3 = 0 by using the quadratic formula.</textarea></div>
+    <p class="hint" id="msg" role="status"></p>
+  </div>
+  <div class="card w sticky" aria-live="polite">
+    <span class="lab">This looks like</span>
+    <div class="big" id="topic" style="font-size:clamp(24px,3.4vw,34px)"></div>
+    <p class="hint" id="where"></p>
+    <h3>How to solve it</h3>
+    <ol class="steps" id="steps"></ol>
+    <h3 style="margin-top:16px">Get the full answer</h3>
+    <p class="hint">Try the steps yourself first. Then check with Claude. The prompt asks it to teach you, not just give the answer.</p>
+    <div class="row"><a class="btn main" id="ask" target="_blank" rel="noopener">Ask Claude</a><button id="cp">Copy prompt</button></div>
+  </div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">NCERT Doubt Solver, part of <a href="../">Pocket Apps</a>. It shows the method only. Check final answers with your teacher or book.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc}=PA;
+let lang=PA.load('nc-lang','en');PA.seg($('#lang'),lang,v=>{lang=v;PA.save('nc-lang',v);run()});
+// [subject, topic, keywords regex, chapter hint by class, steps en, steps hi(Hinglish)]
+const R=[
+['Maths','Quadratic equations',/quadratic|x²|x\^2|x2\s*[+−-]|discriminant|roots? of/i,'Class 10, Chapter 4 (Quadratic Equations)',
+ ['Write it as ax² + bx + c = 0 and note a, b and c.','Find the discriminant D = b² − 4ac. If D is below 0 there are no real roots.','Use x = (−b ± √D) ÷ 2a. Work out the + and the − answers separately.','Put each answer back into the equation to check it gives 0.'],
+ ['Equation ko ax² + bx + c = 0 form me likho, a, b, c note karo.','D = b² − 4ac nikalo. D negative hai to real roots nahi.','x = (−b ± √D) ÷ 2a lagao, + aur − dono alag se.','Dono answers wapas daal ke check karo ki 0 aata hai.']],
+['Maths','Linear equations in two variables',/pair of linear|two variables|simultaneous|substitution|elimination|cross.?multipl/i,'Class 10, Chapter 3 (Pair of Linear Equations)',
+ ['Write both equations neatly, one below the other.','Pick a method: substitution (make x or y the subject) or elimination (make one coefficient equal).','Solve for one variable, then put it back to find the other.','Check both values in both equations.'],
+ ['Dono equations ek ke neeche ek likho.','Method chuno: substitution ya elimination.','Ek variable nikalo, phir doosre me daalo.','Dono values dono equations me check karo.']],
+['Maths','Trigonometry',/sin|cos|tan|cosec|sec\b|cot|trigonometr|angle of elevation|angle of depression/i,'Class 10, Chapters 8 and 9 (Trigonometry and its Applications)',
+ ['Draw a right triangle and mark the angle, the known side and the side you need.','Pick the ratio that links them: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.','Put in the standard value (like tan 30° = 1/√3) and solve.','For identities, change everything to sin and cos, then simplify one side until it matches the other.'],
+ ['Right triangle banao, angle aur sides mark karo.','Sahi ratio chuno: sin, cos ya tan.','Standard value daalo (jaise tan 30° = 1/√3) aur solve karo.','Identity ho to sab sin aur cos me badlo, ek side simplify karo.']],
+['Maths','Area, volume and mensuration',/area|volume|surface|cylinder|cone|sphere|hemisphere|cuboid|cube|perimeter|circumference/i,'Class 8 Chapter 11, Class 9 Chapter 13, Class 10 Chapters 11 and 12',
+ ['Draw the shape and write every measurement with its unit.','Write the formula first, for example volume of cylinder = πr²h.','Make all units the same (all cm or all m) before you put numbers in.','Calculate, use π = 22/7 if the numbers are multiples of 7, and write the unit (cm², cm³) at the end.'],
+ ['Shape banao, saari measurements unit ke saath likho.','Pehle formula likho, jaise cylinder ka volume = πr²h.','Saari units same karo.','Calculate karo aur end me unit likhna mat bhoolo.']],
+['Maths','Arithmetic progressions',/\bA\.?P\.?\b|arithmetic progression|nth term|common difference|sum of first/i,'Class 10, Chapter 5 (Arithmetic Progressions)',
+ ['Find the first term a and the common difference d (second term minus first).','For the nth term use aₙ = a + (n − 1)d.','For the sum use Sₙ = n/2 × [2a + (n − 1)d].','Put the numbers in carefully and check the sign of d.'],
+ ['Pehla term a aur common difference d nikalo.','nth term: aₙ = a + (n − 1)d.','Sum: Sₙ = n/2 × [2a + (n − 1)d].','Numbers dhyaan se daalo, d ka sign check karo.']],
+['Maths','Probability and statistics',/probabilit|dice|coin|cards?\b|mean|median|mode|frequency/i,'Class 9 Chapter 12, Class 10 Chapters 13 and 14',
+ ['For probability, count all possible outcomes and the ones you want.','Probability = favourable outcomes ÷ total outcomes. It is always between 0 and 1.','For mean, median or mode, make a neat table first.','Use the right formula and show each column of the table.'],
+ ['Total outcomes aur favourable outcomes gino.','Probability = favourable ÷ total.','Mean, median, mode ke liye pehle table banao.','Sahi formula lagao aur har column dikhao.']],
+['Physics','Motion',/velocity|speed|acceleration|motion|distance|displacement|v\s*=\s*u|s\s*=\s*ut/i,'Class 9, Chapter 8 (Motion)',
+ ['Write what is given (u, v, a, t, s) and what is asked.','Change units: km/h to m/s by multiplying by 5/18.','Pick the equation that has your known values: v = u + at, s = ut + ½at², or v² = u² + 2as.','Solve and write the answer with its unit.'],
+ ['Given (u, v, a, t, s) aur asked likho.','km/h ko m/s me badlo: × 5/18.','Sahi equation chuno: v = u + at, s = ut + ½at², v² = u² + 2as.','Solve karo, unit ke saath answer likho.']],
+['Physics','Force and laws of motion',/force|newton|momentum|inertia|friction|mass.*acceleration/i,'Class 9, Chapter 9 (Force and Laws of Motion)',
+ ['List mass, velocities and time given.','Use F = ma, or momentum p = mv.','For collisions, total momentum before = total momentum after.','Write the answer in newtons (N) or kg m/s.'],
+ ['Mass, velocity, time list karo.','F = ma ya p = mv lagao.','Collision me pehle ka total momentum = baad ka.','Answer N ya kg m/s me likho.']],
+['Physics','Electricity',/current|voltage|resistance|ohm|circuit|resistor|series|parallel|power.*watt|potential difference/i,'Class 10, Chapter 12 (Electricity)',
+ ['Draw the circuit and mark every resistor.','Series: add resistances. Parallel: 1/R = 1/R₁ + 1/R₂ + …','Use Ohm’s law V = IR to find the missing value.','For power use P = VI or P = I²R.'],
+ ['Circuit draw karo, resistors mark karo.','Series me add, parallel me 1/R = 1/R₁ + 1/R₂.','V = IR se missing value nikalo.','Power: P = VI ya I²R.']],
+['Physics','Light',/mirror|lens|refraction|reflection|focal|image|magnification|concave|convex/i,'Class 10, Chapter 10 (Light: Reflection and Refraction)',
+ ['Note the sign rules: distances against the light are negative.','Mirror: 1/v + 1/u = 1/f. Lens: 1/v − 1/u = 1/f.','Magnification m = −v/u for mirrors and v/u for lenses.','Say if the image is real or virtual, upright or inverted.'],
+ ['Sign convention yaad rakho.','Mirror: 1/v + 1/u = 1/f. Lens: 1/v − 1/u = 1/f.','Magnification nikalo.','Image real/virtual, seedhi/ulti batao.']],
+['Chemistry','Chemical reactions and equations',/balance|reaction|equation.*chemical|oxidation|reduction|displacement|decomposition|combination/i,'Class 10, Chapter 1 (Chemical Reactions and Equations)',
+ ['Write the word equation, then the formulae.','Count atoms of each element on both sides.','Add numbers in front (never change formulae) until both sides match.','Add state symbols (s), (l), (g), (aq) and name the type of reaction.'],
+ ['Pehle word equation, phir formula likho.','Dono taraf har element ke atoms gino.','Aage numbers lagao, formula mat badlo.','State symbols lagao aur reaction ka type batao.']],
+['Chemistry','Mole concept and atoms',/mole|molar mass|atomic mass|avogadro|number of atoms|valency|electronic configuration/i,'Class 9, Chapters 3 and 4 (Atoms and Molecules, Structure of the Atom)',
+ ['Write the formula and find the molar mass by adding atomic masses.','Moles = given mass ÷ molar mass.','Number of particles = moles × 6.022 × 10²³.','Keep units (g, mol) on every line.'],
+ ['Formula likho, molar mass nikalo.','Moles = mass ÷ molar mass.','Particles = moles × 6.022 × 10²³.','Har line me unit likho.']],
+['Chemistry','Acids, bases and salts',/acid|base|alkali|salt|ph\b|indicator|neutralis|litmus/i,'Class 10, Chapter 2 (Acids, Bases and Salts)',
+ ['Say what is the acid and what is the base.','Acid + base gives salt + water. Write the balanced equation.','Use pH: below 7 is acidic, 7 is neutral, above 7 is basic.','Give one everyday example to make the answer stronger.'],
+ ['Acid aur base pehchano.','Acid + base = salt + water, equation balance karo.','pH 7 se kam acidic, 7 neutral, zyada basic.','Ek daily life example do.']],
+['Biology','Life processes and the body',/digest|respirat|photosynth|blood|heart|kidney|excret|nutrition|transport|nervous|hormone|reproduc/i,'Class 10, Chapters 5 to 7, or Class 11–12 Biology',
+ ['Start with a one-line definition of the process.','Write the steps in order. A flow chart with arrows works well.','Draw and label the diagram if the question says explain or describe.','End with why the process matters for the body or plant.'],
+ ['Ek line ki definition se shuru karo.','Steps order me likho, flow chart banao.','Diagram banao aur label karo.','End me batao kyun zaroori hai.']],
+['Biology','Cells and tissues',/cell|tissue|organelle|nucleus|mitochondri|membrane|chloroplast/i,'Class 9, Chapters 5 and 6 (Cell, Tissues)',
+ ['Name the cell part or tissue.','Say where it is found.','Say what it does in one or two lines.','Add a neat labelled diagram.'],
+ ['Cell part ya tissue ka naam batao.','Kahaan milta hai batao.','Kya kaam karta hai, 1–2 line.','Labelled diagram banao.']],
+['History','History',/revolution|war|freedom|nationalis|gandhi|british|colonial|empire|mughal|movement|french|russia|europe|india.*(19|20)th/i,'Class 9 and 10 History (India and the Contemporary World)',
+ ['Underline the command word: explain, describe, compare or list reasons.','Write two or three points on causes, events and results, with dates.','Name the people and places involved.','For long answers, end with one line on why it matters.'],
+ ['Command word dekho: explain, describe, compare.','Causes, events, results me 2–3 points dates ke saath.','Log aur jagah ke naam likho.','End me ek line ki importance.']],
+['Geography','Geography',/climate|monsoon|soil|river|resource|agricultur|crop|mineral|map|drainage|population|forest|wildlife|water/i,'Class 9 Contemporary India I, Class 10 Contemporary India II',
+ ['Define the main term in one line.','Give types or features as separate points.','Add a map or diagram if it helps.','Give an Indian example with a state or region name.'],
+ ['Main term ki definition do.','Types ya features alag points me.','Map ya diagram add karo.','Indian example state ke naam ke saath.']],
+['Civics','Civics',/democrac|constitution|election|rights|parliament|federal|government|court|power sharing|political part/i,'Class 9 Democratic Politics I, Class 10 Democratic Politics II',
+ ['Define the idea in simple words.','Give two or three features as points.','Use an example from India or another country in the book.','Mention one challenge or criticism if asked to evaluate.'],
+ ['Idea ko simple words me define karo.','2–3 features points me.','Book wala example do.','Evaluate bola ho to ek challenge bhi likho.']],
+['Economics','Economics',/poverty|money|credit|bank|gdp|sector|globalis|consumer|development|income|employment|food security/i,'Class 9 and 10 Economics',
+ ['Define the key term.','Explain with two or three points.','Use a simple example, like a farmer, a shop or a bank loan.','Add numbers from the book if you remember them.'],
+ ['Key term define karo.','2–3 points me samjhao.','Simple example do, jaise kisaan ya bank loan.','Book ke numbers yaad ho to likho.']],
+['English','English',/poem|poet|story|chapter|character|letter|essay|passage|grammar|tense|narrat|summar|central idea/i,'Your English reader (First Flight, Footprints, Hornbill, Flamingo and others)',
+ ['Find the exact part of the story or poem the question is about.','Answer in your own words, with one short quote if it helps.','Name the character and their feeling or action.','Keep to the word limit: about 30–40 words short, 100–150 long.'],
+ ['Story ya poem ka sahi part dhoondo.','Apne words me likho, chhota quote de sakte ho.','Character aur unki feeling batao.','Word limit ka dhyan rakho.']]
+];
+const GEN=['Maths','General question','Your NCERT textbook for this class',
+ ['Read the question twice and underline what is given and what is asked.','Find the chapter in your book where these words appear.','Look at a solved example in that chapter and follow the same steps.','Write the answer in steps, then check it once.'],
+ ['Question do baar padho, given aur asked underline karo.','Book me woh chapter dhoondo.','Solved example dekho aur same steps follow karo.','Steps me answer likho aur check karo.']];
+function pick(q,sub){
+  const pool=sub==='auto'?R:R.filter(r=>r[0]===sub);
+  let best=null,bs=0;for(const r of pool){const m=q.match(new RegExp(r[2].source,'gi'));const s=m?m.length:0;if(s>bs){bs=s;best=r}}
+  if(best)return best;const g=[...GEN];if(sub!=='auto')g[0]=sub;return g;
+}
+let prompt='';
+function run(){
+  const q=$('#q').value.trim(),sub=$('#sub').value,cls=$('#cls').value;
+  const r=pick(q,sub);
+  $('#topic').textContent=q?(r[0]===r[1]?r[0]:`${r[0]}: ${r[1]}`):'Type or snap a question';
+  $('#where').textContent=q?`Look in: ${r[3]}`:'';
+  const st=lang==='en'?r[4]:r[5];
+  $('#steps').innerHTML=q?st.map(s=>`<li>${esc(s)}</li>`).join('')+(lang==='hn'?'<p class="hint">Steps are shown in Hinglish for now. Claude will answer in Hindi.</p>':''):'';
+  const L={en:'simple English',hi:'Hinglish (Hindi in English letters)',hn:'Hindi (Devanagari script)'}[lang];
+  prompt=`I am a Class ${cls} student in India studying the NCERT ${r[0]} book. Please help me with this question:\n\n"${q}"\n\nExplain in ${L}, like a patient tutor. First tell me which chapter and idea it uses. Then show the solution step by step, saying why each step is done. Give the final answer clearly. Then give me one similar practice question without the answer.`;
+  $('#ask').href='https://claude.ai/new?q='+encodeURIComponent(prompt);
+}
+$('#cp').addEventListener('click',()=>PA.copy(prompt,$('#msg')));
+let tm;document.addEventListener('input',e=>{if(e.target.matches('#q'))PA.save('nc-q',$('#q').value);clearTimeout(tm);tm=setTimeout(run,200)});
+$('#sub').addEventListener('change',run);$('#cls').addEventListener('change',run);
+const saved=PA.load('nc-q','');if(saved)$('#q').value=saved;
+// OCR, reusing the bundled reader from Red Flag Detector
+let worker=null;
+const prog=p=>{$('#prog').hidden=false;$('#prog i').style.width=Math.round(p*100)+'%'};
+function loadLib(){return window.Tesseract?Promise.resolve():new Promise((ok,bad)=>{const s=document.createElement('script');s.src='../red-flag-detector/ocr/tesseract.min.js';s.onload=ok;s.onerror=()=>bad(new Error('lib'));document.head.append(s)})}
+async function getWorker(){
+  if(worker)return worker;
+  $('#msg').textContent='Getting the reader ready. The first time downloads about 7 MB.';
+  await loadLib();
+  const base=new URL('../red-flag-detector/ocr/',location.href).href;
+  const resp=await fetch(base+'eng-data.txt');if(!resp.ok)throw new Error('data');
+  const b64=await resp.text(),bin=atob(b64),data=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)data[i]=bin.charCodeAt(i);
+  worker=await Tesseract.createWorker([{code:'eng',data}],1,{workerPath:base+'worker.min.js',corePath:base,workerBlobURL:false,cacheMethod:'none',logger:m=>{if(m.status==='recognizing text')prog(m.progress)}});
+  return worker;
+}
+$('#pic').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const w=await getWorker();$('#msg').textContent='Reading the photo…';prog(0);
+    const {data}=await w.recognize(f);
+    const t=data.text.replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();
+    if(!t){$('#msg').textContent='Could not read any text. Try a clearer, closer photo, or type the question.';return}
+    $('#q').value=t;PA.save('nc-q',t);$('#msg').textContent='Read it. Fix any wrong letters or maths symbols before asking.';run();
+  }catch(err){$('#msg').textContent='The photo reader did not load here. Please type the question.'}
+  finally{$('#prog').hidden=true}
+});
+run();
+}
+</script>
+</body>
+</html>

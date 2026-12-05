@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume to Website</title>
+<meta name="description" content="Paste your resume and projects. Get a clean one-page personal website you can download and host free on GitHub Pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.prev{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.prev iframe{width:100%;height:640px;border:0;display:block}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;padding:0}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Resume to Website</h1>
+  <p class="lede">Paste your resume text. Get a clean personal website in one file that you can download and put online for free.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Your details</h2>
+    <div class="f"><label for="cv">Paste your resume</label><textarea id="cv" style="min-height:260px"></textarea><span class="hint">Put each section under a heading line like Experience, Education, Projects or Skills. A sample is filled in.</span></div>
+    <div class="f"><span class="lab">Accent colour</span><div class="sw" id="col"></div></div>
+    <div class="row"><button class="main" id="dl">Download website</button><button id="copy">Copy HTML</button></div>
+    <p class="hint" id="msg" role="status"></p>
+    <h3 style="margin-top:18px">Put it online for free</h3>
+    <ol class="hint" style="padding-left:1.2em"><li>Make a GitHub account and a public repository named <em>yourname.github.io</em>.</li><li>Upload the downloaded file as <em>index.html</em>.</li><li>Settings, Pages, Branch main, Save. Your site is at yourname.github.io in a few minutes.</li></ol>
+  </div>
+  <div><div class="prev"><iframe id="pv" title="Website preview"></iframe></div></div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Resume to Website, part of <a href="../">Pocket Apps</a>. Your text stays on this device.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc}=PA;
+const SAMPLE=`Ananya Rao
+Product analyst who turns messy data into decisions
+Bengaluru · ananya.rao@example.com · linkedin.com/in/ananyarao-sample
+
+About
+I help consumer apps grow by finding what users actually do. Four years across fintech and quick commerce.
+
+Experience
+Product Analyst, QuickCart (2023 – now)
+- Cut delivery-slot drop-offs by 18% by redesigning the slot picker with the design team
+- Built the weekly city health dashboard used by 40 managers
+Data Analyst, PaySafe (2021 – 2023)
+- Found a KYC bug that blocked 6% of new users and got it fixed in a week
+
+Projects
+Bus Pass Tracker | A small app that shows Bengaluru bus pass renewals | github.com/ananya/buspass
+Rent Split | Splits rent and bills between flatmates fairly | github.com/ananya/rentsplit
+
+Education
+B.Tech, Computer Science, RV College of Engineering (2021)
+
+Skills
+SQL, Python, Looker, A/B testing, Figma, Stakeholder communication`;
+const COLS=['#2b0b5e','#0b5e4a','#5e0b2b','#0b2b5e','#5e3a0b','#111111'];
+let col=PA.load('cv-col',COLS[0]);
+$('#col').innerHTML=COLS.map(c=>`<button data-v="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('');
+PA.seg($('#col'),col,v=>{col=v;PA.save('cv-col',v);build()});
+$('#cv').value=PA.load('cv-text',SAMPLE);
+const HEAD=/^(about|summary|profile|experience|work experience|employment|projects|education|skills|certifications|achievements|awards|languages|contact)\s*:?$/i;
+const link=s=>esc(s).replace(/\b((https?:\/\/)?(www\.)?[a-z0-9-]+\.(com|in|io|dev|org|me|net)(\/[^\s<]*)?)/gi,(m)=>`<a href="${m.startsWith('http')?m:'https://'+m}">${m}</a>`).replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g,'<a href="mailto:$1">$1</a>');
+let html='';
+function build(){
+  const t=$('#cv').value.replace(/\r/g,'');PA.save('cv-text',t);
+  const lines=t.split('\n').map(l=>l.trim());const head=[],secs=[];let cur=null;
+  for(const l of lines){if(HEAD.test(l)){cur={h:l.replace(/:$/,''),body:[]};secs.push(cur)}else if(cur)cur.body.push(l);else if(l)head.push(l)}
+  const [name='Your Name',tag='',...contact]=head;
+  const sec=s=>{const b=s.body.filter(Boolean),k=s.h.toLowerCase();
+    if(/skill|language/.test(k))return `<div class="chips">${b.join(', ').split(/\s*[,|•]\s*/).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+    if(/project/.test(k))return `<div class="cards">${b.map(l=>{const p=l.split('|').map(x=>x.trim());return `<div class="card"><h3>${esc(p[0])}</h3>${p[1]?`<p>${esc(p[1])}</p>`:''}${p[2]?`<p>${link(p[2])}</p>`:''}</div>`}).join('')}</div>`;
+    let out='',ul=false;for(const l of b){if(/^[-•*]\s*/.test(l)){if(!ul){out+='<ul>';ul=true}out+=`<li>${link(l.replace(/^[-•*]\s*/,''))}</li>`}else{if(ul){out+='</ul>';ul=false}out+=/\(\d{4}/.test(l)||/\d{4}\s*[–-]/.test(l)?`<h3>${link(l)}</h3>`:`<p>${link(l)}</p>`}}if(ul)out+='</ul>';return out};
+  html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(name)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.6 Roboto,system-ui,sans-serif;color:#111;background:#fff}a{color:${col}}header{background:${col};color:#fff;padding:72px max(6vw,20px) 56px}header h1{font-size:clamp(40px,7vw,72px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:0 0 12px}header p{margin:4px 0;font-size:19px;font-weight:300;max-width:60ch}header a{color:#fff}main{max-width:900px;margin:0 auto;padding:24px max(6vw,20px) 64px}section{padding:28px 0;border-bottom:1px solid #eee}h2{color:${col};font-size:26px;font-weight:900;margin:0 0 12px}h3{font-size:18px;margin:16px 0 4px}ul{padding-left:1.2em;margin:6px 0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:${col}14;color:${col};padding:6px 14px;border-radius:99px;font-weight:500}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{border:1px solid #e5e5e5;border-radius:16px;padding:16px 18px}.card h3{margin:0 0 6px}.card p{margin:4px 0;color:#444}footer{text-align:center;color:#777;font-size:14px;padding:24px}</style></head>
+<body><header><h1>${esc(name)}</h1>${tag?`<p>${esc(tag)}</p>`:''}${contact.map(c=>`<p>${link(c)}</p>`).join('')}</header><main>${secs.map(s=>`<section><h2>${esc(s.h)}</h2>${sec(s)}</section>`).join('')}</main><footer>© ${new Date().getFullYear()} ${esc(name)}</footer></body></html>`;
+  $('#pv').srcdoc=html;
+}
+let tm;$('#cv').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(build,300)});
+$('#copy').addEventListener('click',()=>PA.copy(html,$('#msg')));
+$('#dl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';document.body.append(a);a.click();a.remove();$('#msg').textContent='Downloaded index.html.'}catch(e){$('#msg').textContent='Download blocked here. Use Copy HTML and save it as index.html.'}});
+build();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekend Trip Finder</title>
+<meta name="description" content="Pick your city, budget, month and the kind of place you like. Get 3 weekend trips within 300 km, with cost and a two-day plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.trip{border-radius:20px;padding:18px 20px;margin-bottom:14px;background:var(--panel)}
+.trip:first-child{background:var(--deep);color:#fff}.trip:first-child .hint{color:#e3d6ff}.trip:first-child a{color:#fff}
+.trip h3{font-size:24px;font-weight:900;margin:2px 0 4px}
+.trip .facts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:6px 0 10px}
+.trip ol{margin:6px 0 0;padding-left:1.2em}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Weekend Trip Finder</h1>
+  <p class="lede">Your city, your budget, the month and what you like. Three trips within 300 km, each with a rough cost and a two-day plan.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>Plan the weekend</h2>
+    <div class="two"><div class="f"><label for="city">Your city</label><select id="city"></select></div><div class="f"><label for="mon">Month</label><select id="mon"></select></div></div>
+    <div class="two"><div class="f"><label for="bud">Budget per person</label><div class="unit"><input id="bud" type="number" inputmode="numeric" min="1000" step="500" value="6000"><span>₹</span></div></div><div class="f"><label for="pp">People</label><input id="pp" type="number" inputmode="numeric" min="1" value="2"></div></div>
+    <div class="f"><span class="lab">You like</span><div class="seg" id="like"><button data-v="any">Anything</button><button data-v="hills">Cool hills</button><button data-v="beach">Beach</button><button data-v="heritage">Heritage</button><button data-v="nature">Nature, wildlife</button><button data-v="spiritual">Temples</button></div></div>
+    <p class="hint">Distances are about, by road. Costs are rough: a shared car at about ₹10 a km, one night's stay and food. Check weather before you go.</p>
+  </div>
+  <div class="sticky" id="out" aria-live="polite"></div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Weekend Trip Finder, part of <a href="../">Pocket Apps</a>.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc,inr}=PA;
+// [name, km, type, best months (1-12), stay per room per night, highlights]
+const P={
+ Mumbai:[['Lonavala',83,'hills',[6,7,8,9,10,11,12,1,2],3000,['Tiger Point at sunset','Bhushi Dam in the rains','Chikki shops on the main road']],['Alibaug',95,'beach',[10,11,12,1,2,3,4,5],3500,['Kolaba Fort at low tide','Nagaon beach','Fresh fish thali']],['Matheran',90,'hills',[10,11,12,1,2,3,4,5],3500,['Toy train from Neral','Louisa Point','No cars, only horses and walks']],['Igatpuri',120,'nature',[6,7,8,9,10,11,12,1,2],3000,['Bhatsa river valley','Camel Valley falls','Tringalwadi Fort trek']],['Nashik',165,'spiritual',[9,10,11,12,1,2,3],3000,['Trimbakeshwar Jyotirlinga','Panchavati and Ramkund','Vineyard tour']],['Murud-Janjira',165,'heritage',[10,11,12,1,2,3,4,5],3000,['Janjira sea fort by boat','Kashid beach','Konkan seafood']]],
+ Pune:[['Mahabaleshwar',120,'hills',[10,11,12,1,2,3,4,5],3500,['Arthur\'s Seat','Strawberry farms','Venna Lake boating']],['Panchgani',100,'hills',[9,10,11,12,1,2,3,4,5],3000,['Table Land plateau','Sydney Point','Parsi Point']],['Bhimashankar',110,'spiritual',[6,7,8,9,10,11,12,1,2],2000,['Jyotirlinga temple','Wildlife sanctuary walk','Monsoon waterfalls']],['Kolad',115,'nature',[6,7,8,9,10],2500,['River rafting on the Kundalika','Riverside camping','Sutarwadi lake']],['Alibaug',145,'beach',[10,11,12,1,2,3,4,5],3500,['Kolaba Fort','Kashid beach','Seafood thali']],['Lonavala',65,'hills',[6,7,8,9,10,11,12,1,2],3000,['Lohagad Fort trek','Karla caves','Pawna lake camping']]],
+ Delhi:[['Neemrana',125,'heritage',[10,11,12,1,2,3],6000,['Stay in the 15th-century fort','Zip-lining over the fort','Baori stepwell']],['Rishikesh',240,'spiritual',[9,10,11,12,1,2,3,4,5],2500,['Ganga aarti at Triveni Ghat','River rafting','Cafes at Laxman Jhula']],['Jaipur',280,'heritage',[10,11,12,1,2,3],3500,['Amber Fort','Hawa Mahal and the old bazaars','Dal baati churma']],['Agra',230,'heritage',[10,11,12,1,2,3],3000,['Taj Mahal at sunrise','Agra Fort','Mehtab Bagh at sunset']],['Mussoorie',290,'hills',[3,4,5,6,9,10,11,12],3500,['Mall Road walk','Lal Tibba view','Kempty Falls']],['Sariska',200,'nature',[10,11,12,1,2,3,4,5,6],4000,['Tiger reserve jeep safari','Bhangarh Fort','Siliserh Lake']]],
+ Bengaluru:[['Nandi Hills',60,'hills',[9,10,11,12,1,2,3,4,5],3000,['Sunrise above the clouds','Bhoga Nandeeshwara temple','Cycling trail']],['Mysuru',145,'heritage',[9,10,11,12,1,2,3],3000,['Mysore Palace lit up on Sunday evening','Chamundi Hills','Mysore pak at the original shop']],['Coorg',265,'hills',[10,11,12,1,2,3,4,5],4000,['Coffee estate walk','Abbey Falls','Namdroling monastery']],['Chikmagalur',245,'hills',[9,10,11,12,1,2,3],4000,['Mullayanagiri peak','Coffee estates','Hebbe falls']],['Kabini',210,'nature',[10,11,12,1,2,3,4,5,6],6000,['Jungle safari','Boat ride on the Kabini','Elephant sightings']],['Shivanasamudra',135,'nature',[7,8,9,10,11],2500,['Gaganachukki falls','Bharachukki falls','Talakadu temples']]],
+ Hyderabad:[['Ananthagiri Hills',80,'hills',[7,8,9,10,11,12,1,2],2500,['Forest trek','Kotapally reservoir kayaking','Ananthagiri temple']],['Warangal',145,'heritage',[10,11,12,1,2,3],2500,['Thousand Pillar Temple','Warangal Fort','Ramappa temple (UNESCO)']],['Nagarjuna Sagar',165,'nature',[8,9,10,11,12,1,2],2500,['Dam and Ethipothala falls','Nagarjunakonda island museum','Boat ride']],['Srisailam',215,'spiritual',[9,10,11,12,1,2],2000,['Mallikarjuna Jyotirlinga','Ropeway to Patala Ganga','Akkamahadevi caves']],['Bidar',145,'heritage',[10,11,12,1,2],2000,['Bidar Fort','Bidriware workshops','Gurudwara Nanak Jhira']],['Yadagirigutta',75,'spiritual',[10,11,12,1,2,3],2000,['Lakshmi Narasimha temple','Bhongir Fort climb','Local Telangana thali']]],
+ Chennai:[['Mahabalipuram',55,'heritage',[10,11,12,1,2,3],3500,['Shore Temple','Five Rathas','Beach shacks at sunset']],['Puducherry',150,'beach',[10,11,12,1,2,3],3500,['French Quarter walk','Promenade at sunrise','Auroville']],['Yelagiri',230,'hills',[9,10,11,12,1,2,3,4,5],2500,['Punganoor lake','Swamimalai hill trek','Paragliding season']],['Tirupati',135,'spiritual',[9,10,11,12,1,2],2500,['Darshan at Tirumala (book online)','Talakona falls','Kapila Theertham']],['Pulicat',60,'nature',[11,12,1,2,3],2000,['Flamingos in winter','Boat ride on the lagoon','Dutch cemetery']],['Vellore',140,'heritage',[10,11,12,1,2],2000,['Vellore Fort','Golden Temple, Sripuram','Amirthi zoo']]],
+ Kolkata:[['Digha',185,'beach',[10,11,12,1,2,3],2500,['Sunrise at New Digha','Fresh seafood stalls','Udaipur beach']],['Mandarmani',175,'beach',[10,11,12,1,2,3],3500,['Long drive-able beach','Red crabs at dawn','Quiet resorts']],['Shantiniketan',160,'heritage',[10,11,12,1,2,3],2500,['Visva-Bharati campus','Saturday Sonajhurir haat','Baul music']],['Sundarbans (Godkhali)',100,'nature',[10,11,12,1,2,3],3500,['Boat safari in the mangroves','Sajnekhali watchtower','Village walk']],['Bishnupur',140,'heritage',[10,11,12,1,2],2000,['Terracotta temples','Baluchari saree weavers','Rasmancha']],['Tarapith',230,'spiritual',[10,11,12,1,2,3],2000,['Tara Ma temple','Dwarka river ghat','Bakreshwar hot springs nearby']]],
+ Ahmedabad:[['Polo Forest',150,'nature',[7,8,9,10,11,12,1,2],3000,['Ruined temples in the forest','Harnav dam','Birdwatching']],['Modhera',100,'heritage',[10,11,12,1,2],2000,['Sun Temple','Rani ki Vav, Patan','Patola weavers']],['Mount Abu',225,'hills',[3,4,5,6,9,10,11,12],3500,['Dilwara temples','Nakki Lake','Sunset Point']],['Champaner',145,'heritage',[7,8,9,10,11,12,1,2],2500,['Pavagadh hill and ropeway','UNESCO mosques','Jama Masjid']],['Nal Sarovar',65,'nature',[11,12,1,2],1500,['Flamingos and pelicans','Boat ride','Day trip, no stay needed']],['Ambaji',180,'spiritual',[9,10,11,12,1,2,3],2000,['Ambaji temple','Gabbar hill','Kumbhariya Jain temples']]]
+};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+$('#city').innerHTML=Object.keys(P).map(c=>`<option>${c}</option>`).join('');
+$('#mon').innerHTML=MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');$('#mon').value=new Date().getMonth()+1;
+let like='any';PA.seg($('#like'),like,v=>{like=v;draw()});
+const sv=PA.load('weekend',null);if(sv){$('#city').value=sv.c;$('#bud').value=sv.b;$('#pp').value=sv.p}
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+function draw(){
+  const c=$('#city').value,mo=+$('#mon').value,bud=Math.max(1000,+$('#bud').value||0),pp=Math.max(1,+$('#pp').value||1);PA.save('weekend',{c,b:bud,p:pp});
+  const cost=t=>{const travel=t[1]*2*10*Math.ceil(pp/4)/pp,stay=t[4]*Math.ceil(pp/2)/pp,food=1200;return Math.round((travel+stay+food)/100)*100};
+  const scored=P[c].filter(t=>t[1]<=300).map(t=>({t,c:cost(t),s:(t[3].includes(mo)?3:0)+(like==='any'||t[2]===like?2:0)+(cost(t)<=bud?2:0)})).sort((a,b)=>b.s-a.s||a.t[1]-b.t[1]).slice(0,3);
+  $('#out').innerHTML=scored.map(({t,c:pc},i)=>{const good=t[3].includes(mo);return `<div class="trip"><span class="hint">${i===0?'Best pick':'Option '+(i+1)}</span><h3>${esc(t[0])}</h3>
+    <div class="facts"><span>About ${t[1]} km</span><span>${pc<=bud?'Fits budget':'Over budget'}: about ${inr(pc)} each</span><span>${good?`${MON[mo-1]} is a good time`:`Not the best in ${MON[mo-1]}`}</span></div>
+    <ol><li><b>Day 1:</b> Leave by 6 am to beat traffic. ${esc(t[5][0])}. Evening: ${esc(t[5][1]||'a slow walk and local food')}.</li><li><b>Day 2:</b> ${esc(t[5][2]||'Local market')}. Early lunch, start back by 2 pm.</li></ol>
+    <p style="margin:10px 0 0"><a href="${gm(t[0])}">Open in Maps</a> · <a href="${gm('stays in '+t[0])}">Find stays</a></p></div>`}).join('');
+}
+for(const id of ['city','mon','bud','pp'])$('#'+id).addEventListener('input',draw);
+draw();
+}
+</script>
+</body>
+</html>

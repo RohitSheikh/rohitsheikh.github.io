@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Practice (Hinglish)</title>
+<meta name="description" content="Mock interviews for bank PO, MBA, startup operations and fresher HR rounds. Answer by typing or speaking and get simple feedback in Hinglish.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.qbox{background:var(--deep);color:#fff;border-radius:22px;padding:clamp(18px,3vw,28px)}
+.qbox .hint{color:#e3d6ff}
+.qbox h2{color:#fff;font-size:clamp(22px,3vw,30px)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.fb{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.mic.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a></div>
+  <h1>Interview Practice (Hinglish)</h1>
+  <p class="lede">Real questions for bank PO, MBA, startup and fresher interviews. Answer by typing or speaking. Get simple, honest feedback in Hinglish.</p>
+</div></header>
+<main><section class="band"><div class="wrap tool">
+  <div>
+    <div class="f"><span class="lab">Interview for</span><div class="seg" id="role"></div></div>
+    <div class="qbox"><div class="row" style="justify-content:space-between"><span class="hint" id="qn"></span><span class="timer" id="timer">0:00</span></div>
+      <h2 id="q" style="margin-top:10px"></h2><p class="hint" id="want" style="margin:0"></p></div>
+    <div class="f" style="margin-top:16px"><label for="ans">Your answer</label><textarea id="ans" style="min-height:200px" placeholder="Bolke ya likh ke answer do, jaise interview mein doge."></textarea></div>
+    <div class="row"><button class="main" id="check">Get feedback</button><button class="mic" id="mic">🎙 Speak</button><button id="next">Next question</button></div>
+    <p class="status" id="st" role="status"></p>
+  </div>
+  <div class="card w sticky" id="out" aria-live="polite"><h2>Feedback</h2><p class="empty">Answer the question to see feedback here.</p></div>
+</div></section></main>
+<footer class="foot band"><div class="wrap">Interview Practice, part of <a href="../">Pocket Apps</a>. Feedback here is rule-based and free; it checks structure, length and examples, not the facts in your answer.</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+{
+const {$,esc}=PA;
+// [question, what they want, model outline]
+const R={
+ 'Bank PO':[["Tell me about yourself.","Education, koi achievement, aur bank job kyun. 1 minute.","Naam aur hometown, graduation, ek achievement with number, ab banking kyun: stable career plus public service."],
+  ["Why do you want to join a public sector bank?","Job security ke saath public service ka reason, sirf 'secure job' nahi.","Financial inclusion jaise Jan Dhan, rural reach, growth via promotions, aapka koi personal connection."],
+  ["What is the repo rate and why does it matter?","Basic concept clear ho, current news se link.","Repo rate pe RBI banks ko short-term loan deta hai. Isse loan aur EMI rates move karte hain, aur inflation control hota hai."],
+  ["How would you handle an angry customer at the branch?","Calm rehna, sunna, solution, follow up.","Pehle poori baat suno, sorry bolo, problem note karo, jo aapke haath mein hai woh turant karo, baaki ka time batao, follow up karo."],
+  ["Where do you see yourself in five years?","Bank ke andar realistic growth.","Scale 1 se Scale 2 ya 3, ek branch handle karna, credit ya forex mein specialise karna, JAIIB/CAIIB pass karna."],
+  ["What is NPA? How can banks reduce it?","Definition plus 2-3 practical steps.","90 din se zyada overdue loan NPA hota hai. Better credit checks, early warning, restructuring, recovery via SARFAESI aur IBC."]],
+ 'MBA':[["Walk me through your resume.","Story with a thread: kya kiya, kya seekha, ab MBA kyun.","Har step pe ek line: role, ek result with number, kya seekha. End mein: MBA kyun aur kyun abhi."],
+  ["Why MBA, and why now?","Clear goal, gap jo MBA fill karega, timing.","Current role mein kya seekha, kaunsa skill gap hai, post-MBA goal, yeh college kaise help karega."],
+  ["Tell me about a time you failed.","Real failure, ownership, learning, change.","Situation, aapki galti, result, kya seekha, next time kya alag kiya. Blame mat karo."],
+  ["What is your biggest strength? Give an example.","Ek strength with proof.","Strength ka naam, ek specific example with number, team ya company pe impact."],
+  ["Should India have a four-day work week?","Dono sides, structure, ek clear stand.","Productivity aur wellbeing ke points, sectors jahan mushkil hai, pilot data, aapka stand with condition."],
+  ["Describe a time you led a team without authority.","Influence, conflict, result.","Goal, team mein resistance, aapne kaise convince kiya, result with number."]],
+ 'Startup ops':[["Tell me about yourself.","Ops mindset: execution, numbers, ownership.","Background, ek process jo aapne theek kiya with before-after number, startup kyun."],
+  ["Deliveries are late in one city this week. What will you do?","Structured debugging: data, root cause, quick fix, long fix.","Data dekho: kaunse zone, kaunse slot. Riders, inventory, tech check karo. Quick fix, phir root cause fix, aur metric track karo."],
+  ["How would you cut customer support tickets by 20%?","Top reasons, fix at source, self-serve.","Ticket reasons ka Pareto, top 3 ka product ya process fix, FAQ aur in-app help, har hafte track karo."],
+  ["Tell me about a time you worked with a messy spreadsheet or process.","Hands-on, tools, result.","Problem, aapne kya clean ya automate kiya (Sheets, SQL), kitna time ya paisa bacha."],
+  ["Which metrics would you track for a quick-commerce dark store?","Right metrics, why each matters.","Order-to-dispatch time, fill rate, stock-outs, wastage, picker productivity, cost per order."],
+  ["Why should we hire you over someone with more experience?","Ownership, speed, learning, proof.","Ek example jahan aapne jaldi seekh ke deliver kiya, aap is role mein first 30 days mein kya karoge."]],
+ 'Fresher HR':[["Tell me about yourself.","Short, positive, job se linked.","Naam, degree, ek project ya internship with result, ek strength, yeh job kyun."],
+  ["Why should we hire you?","Skills plus attitude plus proof.","Job ki 2 needs, aapke paas woh skills kaise hain with example, seekhne ki eagerness."],
+  ["What are your weaknesses?","Real weakness, aur aap uspe kaam kar rahe ho.","Ek genuine weakness (jaise public speaking), aap kya kar rahe ho (Toastmasters, practice), progress."],
+  ["Are you okay with relocation or night shifts?","Honest, flexible tone.","Haan ya conditional haan, reason ke saath; agar limit hai toh politely batao."],
+  ["What do you know about our company?","Homework: product, customers, news.","Company kya karti hai, ek recent news, aapko kya pasand aaya, aap kaise fit hote ho."],
+  ["Do you have any questions for us?","Smart questions, salary nahi pehle round mein.","Team kaise kaam karti hai, first 90 days mein success kaisi dikhegi, training kaisi hoti hai."]]
+};
+let role=PA.load('iv-role','Bank PO'),i=0,t0=Date.now(),timer;
+$('#role').innerHTML=Object.keys(R).map(k=>`<button data-v="${k}">${k}</button>`).join('');
+PA.seg($('#role'),role,v=>{role=v;PA.save('iv-role',v);i=0;show()});
+function show(){const q=R[role][i];$('#qn').textContent=`Question ${i+1} of ${R[role].length}`;$('#q').textContent=q[0];$('#want').textContent='Woh kya sunna chahte hain: '+q[1];$('#ans').value='';$('#out').innerHTML='<h2>Feedback</h2><p class="empty">Answer the question to see feedback here.</p>';t0=Date.now()}
+clearInterval(timer);timer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#timer').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},1000);
+function check(){
+  const a=$('#ans').value.trim(),q=R[role][i];if(a.length<10){$('#st').textContent='Pehle answer likho ya bolo.';return}
+  const w=a.split(/\s+/).length,low=a.toLowerCase(),f=[];let s=10;
+  if(w<40){s-=3;f.push(['bad',`Bahut chhota hai (${w} words). 80 se 180 words ka answer rakho, yaani 1 se 2 minute.`])}else if(w>230){s-=2;f.push(['warn',`Thoda lamba hai (${w} words). Interviewer 2 minute ke baad dhyan kho deta hai.`])}else f.push(['ok',`Length sahi hai (${w} words).`]);
+  if(/\d/.test(a))f.push(['ok','Numbers diye hain, isse answer believable lagta hai.']);else{s-=2;f.push(['bad','Koi number nahi hai. Ek result add karo, jaise "20% fast" ya "50 customers".'])}
+  if(/for example|for instance|jaise|ek baar|when i|i once|in my (internship|project|job)|last year/.test(low))f.push(['ok','Example diya hai. Bahut achha.']);else{s-=2;f.push(['bad','Example nahi hai. Ek real situation batao: kya hua, aapne kya kiya, result kya aaya.'])}
+  const fill=(low.match(/\b(um+|uh+|like|basically|actually|you know|matlab|toh basically)\b/g)||[]).length;if(fill>3){s-=1;f.push(['warn',`Filler words ${fill} baar aaye ("basically", "actually", "like"). Unki jagah ek second ruko.`])}
+  const we=(low.match(/\bwe\b/g)||[]).length,I=(low.match(/\bi\b/g)||[]).length;if(we>I+2){s-=1;f.push(['warn','"We" zyada hai. Batao ki aapne khud kya kiya: "I did..."'])}
+  if(/\b(hate|boring|bad boss|toxic|useless)\b/.test(low)){s-=1;f.push(['warn','Negative words se bacho. Purani company ya logon ki burai mat karo.'])}
+  const key=q[2].toLowerCase().split(/[^a-z]+/).filter(x=>x.length>4),hit=key.filter(k=>low.includes(k)).length;
+  if(hit<2)f.push(['warn','Sample answer ke main points dekho aur 1 ya 2 add karo.']);
+  s=Math.max(1,Math.min(10,s));
+  const ask=encodeURIComponent(`I am practising for a ${role} interview. Question: "${q[0]}". My answer: "${a}". Give me feedback in simple Hinglish: what was good, what to improve, and a better 120-word answer.`);
+  $('#out').innerHTML=`<h2>Feedback</h2><div class="row"><div class="big">${s}<span style="font-size:22px;color:var(--soft)">/10</span></div><span class="pill ${s>=8?'p-ok':s>=5?'p-warn':'p-bad'}">${s>=8?'Interview-ready':s>=5?'Almost there':'Needs work'}</span></div>
+    ${f.map(([k,t])=>`<div class="fb"><span class="pill ${k==='ok'?'p-ok':k==='bad'?'p-bad':'p-warn'}">${k==='ok'?'Good':k==='bad'?'Fix':'Tip'}</span><span>${esc(t)}</span></div>`).join('')}
+    <h3 style="margin-top:16px">A strong answer covers</h3><p>${esc(q[2])}</p>
+    <p class="hint">Want detailed feedback? <a href="https://claude.ai/new?q=${ask}">Ask Claude with your answer</a> (opens in a new tab, needs a free account).</p>`;
+  $('#st').textContent='';
+}
+$('#check').addEventListener('click',check);
+$('#next').addEventListener('click',()=>{i=(i+1)%R[role].length;show()});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$('#mic').hidden=true;else{const r=new SR();r.lang='en-IN';r.continuous=true;r.interimResults=false;let on=false;
+  r.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++)if(e.results[k].isFinal)$('#ans').value+=(($('#ans').value?' ':'')+e.results[k][0].transcript)};
+  r.onend=()=>{on=false;$('#mic').classList.remove('on');$('#mic').textContent='🎙 Speak'};
+  $('#mic').addEventListener('click',()=>{if(on){r.stop();return}try{r.start();on=true;$('#mic').classList.add('on');$('#mic').textContent='■ Stop'}catch(e){}})}
+show();
+}
+</script>
+</body>
+</html>
