@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karat Check</title>
+<meta name="description" content="Check a gold jewellery bill: fair price from weight, purity, making charges and GST, the jeweller's markup, and what your old gold should fetch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE practical, calm, on the buyer's side
+   IDEA a jeweller's bill, but written for the buyer, with every line explained
+   PICTURE the live fair price drawn large, with a stacked bar of what you pay for
+   COLOUR deep purple field, light purple panels, white and black text, one gold mark for gold value
+   TYPE Roboto 900 display + Roboto text
+   LAYOUT laptop: inputs left, live bill right (sticky); phone: title, bill, inputs */
+:root{color-scheme:light dark;--deep:#2b0b5e;--bg:light-dark(#ffffff,#120726);--panel:light-dark(#ece3ff,#1f1140);--ink:light-dark(#111111,#f3eeff);--soft:light-dark(#4a4458,#c3b8dc);--line:light-dark(#d6c8f5,#3a2a63);--acc:light-dark(#2b0b5e,#c9b3ff);--gold:#c9a227;--ok:light-dark(#1f7a45,#6fd39b);--bad:light-dark(#a3122a,#ff8a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:var(--deep);color:#fff;padding-bottom:clamp(26px,4vw,48px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.bar a{color:#e3d6ff;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+h1{font-weight:900;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-.035em;margin:0 0 12px}
+.lede{font-size:clamp(17px,2vw,20px);font-weight:300;color:#e3d6ff;max-width:56ch;margin:0}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.card{background:var(--panel);border-radius:22px;padding:clamp(18px,2.6vw,28px)}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:0 0 8px;color:var(--acc)}
+h3{margin:0 0 10px;font-size:18px}
+.f{display:grid;gap:6px;margin-bottom:16px}
+.f label,.lab{font-weight:500;font-size:15px}
+.hint{font-size:13px;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{width:100%;font:16px Roboto,sans-serif;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.unit{position:relative}.unit input{padding-right:58px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--soft);font-size:14px;pointer-events:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;font:500 15px Roboto,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bill{position:sticky;top:16px}
+.big{font-weight:900;font-size:clamp(44px,7vw,72px);line-height:1;letter-spacing:-.035em;color:var(--acc);white-space:nowrap}
+.stack{display:flex;height:18px;border-radius:9px;overflow:hidden;margin:18px 0 8px;background:var(--line)}
+.stack i{display:block;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft)}
+.key span{display:inline-flex;align-items:center;gap:6px}.key b{width:10px;height:10px;border-radius:3px;display:inline-block}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+td small{display:block;color:var(--soft);font-size:13px}
+tr.tot td{font-weight:700;border-bottom:0;font-size:17px}
+.verdict{margin-top:16px;border-radius:14px;padding:14px 16px;font-weight:500;background:var(--bg)}
+.verdict strong{font-size:20px;display:block}
+.ok{color:var(--ok)}.badc{color:var(--bad)}
+.tricks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.trick{border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.trick p{margin:0;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button.plain{font:500 15px Roboto,sans-serif;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+footer{background:var(--deep);color:#e3d6ff;font-size:14px}
+footer a{color:#fff}
+@media(max-width:860px){.tool{grid-template-columns:1fr}.bill{position:static;order:-1}}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="bar"><a href="../">← Pocket Apps</a><a href="#tricks">Tricks to watch</a></div>
+  <h1>Karat Check</h1>
+  <p class="lede">Is the jeweller's bill fair? Type what's on the tag and today's gold rate. See the fair price, every line explained, and how much extra you are being charged.</p>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap tool">
+  <div class="card">
+    <h2>The piece</h2>
+    <p class="hint" style="margin:0 0 18px">Sample numbers are filled in. Change them to match your tag and the rate board in the shop. Nothing leaves this device.</p>
+    <div class="f"><span class="lab">Gold rate you know</span><div class="seg" id="basis"><button data-v="24">24K per 10 g</button><button data-v="22">22K per 1 g</button></div>
+      <div class="unit"><input id="rate" type="number" inputmode="decimal" min="0" step="any" aria-label="Gold rate"><span id="rateUnit">₹</span></div>
+      <span class="hint">Check today's rate at <a href="https://ibjarates.com">ibjarates.com</a> or on the shop's board. The sample rate is made up.</span></div>
+    <div class="f"><span class="lab">Purity on the hallmark</span><div class="seg" id="purity"><button data-v="916">22K (916)</button><button data-v="750">18K (750)</button><button data-v="585">14K (585)</button><button data-v="999">24K (999)</button></div></div>
+    <div class="two">
+      <div class="f"><label for="gross">Total weight</label><div class="unit"><input id="gross" type="number" inputmode="decimal" min="0" step="any"><span>g</span></div><span class="hint">Gross weight on the tag</span></div>
+      <div class="f"><label for="stoneWt">Stone weight</label><div class="unit"><input id="stoneWt" type="number" inputmode="decimal" min="0" step="any"><span>g</span></div><span class="hint">Stones, beads, wax, enamel</span></div>
+    </div>
+    <div class="f"><label for="stonePrice">Price of the stones</label><div class="unit"><input id="stonePrice" type="number" inputmode="decimal" min="0" step="any"><span>₹</span></div></div>
+    <div class="f"><span class="lab">Making charge (or wastage)</span><div class="seg" id="mk"><button data-v="pct">% of gold</button><button data-v="pg">₹ per gram</button><button data-v="flat">₹ flat</button></div>
+      <div class="unit"><input id="making" type="number" inputmode="decimal" min="0" step="any" aria-label="Making charge"><span id="mkUnit">%</span></div></div>
+    <div class="f"><label for="hm">Hallmark charge</label><div class="unit"><input id="hm" type="number" inputmode="decimal" min="0" step="any"><span>₹</span></div><span class="hint">Usually about ₹45 per piece plus GST</span></div>
+    <div class="f"><label for="quote">Jeweller's total, if you have one</label><div class="unit"><input id="quote" type="number" inputmode="decimal" min="0" step="any" placeholder="Optional"><span>₹</span></div></div>
+    <div class="row"><button class="plain" id="reset">Reset to sample</button></div>
+  </div>
+
+  <div class="bill"><div class="card" aria-live="polite">
+    <span class="lab">Fair price for this piece</span>
+    <div class="big" id="fair">₹0</div>
+    <div class="stack" id="stack"></div>
+    <div class="key" id="key"></div>
+    <table id="lines"></table>
+    <div class="verdict" id="verdict"></div>
+  </div></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap tool">
+  <div>
+    <h2>Selling or exchanging old gold</h2>
+    <p class="hint" style="margin:0 0 16px">Jewellers test the purity, then pay for the pure gold inside, minus a deduction. Ask for the deduction in writing before they melt anything.</p>
+    <div class="two">
+      <div class="f"><label for="oldWt">Weight of old gold</label><div class="unit"><input id="oldWt" type="number" inputmode="decimal" min="0" step="any"><span>g</span></div></div>
+      <div class="f"><label for="oldPur">Tested purity</label><select id="oldPur"><option value="916">22K (916)</option><option value="875">21K (875)</option><option value="750">18K (750)</option><option value="585">14K (585)</option><option value="999">24K (999)</option></select></div>
+    </div>
+    <div class="f"><label for="ded">Deduction they quote</label><div class="unit"><input id="ded" type="number" inputmode="decimal" min="0" max="100" step="any"><span>%</span></div><span class="hint">Shops often take a few percent; it changes by shop and city, so compare two</span></div>
+  </div>
+  <div class="card" style="background:var(--bg)" aria-live="polite">
+    <span class="lab">You should get about</span>
+    <div class="big" id="oldVal">₹0</div>
+    <table id="oldLines"></table>
+  </div>
+</div></section>
+
+<section class="band" id="tricks"><div class="wrap">
+  <h2>Six things to check on the bill</h2>
+  <p class="hint" style="margin:0 0 20px;font-size:16px">These are the usual places where buyers lose money.</p>
+  <div class="tricks">
+    <div class="trick"><h3>Stones charged as gold</h3><p>Stone and wax weight should come off the gold weight. If net weight equals gross weight on a stone piece, you are paying gold rate for stones.</p></div>
+    <div class="trick"><h3>The 6-character HUID</h3><p>Every hallmarked piece since 2021 carries a BIS mark, the purity (like 22K916) and a 6-character HUID. Check it in the free BIS CARE app before you pay.</p></div>
+    <div class="trick"><h3>GST is 3%, once</h3><p>GST on jewellery is 3% of gold plus making plus stones. It should appear once on the bill, not added again on top of a total that already has it.</p></div>
+    <div class="trick"><h3>Making charge in two places</h3><p>"Wastage" and "making" are the same idea. Ask which one applies; paying both on one piece is a double charge.</p></div>
+    <div class="trick"><h3>The rate on the board</h3><p>Note the rate per gram on the shop's board the day you buy, and make sure the bill uses that rate, not a higher one.</p></div>
+    <div class="trick"><h3>Buy-back terms</h3><p>Ask, in writing, how much they deduct when you sell or exchange it later. Lower making charges often hide higher deductions at buy-back.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">Karat Check, part of <a href="../">Pocket Apps</a>. A guide for checking bills; rates and shop policies vary, so confirm with the jeweller.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SAMPLE={basis:'24',rate:130000,purity:'916',gross:12.5,stoneWt:0.8,stonePrice:3500,mk:'pct',making:14,hm:53,quote:178400,oldWt:8,oldPur:'916',ded:3};
+let S;try{S={...SAMPLE,...JSON.parse(localStorage.getItem('karat')||'{}')}}catch(e){S={...SAMPLE}}
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const num=id=>{const v=parseFloat($('#'+id).value);return isFinite(v)&&v>0?v:0};
+const NUMS=['rate','gross','stoneWt','stonePrice','making','hm','quote','oldWt','ded'];
+function fill(){for(const k of NUMS)$('#'+k).value=S[k]??'';$('#oldPur').value=S.oldPur;segs()}
+function segs(){
+  for(const [id,k] of [['basis','basis'],['purity','purity'],['mk','mk']])for(const b of $('#'+id).children)b.setAttribute('aria-pressed',b.dataset.v===S[k]);
+  $('#rateUnit').textContent=S.basis==='24'?'₹ / 10 g':'₹ / g';
+  $('#mkUnit').textContent=S.mk==='pct'?'%':S.mk==='pg'?'₹ / g':'₹';
+}
+// price per gram of pure (999) gold
+const pure=()=>{const r=num('rate');return S.basis==='24'?r/10:r/0.916};
+function calc(){
+  for(const k of NUMS)S[k]=$('#'+k).value===''?'':parseFloat($('#'+k).value);S.oldPur=$('#oldPur').value;
+  try{localStorage.setItem('karat',JSON.stringify(S))}catch(e){}
+  const pur=+S.purity/1000,perG=S.purity==='916'&&S.basis==='22'?num('rate'):pure()*(S.purity==='999'?1:pur);
+  const gross=num('gross'),sw=Math.min(num('stoneWt'),gross),net=gross-sw;
+  const gold=net*perG,mv=num('making'),making=S.mk==='pct'?gold*mv/100:S.mk==='pg'?net*mv:mv;
+  const stones=num('stonePrice'),hm=num('hm'),gst=(gold+making+stones)*0.03,fair=gold+making+stones+gst+hm;
+  $('#fair').textContent=inr(fair);
+  const parts=[['Gold','var(--gold)',gold],['Making','var(--acc)',making],['Stones','#8a74c9',stones],['GST and hallmark','var(--soft)',gst+hm]].filter(p=>p[2]>0);
+  $('#stack').innerHTML=parts.map(p=>`<i style="width:${(100*p[2]/(fair||1)).toFixed(2)}%;background:${p[1]}" title="${p[0]}"></i>`).join('');
+  $('#key').innerHTML=parts.map(p=>`<span><b style="background:${p[1]}"></b>${p[0]} ${Math.round(100*p[2]/(fair||1))}%</span>`).join('');
+  const g=n=>n.toLocaleString('en-IN',{maximumFractionDigits:3});
+  $('#lines').innerHTML=[
+    [`Gold value<small>${g(net)} g net (${g(gross)} g minus ${g(sw)} g stones) × ${inr(perG)} per gram</small>`,gold],
+    [`Making charge<small>${S.mk==='pct'?mv+'% of gold value':S.mk==='pg'?inr(mv)+' per gram × '+g(net)+' g':'Flat amount'}${gold&&S.mk!=='pct'?', which is '+(100*making/gold).toFixed(1)+'% of gold':''}</small>`,making],
+    [`Stones<small>Charged at their own price, not gold rate</small>`,stones],
+    [`GST at 3%<small>On gold, making and stones</small>`,gst],
+    [`Hallmark charge`,hm],
+    ['Fair total',fair]
+  ].map((r,i,a)=>`<tr${i===a.length-1?' class="tot"':''}><td>${r[0]}</td><td>${inr(r[1])}</td></tr>`).join('');
+  const q=num('quote'),v=$('#verdict');
+  if(!q){v.innerHTML='Add the jeweller\'s total to see if it matches.';}
+  else{const d=q-fair,pc=100*d/fair;
+    if(Math.abs(pc)<=1)v.innerHTML=`<strong class="ok">The bill looks fair</strong>The jeweller's ${inr(q)} is within 1% of the fair price.`;
+    else if(d>0){const asGold=sw*perG*1.03;
+      v.innerHTML=`<strong class="badc">${inr(d)} more than fair (${pc.toFixed(1)}%)</strong>Ask for the breakdown line by line.${sw&&Math.abs(d-asGold)<Math.max(500,fair*0.01)?` The gap is close to ${inr(asGold)}, the cost of charging the ${g(sw)} g of stones at gold rate. Check the net weight.`:' Check the rate used, the net weight and whether GST was added twice.'}`}
+    else v.innerHTML=`<strong class="ok">${inr(-d)} less than this estimate</strong>Good for you, or the shop is using a lower rate or making charge. Check the purity on the hallmark matches the bill.`}
+  const ow=num('oldWt'),op=+S.oldPur/1000,pureOld=ow*op,ded=Math.min(num('ded'),100),val=pureOld*pure()*(1-ded/100);
+  $('#oldVal').textContent=inr(val);
+  $('#oldLines').innerHTML=[[`Pure gold inside<small>${g(ow)} g × ${(op*100).toFixed(1)}% purity</small>`,`${g(pureOld)} g`],[`Value at today's pure rate<small>${inr(pure())} per gram of 24K</small>`,inr(pureOld*pure())],[`Deduction<small>${ded}% quoted by the shop</small>`,'− '+inr(pureOld*pure()*ded/100)],['You should get',inr(val)]]
+    .map((r,i,a)=>`<tr${i===a.length-1?' class="tot"':''}><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+}
+for(const [id,k] of [['basis','basis'],['purity','purity'],['mk','mk']])$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(k==='basis'&&b.dataset.v!==S.basis){const r=num('rate');if(r)$('#rate').value=b.dataset.v==='22'?Math.round(r/10*0.916):Math.round(r/0.916*10)}
+  S[k]=b.dataset.v;segs();calc()});
+document.addEventListener('input',e=>{if(e.target.matches('input,select'))calc()});
+$('#reset').addEventListener('click',()=>{S={...SAMPLE};fill();calc()});
+fill();calc();
+}
+</script>
+</body>
+</html>
