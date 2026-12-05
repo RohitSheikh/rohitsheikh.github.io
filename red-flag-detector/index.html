@@ -7,13 +7,13 @@
 <meta name="description" content="Add a chat file, screenshots or pasted text and swipe through 10 cards showing how each person really shows up. Runs privately on your device.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday and warm, honest about red flags without drama
    IDEA a stack of story cards, one trait per card, like a year-in-review recap
    PICTURE the input card itself, with a fanned stack of sample result cards beside it
    COLOUR light red ground, darker red for headings and red flags, green for green flags, text black, links and person one blue
-   TYPE Unbounded 800 for the name and big numbers + Ubuntu for everything else
+   TYPE Ubuntu everywhere (site rule), Ubuntu Mono for pasted chats
    LAYOUT laptop: name, words and card stack left, input card right; phone: name, input card, then the rest stacked */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0a);--ground:light-dark(#ffdcd8,#2b1212);--card:light-dark(#ffffff,#1f1111);--ink:light-dark(#111111,#f6eceb);--soft:light-dark(#4a4a4a,#c9b8b6);--line:light-dark(#f1c9c4,#4a2626);--red:light-dark(#9e1b1b,#ff8a80);--blue:light-dark(#1a3fa8,#8fb0ff);--green:light-dark(#1f7a45,#6fd39b);--pa:light-dark(#1a3fa8,#8fb0ff);--pb:light-dark(#111111,#f0e4e2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -24,7 +24,7 @@ body.lock{overflow:hidden}
 a{color:var(--blue)}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.name{font-family:Unbounded,Ubuntu,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.name{font-family:Ubuntu,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .top{background:var(--ground);padding-block:14px 0}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .top .name{font-size:18px;color:var(--red);text-decoration:none}
@@ -35,13 +35,13 @@ a{color:var(--blue)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
 h1.name{font-size:clamp(40px,6.2vw,72px);color:var(--red);margin:6px 0 16px;text-wrap:balance}
 .lede{font-size:18px;max-width:46ch;margin:0 0 22px}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;color:var(--red);font-family:Unbounded,Ubuntu,sans-serif;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;color:var(--red);font-family:Ubuntu,sans-serif;font-weight:700;text-wrap:balance}
 h3{font-size:18px;margin:0 0 6px}
 .sub{color:var(--soft);max-width:68ch;margin:0 0 24px}
 .note{font-size:14px;color:var(--soft)}
 .fan{position:relative;height:290px;margin-top:8px}
 .mini{position:absolute;width:210px;height:270px;border-radius:22px;padding:18px;box-shadow:0 6px 18px #6b111122;color:#111;font-size:14px}
-.mini b{display:block;font-family:Unbounded,Ubuntu,sans-serif;font-size:24px;line-height:1.1;margin:6px 0 12px}
+.mini b{display:block;font-family:Ubuntu,sans-serif;font-size:24px;line-height:1.1;margin:6px 0 12px}
 .mini .r{display:flex;justify-content:space-between;margin-top:8px}
 .mini .bar{height:8px;border-radius:4px;background:#0001;margin-top:4px;overflow:hidden}
 .mini .bar i{display:block;height:100%}
@@ -55,7 +55,7 @@ h3{font-size:18px;margin:0 0 6px}
 .drop strong{font-size:19px;color:var(--red)}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 textarea,input[type=text]{width:100%;font:16px/1.5 Ubuntu,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
-textarea{min-height:170px;font-family:ui-monospace,Menlo,monospace;font-size:15px}
+textarea{min-height:170px;font-family:"Ubuntu Mono",monospace;font-size:15px}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .who label{font-size:14px;font-weight:500}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -95,13 +95,13 @@ footer{background:var(--ground);font-size:14px;color:var(--soft)}
 .sc{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;color:#111}
 .sc .in{max-width:580px;margin:0 auto;padding:54px 22px 26px;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}
 .sc .k{font-size:15px;font-weight:500;color:#1a3fa8}
-.sc .big{font-family:Unbounded,Ubuntu,sans-serif;font-weight:800;font-size:clamp(36px,9vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0;color:#9e1b1b;overflow-wrap:anywhere}
+.sc .big{font-family:Ubuntu,sans-serif;font-weight:800;font-size:clamp(36px,9vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0;color:#9e1b1b;overflow-wrap:anywhere}
 .sc .say{font-size:clamp(19px,2.6vw,23px);font-weight:500;line-height:1.35;margin:0}
 .sc .mean{color:#1a3fa8;margin:0}
 .pr{background:#ffffffcc;border-radius:16px;padding:12px 14px}
 .pr .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .pr .n{font-weight:700;font-size:17px}
-.pr .v{font-family:Unbounded,Ubuntu,sans-serif;font-weight:800;font-size:26px;white-space:nowrap}
+.pr .v{font-family:Ubuntu,sans-serif;font-weight:800;font-size:26px;white-space:nowrap}
 .pr .v small{font-size:14px;font-weight:700;color:#444}
 .seg{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:8px}
 .seg i{height:10px;border-radius:3px;background:#0000001a}

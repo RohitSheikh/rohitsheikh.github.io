@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tara - Astro Guide · Free Vedic astrology and kundli</title>
 <meta name="description" content="Free Vedic astrology: your kundli (birth chart) worked out with real planet maths, and answers to 300 common questions about love, career, money and health for the next 2 years">
-<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0220;--card:rgba(40,16,90,.38);--line:rgba(220,203,255,.14);--muted:#b9a8dd;--mono:"Ubuntu Mono",monospace;--acc:#f2cf7a;--acc2:#c9a24a;--sil:#dfe3f0;--bad:#ff8f9e;--r:20px;--hf:"Cormorant Garamond",serif}
+:root{--bg:#0d0220;--card:rgba(40,16,90,.38);--line:rgba(220,203,255,.14);--muted:#b9a8dd;--mono:"Ubuntu Mono",monospace;--acc:#f2cf7a;--acc2:#c9a24a;--sil:#dfe3f0;--bad:#ff8f9e;--r:20px;--hf:Ubuntu,system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
 body{font-family:Ubuntu,system-ui,sans-serif;color:#fff;min-height:100vh;background:radial-gradient(1100px 650px at 80% -10%,#3b1580 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#2a0d63 0,transparent 55%),var(--bg);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,240,210,.5) 1px,transparent 1.5px),radial-gradient(rgba(230,215,255,.35) 1px,transparent 1.5px);background-size:97px 89px,46px 46px;background-position:13px 7px,0 0;opacity:.2;pointer-events:none}
@@ -18,12 +18,13 @@ a{color:inherit}
 .tabs a{font-size:14px;padding:9px 15px;border-radius:99px;border:1px solid var(--line);color:var(--muted);text-decoration:none}
 .tabs a.on{border-color:var(--acc);color:#fff;background:rgba(242,207,122,.12)}
 .who{margin-left:auto;font-size:13px;color:var(--muted);align-self:center}
-h1{font-family:var(--hf);font-size:clamp(36px,6vw,58px);margin:6px 0 8px;line-height:1.02;font-weight:600}
+h1{font-family:var(--hf);font-size:clamp(32px,5vw,48px);margin:8px 0 8px;line-height:1.05;font-weight:700;letter-spacing:-.03em}
 h1 span,.gold{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{color:var(--muted);margin:0 0 20px;font-size:15.5px;max-width:60ch;line-height:1.55}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(8px)}
 .sec{padding:20px}.sec h4{margin:0 0 12px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px;max-width:720px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px;max-width:720px;margin:0 auto;text-align:left}
+.start{text-align:center}.start .lede{margin-left:auto;margin-right:auto}.start .trust,.start .saved{justify-content:center}
 .form label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .form input[type=text],.form input[type=date],.form input[type=time],.form input[type=number]{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:15.5px Ubuntu;background:rgba(0,0,0,.18);color:#fff;outline:none;color-scheme:dark}
 .form input:focus{border-color:var(--acc)}.form input:disabled{opacity:.4}
@@ -57,7 +58,7 @@ h1 span,.gold{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-b
 .dl div.now{background:rgba(242,207,122,.12);border:1px solid rgba(242,207,122,.4)}.dl span{color:var(--muted)}
 .cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.cats button{font:14px Ubuntu;padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:transparent;cursor:pointer}.cats button.on{border-color:var(--acc);color:#fff;background:rgba(242,207,122,.12)}
 .qs{display:grid;gap:8px}.qs a{padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:14.5px;display:flex;justify-content:space-between;gap:10px;text-decoration:none}.qs a:hover{border-color:rgba(242,207,122,.6)}.qs a.on{border-color:var(--acc);background:rgba(242,207,122,.08)}.qs a span{color:var(--acc)}
-.ans h2{font-family:var(--hf);font-size:34px;margin:4px 0 4px;font-weight:600;line-height:1.1}
+.ans h2{font-family:var(--hf);font-size:30px;margin:4px 0 6px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
 .ans .q{color:var(--muted);font-size:14px}
 .meter{display:flex;align-items:center;gap:12px;margin:14px 0}.meter i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}.meter i::after{content:"";position:absolute;inset:0;width:calc(var(--v)*1%);background:linear-gradient(90deg,var(--acc2),var(--acc))}
 .qsearch{width:100%;border:1px solid var(--line);border-radius:99px;padding:12px 16px;font:15px Ubuntu;background:rgba(0,0,0,.18);color:#fff;outline:none}.qsearch:focus{border-color:var(--acc)}
@@ -80,7 +81,7 @@ h1 span,.gold{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-b
 @media(max-width:760px){
  .grid2,.form{grid-template-columns:1fr}.win{grid-template-columns:1fr}.tl{height:70px;gap:2px}
  .abroad{grid-template-columns:1fr 1fr}.who{width:100%;margin:4px 0 0}
- .logo small{display:none}.cats button{font-size:13px;padding:7px 10px}.dl.mv div{grid-template-columns:62px 1fr;row-gap:2px}.dl.mv div span:last-child{grid-column:2;text-align:left;font-size:12.5px}.ans h2{font-size:29px}
+ .logo small{display:none}.ans h2{font-size:26px}.cats button{font-size:13px;padding:7px 10px}.dl.mv div{grid-template-columns:62px 1fr;row-gap:2px}.dl.mv div span:last-child{grid-column:2;text-align:left;font-size:12.5px}.ans h2{font-size:29px}
 }
 </style></head><body>
 <div class="wrap">
@@ -107,7 +108,7 @@ function tabs(on){const p=prof();return `<div class="tabs"><a href="#/chart" cla
 
 /* ---------- start ---------- */
 function start(){
- return `<h1>Your stars, <span>worked out</span></h1><p class="lede">Get your Vedic birth chart from real planet maths, then pick any of 300 common questions about love, career, money, health and more, and see in simple words what the next 2 years look like</p>
+ return `<div class="start"><h1>Your stars, <span>worked out</span></h1><p class="lede">Get your Vedic birth chart from real planet maths, then pick any of 300 common questions about love, career, money, health and more, and see in simple words what the next 2 years look like</p>
 ${PROFILES.length?`<div class="saved">${PROFILES.map((p,i)=>`<div class="card" data-open="${i}"><i class="logo" style="font-size:0"><i>✦</i></i><div><b>${esc(p.name||'Unnamed')}</b><small>${new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} · ${esc(p.place)}</small></div><button class="x" data-del="${i}" title="Remove">×</button></div>`).join('')}</div>`:''}
 <form class="card form" id="f" autocomplete="off">
 <div class="full"><label for="nm">Name</label><input type="text" id="nm" placeholder="Your name" maxlength="40"></div>
@@ -118,7 +119,7 @@ ${PROFILES.length?`<div class="saved">${PROFILES.map((p,i)=>`<div class="card" d
 <div class="full" id="abf" hidden><div class="abroad"><div><label for="la">Latitude</label><input type="number" id="la" step="0.001" placeholder="51.507"></div><div><label for="lo">Longitude</label><input type="number" id="lo" step="0.001" placeholder="-0.128"></div><div><label for="tz">Hours from UTC at birth</label><input type="number" id="tz" step="0.25" placeholder="0"></div></div><p class="hint">Search your city on Google maps to get latitude and longitude. West and south are negative. For hours from UTC, include daylight saving if it applied on your birth date</p></div>
 <div class="full err" id="er"></div>
 <button class="go">See my chart ✦</button></form>
-<div class="trust"><span><b>✦</b> Lahiri (Indian) system</span><span><b>✦</b> North Indian chart</span><span><b>✦</b> 300 questions, 13 topics</span><span><b>✦</b> Nothing leaves your device</span></div>`;
+<div class="trust"><span><b>✦</b> Lahiri (Indian) system</span><span><b>✦</b> North Indian chart</span><span><b>✦</b> 300 questions, 13 topics</span><span><b>✦</b> Nothing leaves your device</span></div></div>`;
 }
 function bindStart(){
  let city=null,hi=-1,list=[];
