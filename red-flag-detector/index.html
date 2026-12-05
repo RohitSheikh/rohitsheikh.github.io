@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flagged</title>
+<title>Red Flag Detector</title>
 <meta name="description" content="Add a chat file, screenshots or pasted text and swipe through 10 cards showing how each person really shows up. Runs privately on your device.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,15 +152,15 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
 </head>
 <body>
 <header class="top band"><div class="wrap">
-  <a class="name" href="#home">Flagged</a>
+  <a class="name" href="#home">Red Flag Detector</a>
   <nav aria-label="Page"><a href="#how">How it works</a><a href="#checks">What it checks</a><a href="#help">Get your chat</a></nav>
 </div></header>
 
 <div id="home">
 <section class="hero band"><div class="wrap">
   <div>
-    <h1 class="name">Flagged</h1>
-    <p class="lede"><strong>The red flag detector.</strong> Add a chat and swipe through 10 cards that show how each person really shows up: effort, care, trust, respect and more, with the messages that prove it.</p>
+    <h1 class="name">Red Flag Detector</h1>
+    <p class="lede">Add a chat and swipe through 10 cards that show how each person really shows up: effort, care, trust, respect and more, with the messages that prove it.</p>
     <p class="note">Free and private. Your chat is read on this phone or laptop and never sent anywhere.</p>
     <div class="fan" aria-hidden="true">
       <div class="mini" style="left:0;top:22px;transform:rotate(-7deg);background:#ddf2e3"><span style="color:#1a3fa8">Trait 2 of 10</span><b style="color:#1f7a45">Care</b><div class="r"><span>Aarav</span><strong>10/10</strong></div><div class="bar"><i style="width:100%;background:#1f7a45"></i></div><div class="r"><span>Meera</span><strong>7/10</strong></div><div class="bar"><i style="width:70%;background:#1f7a45"></i></div><p>Both check in: food, rest, getting home safe.</p></div>
@@ -235,7 +235,7 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
   <div class="box" style="margin-top:20px" id="hourBox"><h3>When each person texts</h3><div class="vals" id="hkey"></div><div class="hours" id="hours"></div><div class="hlab" id="hlab"></div></div>
 </div></section>
 
-<footer class="band"><div class="wrap"><a href="../">More apps in Pocket Apps</a>. Flagged scores word and timing patterns, tuned for English and Hinglish chats. A guide, not a judge.</div></footer>
+<footer class="band"><div class="wrap"><a href="../">More apps in Pocket Apps</a>. Red Flag Detector scores word and timing patterns, tuned for English and Hinglish chats. A guide, not a judge.</div></footer>
 
 <div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="Your result cards">
   <div class="bars" id="bars"></div>
@@ -478,7 +478,7 @@ $('#prev').addEventListener('click',()=>go(idx-1));
 deck.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(b){const a=b.dataset.act;if(a==='report')location.hash='report';if(a==='new'){closeStory();$('#t-file').focus()}
-    if(a==='copy'){const ps=R.names.map(n=>R.P[n]);const txt=ps.map(p=>`${p.name}: ${p.score}/100, ${band(p.score)}. `+T.map(t=>`${t.name} ${p.s[t.id]}`).join(', ')).join('\n')+'\nFrom Flagged';
+    if(a==='copy'){const ps=R.names.map(n=>R.P[n]);const txt=ps.map(p=>`${p.name}: ${p.score}/100, ${band(p.score)}. `+T.map(t=>`${t.name} ${p.s[t.id]}`).join(', ')).join('\n')+'\nFrom Red Flag Detector';
       navigator.clipboard.writeText(txt).then(()=>$('#copied').textContent='Copied.',()=>$('#copied').textContent='Copy was blocked here. Select and copy from the full report instead.')}
     return}
   if(e.target.closest('a,mark,.quote'))return;

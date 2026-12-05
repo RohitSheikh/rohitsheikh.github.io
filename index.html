@@ -81,11 +81,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <h1>Small apps for everyday Indian life.</h1>
     <p class="lede">Each one solves one real problem in a few taps. No sign-in, no upload: they run on your own phone.</p>
-    <div class="cta"><a class="btn fill" href="flagged/">Try Flagged</a><a class="btn" href="karat-check/">Try Karat Check</a></div>
+    <div class="cta"><a class="btn fill" href="red-flag-detector/">Try Red Flag Detector</a><a class="btn" href="gold-bill-check/">Try Gold Bill Check</a></div>
   </div>
-  <a class="phone" href="flagged/" aria-label="Open Flagged, the red flag detector">
+  <a class="phone" href="red-flag-detector/" aria-label="Open Red Flag Detector">
     <span class="tag">Live now</span>
-    <h2>Flagged</h2>
+    <h2>Red Flag Detector</h2>
     <p>Add a chat. Swipe 10 cards that show how each person really shows up.</p>
     <div class="mini"><div style="font-size:13px;color:#555">Trait 9 of 10</div><div style="font-weight:900;font-size:24px;color:#9e1b1b">Trust</div>
       <div class="r" style="margin-top:6px"><span>Aarav</span><span>0/10</span></div><div class="seg a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -116,36 +116,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const A=[
- ['Flagged','Red Flag Detector','Love','Upload a chat or screenshots and see 10 relationship traits per person, with proof.','flagged/'],
- ['Karat Check','Surprise Me pick','Money','Check a gold jewellery bill: fair price, hidden markup and what your old gold should fetch.','karat-check/'],
- ['Fine Print','Policy Ka Sach','Money','Upload a health policy and see the hidden catches in simple words.'],
- ['Kundli Click','Kundli Match','Love','Enter two birth details and get the guna milan score, mangal dosha check and a plain summary.'],
- ['Lifafa','Shagun Tracker','Home','Keep track of shagun given and received at every wedding and function.'],
- ['Didi Diary','Bai/Cook Manager','Home','Track attendance, leaves and pay for your house help, in Hinglish.'],
- ['Plan B','Date Night Planner','Love','Give a budget and a vibe; get a restaurant pick with a backup ready.'],
- ['Aaj Ka Din','Daily Rashifal','Faith','A short daily rashifal from your birth chart, read aloud in Hindi, Tamil or Bengali.'],
- ['Shubh Ghadi','Shubh Muhurat Finder','Faith','Ask for the best date for a car, griha pravesh and more, from the panchang.'],
- ['Naam Kosh','Naamkaran Helper','Home','Baby names by nakshatra letter, meaning and numerology, checked with the surname.'],
- ['Tyohaar Kit','Festival Planner','Home','Say the festival and guest count; get the menu, shopping list and puja samagri.'],
- ['Vrat Thali','Vrat Food Guide','Faith','Pick the fast and see what you can eat, with simple recipes.'],
- ['Kaha Gaya Paisa','Salary Slip Explainer','Money','Every payslip deduction explained, plus tax you could save.'],
- ['Regime Check','ITR Buddy','Money','Old vs new tax regime in rupees, plus the documents you are missing.'],
- ['Connection Pakka','Train Trip Buddy','Travel','Check whether a late train still makes your connection, with options if not.'],
- ['Tatkal Ready','Tatkal Planner','Travel','Exact booking time, best quota and backup trains for your route.'],
- ['300 KM Club','Weekend Getaway Picker','Travel','Three trips within 300 km of your city, with a day plan.'],
- ['Yatra Saathi','Pilgrimage Planner','Faith','Char Dham, Vaishno Devi, Tirupati or Ajmer, planned with darshan and weather tips.'],
- ['Hot Seat','Interview Coach','Career','Mock interviews for bank PO, MBA and startup roles, with feedback in Hinglish.'],
- ['Folio Banao','Resume to Portfolio','Career','Turn a resume and projects into a simple website.'],
- ['Doubt Clear','Exam Doubt Solver','Career','Step-by-step help for NCERT questions in your own language.']
+ ['Red Flag Detector','Love','Upload a chat or screenshots and see 10 relationship traits per person, with proof.','red-flag-detector/'],
+ ['Gold Bill Check','Money','Check a gold jewellery bill: fair price, hidden markup and what your old gold should fetch.','gold-bill-check/'],
+ ['Health Policy Ka Sach','Money','Upload a health insurance policy and see the hidden catches in simple words.'],
+ ['Kundli Milan Score','Love','Enter two birth details and get the guna milan score, mangal dosha check and a plain summary.'],
+ ['Shagun Hisaab','Home','Keep track of shagun given and received at every wedding and function.'],
+ ['House Help Tracker','Home','Track attendance, leaves and pay for your maid or cook, in Hinglish.'],
+ ['Date Night Planner','Love','Give a budget and a vibe; get a restaurant pick with a backup ready.'],
+ ['My Daily Rashifal','Faith','A short daily rashifal from your birth chart, read aloud in Hindi, Tamil or Bengali.'],
+ ['Shubh Muhurat Finder','Faith','Ask for the best date for a car, griha pravesh and more, from the panchang.'],
+ ['Baby Name Finder','Home','Baby names by nakshatra letter, meaning and numerology, checked with the surname.'],
+ ['Festival Party Planner','Home','Say the festival and guest count; get the menu, shopping list and puja samagri.'],
+ ['Vrat Food Guide','Faith','Pick the fast and see what you can eat, with simple recipes.'],
+ ['Salary Slip Explained','Money','Every payslip deduction explained, plus tax you could save.'],
+ ['Old vs New Tax Regime','Money','Which tax regime saves you more, in rupees, plus the documents you are missing.'],
+ ['Train Connection Check','Travel','Check whether a late train still makes your connection, with options if not.'],
+ ['Tatkal Booking Planner','Travel','Exact booking time, best quota and backup trains for your route.'],
+ ['Weekend Trip Finder','Travel','Three trips within 300 km of your city, with a day plan.'],
+ ['Pilgrimage Planner','Faith','Char Dham, Vaishno Devi, Tirupati or Ajmer, planned with darshan and weather tips.'],
+ ['Interview Practice (Hinglish)','Career','Mock interviews for bank PO, MBA and startup roles, with feedback in Hinglish.'],
+ ['Resume to Website','Career','Turn a resume and projects into a simple website.'],
+ ['NCERT Doubt Solver','Career','Step-by-step help for NCERT questions in your own language.']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cats=['All',...new Set(A.map(a=>a[2]))];let cur='All';
+const cats=['All',...new Set(A.map(a=>a[1]))];let cur='All';
 const grid=document.getElementById('grid'),fl=document.getElementById('filters');
 function draw(){
   fl.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-  grid.innerHTML=A.filter(a=>cur==='All'||a[2]===cur).map(([n,was,cat,d,url])=>url
-    ?`<a class="app live" href="${esc(url)}" style="text-decoration:none"><h3>${esc(n)}</h3><span class="was">${esc(was)}</span><p>${esc(d)}</p><span class="st">Live now. Open it →</span></a>`
-    :`<div class="app"><h3>${esc(n)}</h3><span class="was">${esc(was)}</span><p>${esc(d)}</p><span class="st">Coming soon</span></div>`).join('');
+  grid.innerHTML=A.filter(a=>cur==='All'||a[1]===cur).map(([n,cat,d,url])=>url
+    ?`<a class="app live" href="${esc(url)}" style="text-decoration:none"><h3>${esc(n)}</h3><p>${esc(d)}</p><span class="st">Live now. Open it →</span></a>`
+    :`<div class="app"><h3>${esc(n)}</h3><p>${esc(d)}</p><span class="st">Coming soon</span></div>`).join('');
 }
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
 draw();
