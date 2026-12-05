@@ -72,7 +72,7 @@ h2{font-size:clamp(34px,4.8vw,60px);font-weight:900;letter-spacing:-.03em;line-h
 .roles .cur{display:inline-block;width:.55em;height:1.05em;background:var(--acc);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @keyframes fade{to{opacity:1}}
-.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px;max-width:860px;opacity:0;animation:fade .8s .9s forwards}
+.hstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:44px;max-width:1040px;opacity:0;animation:fade .8s .9s forwards}
 .hstats div{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:18px;padding:16px 18px}
 .hstats b{display:block;font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1}
 .hstats b.word{font-size:clamp(22px,2.4vw,30px);line-height:1.27}
@@ -235,7 +235,7 @@ footer a{color:var(--light)}
  .rbi{grid-template-columns:1fr;padding:0 4px 26px 4px}
  .rbi img{width:100%;max-width:300px;height:240px}
  .cgrid{grid-template-columns:1fr}
- .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats div:last-child{grid-column:span 2}
 }
 @media (max-width:1180px) and (min-width:981px){.skgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.skgrid{grid-template-columns:1fr}}
@@ -271,10 +271,10 @@ footer a{color:var(--light)}
   <div class="edu">B.TECH 2016 | IIT GUWAHATI | CHEMICAL SCIENCE &amp; TECHNOLOGY</div>
   <div class="roles" aria-live="off"><span id="role"></span><span class="cur"></span></div>
   <div class="hstats">
-    <div><b data-n="9" data-suf="+">9+</b><span>years in consumer tech</span></div>
+    <div><b data-n="9" data-suf="+">9+</b><span>years in consumer tech &amp; fintech</span></div>
     <div><b data-n="400" data-suf="+">400+</b><span>people led at Navi</span></div>
-    <div><b data-n="30" data-pre="$" data-suf="M">$30M</b><span>ARR built at Zomato North East</span></div>
-    <div><b class="word">Multiple</b><span>apps built and live</span></div>
+    <div><b data-n="30" data-pre="$" data-suf="M">$30M</b><span>ARR built at Zomato, North East</span></div><div><b class="word">Metrics</b><span>best in class input metrics among tier 2 cities</span></div>
+    <div><b class="word">Multiple</b><span>apps for daily use built and live</span></div>
   </div>
 </div>
 <a class="cue" href="#education" aria-label="Scroll to education"><i></i>SCROLL</a>
@@ -292,14 +292,14 @@ footer a{color:var(--light)}
           <div class="crest"><img src="assets/iitg-logo.png" alt="IIT Guwahati logo"></div>
           <div><h4>IIT Guwahati</h4><div class="deg">B.Tech, Chemical Science &amp; Technology</div><div class="sm">Indian Institute of Technology Guwahati · 2012 – 2016</div></div>
         </div>
-        <div class="caps"><span class="cap hl"><b>AIR 3734</b>·IIT-JEE 2012</span><span class="cap hl"><b>99.2 Percentile</b>·Of ~4.8 Lakh Candidates</span><span class="cap"><b>B.Tech</b>·Class of 2016</span></div>
+        <div class="caps"><span class="cap hl"><b>AIR 3734</b>·IIT-JEE 2012</span><span class="cap hl"><b>99.2 Percentile</b></span><span class="cap"><b>B.Tech</b>·Class of 2016</span></div>
       </div>
       <div class="ablock">
         <div class="inst">
           <div class="crest k"><b>KPMG</b></div>
           <div><h4>Lean Six Sigma</h4><div class="deg">Green Belt Certification by KPMG</div><div class="sm">Process Improvement &amp; Waste Reduction</div></div>
         </div>
-        <div class="caps"><span class="cap"><b>Green Belt</b>·KPMG</span><span class="cap"><b>Applied In</b>·Collections, Telesales, Control Tower</span></div>
+        <div class="caps"><span class="cap"><b>Green Belt</b>·KPMG</span><span class="cap"><b>Applied In</b>·Collections, Telesales, Control Tower, Operations</span></div>
       </div>
     </div>
   </div>
@@ -421,7 +421,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));watch();
 
 /* ---------- hero roles typing ---------- */
-(()=>{const R=['Multiple Roles @ Navi','Built Collections for Navi from scratch','Built regional businesses at Zomato & CARS24','Failed attempt at creating Dwelly, a full stack property management solution','Curious Learner'],el=$('#role');
+(()=>{const R=['Multiple Roles @ Navi','Built Collections for Navi from scratch','Built Regional Businesses at Zomato & CARS24','Failed attempt at creating Dwelly, a full stack property management solution','Curious Learner'],el=$('#role');
  if(reduce){el.textContent=R.join(' · ');return}
  let i=0,j=0,del=false;(function tick(){const w=R[i];el.textContent=w.slice(0,j);if(!del&&j<w.length){j++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1700)}else if(j>0){j--;setTimeout(tick,22)}else{del=false;i=(i+1)%R.length;setTimeout(tick,300)}})();
 })();
@@ -429,7 +429,7 @@ const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));watch();
 /* ---------- experience timeline ---------- */
 const JOBS=[
  {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Business Manager, Navi General Insurance',when:'May 2025 — Now',loc:'Bangalore',y:'2025',
-  pts:['Built an AI sales bot from scratch for motor insurance, achieving a conversion rate of over 5%','Built the offline telesales team end to end: hiring, daily performance management and better lead allocation','Designed channel strategy and targeting from data cuts','Now leading growth strategy and app top-of-funnel'],
+  pts:['Built AI sales bot from scratch for motor insurance, achieving a conversion rate of over 5% with an engagement rate surpassing human callers','Built the offline telesales team end to end: hiring, daily performance management and better lead allocation','Designed channel strategy and targeting from data cuts','Now leading growth strategy and app top-of-funnel'],
   k:[[5,'','%+','AI Sales Bot Conversion'],[60,'~','%','Top-of-Funnel Growth'],[50,'~','%','More New Sales in 4 Months']]},
  {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Head of Control Tower, Navi Finserv',when:'Oct 2024 — May 2025',loc:'Bangalore',y:'2024',
   pts:['Built the Control Tower team from 0 to 1 with live tracking across Collections, Video KYC, Customer Experience and Claims','Designed one review framework to catch problems early across teams','Ran weekly reviews of 60+ low-performing agencies; contactability rose 12%'],
