@@ -154,7 +154,7 @@ h2{font-size:clamp(38px,5.6vw,72px);font-weight:900;letter-spacing:-.035em;line-
 .badge{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(167,123,255,.4);border-radius:99px;padding:5px 11px;white-space:nowrap}
 .inst{display:flex;gap:18px;align-items:center}
 .crest{flex:none;width:76px;height:76px;border-radius:20px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 10px 30px rgba(124,77,255,.35)}
-.crest img{width:64px;height:64px;object-fit:contain}
+.crest img{width:70px;height:70px;object-fit:contain}
 .crest b{font-weight:900;color:#2b0b5e;font-size:17px;letter-spacing:-.02em}
 .crest.k{background:#00338d}.crest.k b{color:#fff;font-size:15px;letter-spacing:.02em}
 .inst h4{margin:0;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
@@ -215,16 +215,16 @@ footer a{color:var(--light)}
 
 <header class="nav" id="nav"><div class="wrap">
   <a class="brand" href="#home"><b>Atif Ayub</b><span>IIT GUWAHATI // CONSUMER TECH</span></a>
-  <nav class="links" aria-label="Sections"><a href="#home"><i>00</i>Home</a><a href="#experience"><i>01</i>Experience</a><a href="#projects"><i>02</i>Projects</a><a href="#education"><i>03</i>Education</a><a href="#contact"><i>04</i>Contact</a></nav>
+  <nav class="links" aria-label="Sections"><a href="#home"><i>00</i>Home</a><a href="#education"><i>01</i>Education</a><a href="#experience"><i>02</i>Experience</a><a href="#projects"><i>03</i>Projects</a><a href="#contact"><i>04</i>Contact</a></nav>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 </div></header>
 <div class="drawer" id="drawer" aria-hidden="true">
   <button class="burger x" id="close" aria-label="Close menu">✕</button>
   <div class="tag">00 // Navigation</div>
-  <a href="#home"><i>00</i>Home</a><a href="#experience"><i>01</i>Experience</a><a href="#projects"><i>02</i>Projects</a><a href="#education"><i>03</i>Education</a><a href="#contact"><i>04</i>Contact</a>
+  <a href="#home"><i>00</i>Home</a><a href="#education"><i>01</i>Education</a><a href="#experience"><i>02</i>Experience</a><a href="#projects"><i>03</i>Projects</a><a href="#contact"><i>04</i>Contact</a>
   <div class="ext"><a href="https://www.linkedin.com/in/iamatifayub" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/iamatifayub-hash" target="_blank" rel="noopener">GitHub ↗</a></div>
 </div>
-<nav class="rail" aria-label="Section progress"><a href="#home" aria-label="Home"></a><a href="#experience" aria-label="Experience"></a><a href="#projects" aria-label="Projects"></a><a href="#education" aria-label="Education"></a><a href="#contact" aria-label="Contact"></a></nav>
+<nav class="rail" aria-label="Section progress"><a href="#home" aria-label="Home"></a><a href="#education" aria-label="Education"></a><a href="#experience" aria-label="Experience"></a><a href="#projects" aria-label="Projects"></a><a href="#contact" aria-label="Contact"></a></nav>
 
 <main>
 <section id="home"><div class="wrap">
@@ -239,30 +239,11 @@ footer a{color:var(--light)}
     <div><b data-n="21">21</b><span>apps built and live</span></div>
   </div>
 </div>
-<a class="cue" href="#experience" aria-label="Scroll to experience"><i></i>SCROLL</a>
+<a class="cue" href="#education" aria-label="Scroll to education"><i></i>SCROLL</a>
 </section>
 
-<section id="experience"><div class="wrap">
-  <div class="tag rv">01 // <b>Professional experience</b></div>
-  <h2 class="rv">Where I've built</h2>
-  <p class="sub rv">From food delivery and used cars to my own startup and fintech. Building teams, fixing how work flows and growing consumer businesses.</p>
-  <div class="track rv" id="track"><div class="in"><div class="beam"></div></div></div>
-  <div class="panel rv">
-    <div class="pc" id="pc"></div>
-    <div class="pc metric" id="pm"></div>
-  </div>
-</div></section>
-
-<section id="projects"><div class="wrap">
-  <div class="ptop">
-    <div><div class="tag rv">02 // <b>Projects</b></div><h2 class="rv">What I've shipped</h2><p class="sub rv">21 consumer apps, each solving one everyday Indian problem. No sign-up, no ads, and data stays on your phone. Tap a row to see it.</p></div>
-    <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
-  </div>
-  <div class="rows rv" id="rows"></div>
-</div></section>
-
 <section id="education"><div class="wrap">
-  <div class="tag rv">03 // <b>Education</b></div>
+  <div class="tag rv">01 // <b>Education</b></div>
   <h2 class="rv">Where I learned</h2>
   <p class="sub rv">IIT Guwahati engineering, a Lean Six Sigma certification from KPMG, and skills built over 8+ years of running consumer businesses.</p>
   <div class="edu-grid">
@@ -288,6 +269,25 @@ footer a{color:var(--light)}
       <div class="sk"><h5><i>✦</i>AI &amp; building</h5><div class="chips"><span>Building apps with AI</span><span>AI workflows &amp; prompting</span><span>Shipping web apps</span><span>Rapid prototyping</span></div></div>
     </div>
   </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="tag rv">02 // <b>Professional experience</b></div>
+  <h2 class="rv">Where I've built</h2>
+  <p class="sub rv">From food delivery and used cars to my own startup and fintech. Building teams, fixing how work flows and growing consumer businesses.</p>
+  <div class="track rv" id="track"><div class="in"><div class="beam"></div></div></div>
+  <div class="panel rv">
+    <div class="pc" id="pc"></div>
+    <div class="pc metric" id="pm"></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="ptop">
+    <div><div class="tag rv">03 // <b>Projects</b></div><h2 class="rv">What I've shipped</h2><p class="sub rv">21 consumer apps, each solving one everyday Indian problem. No sign-up, no ads, and data stays on your phone. Tap a row to see it.</p></div>
+    <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
+  </div>
+  <div class="rows rv" id="rows"></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
