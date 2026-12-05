@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tara - Astro Guide · Free Vedic astrology and kundli</title>
+<meta name="description" content="Free Vedic astrology: your kundli (birth chart) worked out with real planet maths, and answers to 40 common questions about the next 2 years">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0220;--card:rgba(40,16,90,.38);--line:rgba(220,203,255,.14);--muted:#b9a8dd;--mono:"Ubuntu Mono",monospace;--acc:#f2cf7a;--acc2:#c9a24a;--sil:#dfe3f0;--bad:#ff8f9e;--r:20px;--hf:"Cormorant Garamond",serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Ubuntu,system-ui,sans-serif;color:#fff;min-height:100vh;background:radial-gradient(1100px 650px at 80% -10%,#3b1580 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#2a0d63 0,transparent 55%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,240,210,.5) 1px,transparent 1.5px),radial-gradient(rgba(230,215,255,.35) 1px,transparent 1.5px);background-size:97px 89px,46px 46px;background-position:13px 7px,0 0;opacity:.2;pointer-events:none}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:10px}
+.bar>a{color:var(--muted);text-decoration:none;font-size:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none!important}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6dc,var(--acc) 45%,var(--acc2));display:grid;place-items:center;font-style:normal;color:#2a1450;font-size:15px;flex:none}
+.logo small{font-weight:400;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+.tabs a{font-size:14px;padding:9px 15px;border-radius:99px;border:1px solid var(--line);color:var(--muted);text-decoration:none}
+.tabs a.on{border-color:var(--acc);color:#fff;background:rgba(242,207,122,.12)}
+.who{margin-left:auto;font-size:13px;color:var(--muted);align-self:center}
+h1{font-family:var(--hf);font-size:clamp(36px,6vw,58px);margin:6px 0 8px;line-height:1.02;font-weight:600}
+h1 span,.gold{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);margin:0 0 20px;font-size:15.5px;max-width:60ch;line-height:1.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(8px)}
+.sec{padding:20px}.sec h4{margin:0 0 12px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px;max-width:720px}
+.form label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.form input[type=text],.form input[type=date],.form input[type=time],.form input[type=number]{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:15.5px Ubuntu;background:rgba(0,0,0,.18);color:#fff;outline:none;color-scheme:dark}
+.form input:focus{border-color:var(--acc)}.form input:disabled{opacity:.4}
+.form .full{grid-column:1/-1}
+.chk{display:flex!important;gap:8px;align-items:center;margin-top:8px!important;cursor:pointer}.chk input{accent-color:var(--acc);width:16px;height:16px}
+.place{position:relative}
+.sug{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#1c0a44;border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:5}
+.sug div{padding:10px 14px;font-size:14.5px;cursor:pointer}.sug div:hover,.sug div.on{background:rgba(242,207,122,.14)}.sug small{color:var(--muted)}
+.abroad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+.err{color:var(--bad);font-size:13.5px}
+.go{grid-column:1/-1;border:0;border-radius:99px;padding:14px;font:700 15px Ubuntu;color:#2a1450;background:linear-gradient(90deg,var(--acc),var(--acc2));cursor:pointer}
+.btn{border:1px solid var(--line);background:transparent;color:#fff;border-radius:99px;padding:9px 15px;font:500 13.5px Ubuntu;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--acc)}.btn.pri{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#2a1450;border:0}
+.trust{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:14px}.trust b{color:var(--acc);font-weight:500}
+.saved{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.saved .card{padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer}.saved .card:hover{border-color:var(--acc)}
+.saved b{display:block;font-weight:500}.saved small{color:var(--muted);font-size:12.5px}
+.saved .x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;padding:0 2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
+.stack{display:grid;gap:14px;align-content:start}
+.kund svg{width:100%;max-width:400px;display:block;margin:0 auto}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.facts div{border:1px solid var(--line);border-radius:14px;padding:10px 12px}.facts small{display:block;color:var(--muted);font-size:12px}.facts b{font-size:16px;font-weight:500}
+.facts b em{font-style:normal;color:var(--acc)}
+.ptab{width:100%;border-collapse:collapse;font-size:13.5px}.ptab td,.ptab th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.ptab th{font:500 11px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.pill{display:inline-block;font:11px var(--mono);padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.yl{display:grid;gap:10px}.yl div{font-size:14px;line-height:1.5}.yl b{color:var(--acc);font-weight:500}
+.dl{display:grid;gap:6px}.dl div{display:grid;grid-template-columns:96px 1fr auto;gap:10px;font-size:13.5px;padding:7px 10px;border-radius:10px;align-items:center}
+.dl.mv div{grid-template-columns:76px 150px 1fr}.dl.mv div span:last-child{text-align:right}
+.dl div.now{background:rgba(242,207,122,.12);border:1px solid rgba(242,207,122,.4)}.dl span{color:var(--muted)}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.cats button{font:14px Ubuntu;padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:transparent;cursor:pointer}.cats button.on{border-color:var(--acc);color:#fff;background:rgba(242,207,122,.12)}
+.qs{display:grid;gap:8px}.qs a{padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:14.5px;display:flex;justify-content:space-between;gap:10px;text-decoration:none}.qs a:hover{border-color:rgba(242,207,122,.6)}.qs a.on{border-color:var(--acc);background:rgba(242,207,122,.08)}.qs a span{color:var(--acc)}
+.ans h2{font-family:var(--hf);font-size:34px;margin:4px 0 4px;font-weight:600;line-height:1.1}
+.ans .q{color:var(--muted);font-size:14px}
+.meter{display:flex;align-items:center;gap:12px;margin:14px 0}.meter i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}.meter i::after{content:"";position:absolute;inset:0;width:calc(var(--v)*1%);background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.tl{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:90px;margin:8px 0 4px}
+.tl i{display:block;border-radius:3px 3px 1px 1px;background:linear-gradient(0deg,var(--acc2),var(--acc));opacity:.9;position:relative}
+.tl i.lo{background:rgba(255,255,255,.18)}.tl i.bad{background:rgba(255,143,158,.55)}
+.tlx{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}
+.win{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.win div{border:1px solid var(--line);border-radius:14px;padding:12px}.win small{color:var(--muted);font-size:12px;display:block;margin-bottom:4px}.win b{font-weight:500;font-size:14.5px;line-height:1.5}
+.why{margin:14px 0 0;padding-left:18px}.why li{font-size:14px;line-height:1.55;margin:6px 0;color:#eee4ff}
+.tip{margin-top:14px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(242,207,122,.14),rgba(201,162,74,.05));border:1px solid rgba(242,207,122,.4);font-size:14px;line-height:1.5}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.na{color:var(--muted);font-weight:400;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:40px 10px;font-size:15px;line-height:1.6}
+.foot{color:var(--muted);font-size:12.5px;margin:26px 0 30px;text-align:center;line-height:1.6}
+@media(max-width:760px){
+ .grid2,.form{grid-template-columns:1fr}.win{grid-template-columns:1fr}.tl{height:70px;gap:2px}
+ .abroad{grid-template-columns:1fr 1fr}.who{width:100%;margin:4px 0 0}
+ .logo small{display:none}.cats button{font-size:13px;padding:7px 10px}.dl.mv div{grid-template-columns:62px 1fr;row-gap:2px}.dl.mv div span:last-child{grid-column:2;text-align:left;font-size:12.5px}.ans h2{font-size:29px}
+}
+</style></head><body>
+<div class="wrap">
+ <div class="bar"><a href="../#projects">← All my projects</a><a class="logo" href="#/"><i>✦</i>Tara <small>- Astro Guide</small></a></div>
+ <div id="app"></div>
+ <p class="foot">Vedic astrology, Lahiri system · Planet positions from Astronomy Engine · Your details stay on your device<br>For reflection and fun, not a promise of the future, and not medical, legal or money advice</p>
+</div>
+<script src="astronomy.browser.min.js"></script><script src="engine.js"></script><script src="questions.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=Tara.RASHI,SG=Tara.SIGNS,ord=TaraQ.ord,fmt=TaraQ.fmt;
+const AB={Sun:'Su',Moon:'Mo',Mars:'Ma',Mercury:'Me',Jupiter:'Ju',Venus:'Ve',Saturn:'Sa',Rahu:'Ra',Ketu:'Ke'};
+let PROFILES=JSON.parse(localStorage.getItem('tara-profiles')||'[]'),CUR=+localStorage.getItem('tara-cur')||0,CITIES=null,CH=null,CAT='career';
+const save=()=>{localStorage.setItem('tara-profiles',JSON.stringify(PROFILES));localStorage.setItem('tara-cur',CUR)};
+const prof=()=>PROFILES[CUR];
+function istOffset(y,m,d){const t=Date.UTC(y,m-1,d);return t>=Date.UTC(1942,8,1)&&t<Date.UTC(1945,9,15)?6.5:5.5} // India used +6:30 during World War II
+function chartOf(p){
+ const [y,m,d]=p.date.split('-').map(Number),[h,mi]=(p.noTime?'12:00':p.time).split(':').map(Number);
+ return Tara.chart({y,m,d,h,mi,tz:p.abroad?+p.tz:istOffset(y,m,d),lat:+p.lat,lon:+p.lon,noTime:!!p.noTime});
+}
+function loadCities(){if(!CITIES)CITIES=fetch('cities.json').then(r=>r.json());return CITIES}
+function tabs(on){const p=prof();return `<div class="tabs"><a href="#/chart" class="${on==='chart'?'on':''}">Kundli</a><a href="#/ask" class="${on==='ask'?'on':''}">Ask a question</a><a href="#/years" class="${on==='years'?'on':''}">Next 2 years</a><a href="#/" class="${on==='start'?'on':''}">Change person</a>${p?`<span class="who">${p.name?esc(p.name)+'’s chart':'Your chart'}</span>`:''}</div>`}
+
+/* ---------- start ---------- */
+function start(){
+ return `<h1>Your stars, <span>worked out</span></h1><p class="lede">Get your Vedic birth chart from real planet maths, then pick any of 40 common questions and see what your chart says about the next 2 years, month by month</p>
+${PROFILES.length?`<div class="saved">${PROFILES.map((p,i)=>`<div class="card" data-open="${i}"><i class="logo" style="font-size:0"><i>✦</i></i><div><b>${esc(p.name||'Unnamed')}</b><small>${new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} · ${esc(p.place)}</small></div><button class="x" data-del="${i}" title="Remove">×</button></div>`).join('')}</div>`:''}
+<form class="card form" id="f" autocomplete="off">
+<div class="full"><label for="nm">Name</label><input type="text" id="nm" placeholder="Your name" maxlength="40"></div>
+<div><label for="dt">Date of birth</label><input type="date" id="dt" required min="1900-01-01" max="2030-12-31"></div>
+<div><label for="tm">Time of birth</label><input type="time" id="tm" value="06:00"><label class="chk"><input type="checkbox" id="nt"> I don't know my birth time</label></div>
+<div class="full place"><label for="pl">Place of birth</label><input type="text" id="pl" placeholder="Start typing a city or town in India"><div class="sug" id="sug" hidden></div>
+<label class="chk"><input type="checkbox" id="ab"> I was born outside India</label></div>
+<div class="full" id="abf" hidden><div class="abroad"><div><label for="la">Latitude</label><input type="number" id="la" step="0.001" placeholder="51.507"></div><div><label for="lo">Longitude</label><input type="number" id="lo" step="0.001" placeholder="-0.128"></div><div><label for="tz">Hours from UTC at birth</label><input type="number" id="tz" step="0.25" placeholder="0"></div></div><p class="hint">Search your city on Google maps to get latitude and longitude. West and south are negative. For hours from UTC, include daylight saving if it applied on your birth date</p></div>
+<div class="full err" id="er"></div>
+<button class="go">See my chart ✦</button></form>
+<div class="trust"><span><b>✦</b> Lahiri (Indian) system</span><span><b>✦</b> North Indian chart</span><span><b>✦</b> 40 questions, 11 topics</span><span><b>✦</b> Nothing leaves your device</span></div>`;
+}
+function bindStart(){
+ let city=null,hi=-1,list=[];
+ document.querySelectorAll('[data-open]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-del]'))return;CUR=+el.dataset.open;save();location.hash='#/chart'});
+ document.querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{PROFILES.splice(+el.dataset.del,1);CUR=0;save();render()});
+ $('#nt').onchange=e=>$('#tm').disabled=e.target.checked;
+ $('#ab').onchange=e=>{$('#abf').hidden=!e.target.checked;$('#pl').placeholder=e.target.checked?'City and country, for example London, UK':'Start typing a city or town in India';city=null};
+ const show=()=>{const s=$('#sug');if(!s)return;if(!list.length){s.hidden=true;return}s.hidden=false;s.innerHTML=list.map((c,i)=>`<div data-i="${i}" class="${i===hi?'on':''}">${esc(c[0])} <small>${esc(c[1])}</small></div>`).join('')};
+ $('#pl').oninput=async e=>{city=null;if($('#ab').checked){list=[];show();return}const q=e.target.value.trim().toLowerCase();if(q.length<2){list=[];show();return}
+  const C=await loadCities();const st=[],inn=[];for(const c of C){const n=c[0].toLowerCase();if(n.startsWith(q))st.push(c);else if(n.includes(q))inn.push(c);if(st.length>=8)break}list=[...st,...inn].slice(0,8);hi=-1;show()};
+ $('#pl').onkeydown=e=>{if($('#sug').hidden)return;if(e.key==='ArrowDown'){hi=Math.min(hi+1,list.length-1);show();e.preventDefault()}else if(e.key==='ArrowUp'){hi=Math.max(hi-1,0);show();e.preventDefault()}else if(e.key==='Enter'&&hi>=0){pickC(list[hi]);e.preventDefault()}};
+ const pickC=c=>{city=c;$('#pl').value=c[0]+(c[1]?', '+c[1]:'');list=[];show()};
+ $('#sug').onmousedown=e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();pickC(list[+d.dataset.i])}};
+ $('#pl').onblur=()=>setTimeout(()=>{list=[];show()},150);
+ $('#f').onsubmit=e=>{e.preventDefault();const er=$('#er');er.textContent='';
+  const p={name:$('#nm').value.trim(),date:$('#dt').value,time:$('#tm').value,noTime:$('#nt').checked,abroad:$('#ab').checked};
+  if(!p.date){er.textContent='Please enter your date of birth';return}
+  if(!p.noTime&&!p.time){er.textContent='Please enter your birth time, or tick "I don\'t know my birth time"';return}
+  if(p.abroad){p.lat=$('#la').value;p.lon=$('#lo').value;p.tz=$('#tz').value;p.place=$('#pl').value.trim()||'Outside India';
+   if(p.lat===''||p.lon===''||p.tz===''||Math.abs(p.lat)>90||Math.abs(p.lon)>180||Math.abs(p.tz)>14){er.textContent='Please fill latitude, longitude and hours from UTC correctly';return}}
+  else{if(!city){er.textContent='Please pick your birth place from the list';return}p.lat=city[2];p.lon=city[3];p.place=city[0]}
+  PROFILES.unshift(p);PROFILES=PROFILES.slice(0,6);CUR=0;save();location.hash='#/chart'};
+}
+
+/* ---------- kundli ---------- */
+function kundli(c){
+ const P={1:[150,72],2:[75,36],3:[34,75],4:[75,150],5:[34,225],6:[75,262],7:[150,226],8:[225,262],9:[266,225],10:[225,150],11:[266,75],12:[225,36]};
+ const N={1:[150,128],2:[75,62],3:[62,75],4:[128,150],5:[62,225],6:[75,238],7:[150,172],8:[225,238],9:[238,225],10:[172,150],11:[238,75],12:[225,62]};
+ const by={};Object.values(c.pl).forEach(p=>(by[p.house]=by[p.house]||[]).push(AB[p.name]+(p.retro&&p.name!=='Rahu'&&p.name!=='Ketu'?'℞':'')));
+ const st='stroke="#f2cf7a" stroke-opacity=".55" stroke-width="1.2" fill="none"';
+ let s=`<svg viewBox="-4 -4 308 308" role="img" aria-label="North Indian birth chart"><rect x="0" y="0" width="300" height="300" rx="6" ${st}/><path d="M0 0L300 300M300 0L0 300M150 0L300 150L150 300L0 150Z" ${st}/>`;
+ for(let h=1;h<=12;h++){const sg=(c.asc.sign+h-1)%12+1;s+=`<text x="${N[h][0]}" y="${N[h][1]}" fill="#b9a8dd" font-size="10.5" text-anchor="middle" dominant-baseline="middle" font-family="Ubuntu Mono">${sg}</text>`;
+  const l=by[h]||[];const tri=[2,3,5,6,8,9,11,12].includes(h),gap=tri?12:14;l.forEach((t,i)=>{s+=`<text x="${P[h][0]}" y="${P[h][1]+(i-(l.length-1)/2)*gap}" fill="#fff" font-size="${tri&&l.length>2?11:12.5}" text-anchor="middle" dominant-baseline="middle" font-weight="500" font-family="Ubuntu">${t}</text>`})}
+ s+=`<text x="150" y="${by[1]&&by[1].length>2?108:104}" fill="#f2cf7a" font-size="9.5" text-anchor="middle" font-family="Ubuntu Mono" letter-spacing="1">${c.noTime?'MOON':'LAGNA'}</text></svg>`;return s;
+}
+function sadeSati(c,d){const s=Tara.signOf(Tara.sid('Saturn',d)),r=((s-c.pl.Moon.sign+12)%12)+1;return r===12?'Yes, first phase':r===1?'Yes, peak phase':r===2?'Yes, last phase':'No'}
+function chartPage(){
+ const c=CH,now=Tara.dashaAt(c,new Date()),p=prof();
+ const yog=c.yogas.length?c.yogas.map(y=>`<div><b>${y[0]} yoga</b><br>${y[1]}</div>`).join(''):'<div>No major classic yoga stands out. That is common and says nothing bad about your chart</div>';
+ return tabs('chart')+`<div class="grid2"><div class="stack"><div class="card sec kund"><h4>Birth chart · North Indian</h4>${kundli(c)}<p class="note">Numbers are signs (1 is Mesh/Aries). Houses go anti-clockwise from the top middle box, which is your ${c.noTime?'Moon sign (used because the birth time is unknown)':'rising sign (Lagna)'}. ℞ means the planet looked like it was moving backwards</p></div>
+<div class="card sec"><h4>Yogas in your chart</h4><div class="yl">${yog}</div></div></div>
+<div class="stack"><div class="card sec"><h4>Your key facts</h4><div class="facts">
+<div><small>${c.noTime?'Rising sign':'Rising sign (Lagna)'}</small><b>${c.noTime?'<span class="na">Needs birth time</span>':`${R[c.asc.sign]} <em>${SG[c.asc.sign]}</em>`}</b></div><div><small>Moon sign (Rashi)</small><b>${R[c.pl.Moon.sign]} <em>${SG[c.pl.Moon.sign]}</em></b></div>
+<div><small>Birth star (Nakshatra)</small><b>${c.pl.Moon.nak.name} · pada ${c.pl.Moon.nak.pada}</b></div><div><small>Sun sign (Vedic)</small><b>${R[c.pl.Sun.sign]} <em>${SG[c.pl.Sun.sign]}</em></b></div>
+<div><small>Main period now (Mahadasha)</small><b>${now?now.md.lord+` <em>till ${now.md.end.getFullYear()}</em>`:'—'}</b></div><div><small>Sub-period now (Antardasha)</small><b>${now?now.ad.lord+` <em>till ${fmt(now.ad.end)}</em>`:'—'}</b></div>
+<div><small>Manglik</small><b>${c.noTime?(c.manglik?'Yes, from Moon':'No, from Moon'):c.manglik?'Yes':'No'}</b></div><div><small>Sade Sati now</small><b>${sadeSati(c,new Date())}</b></div></div>
+${c.noTime?'<p class="note">Without a birth time the rising sign and houses can be off. Answers use your Moon sign instead, which is a common method, but a birth time makes everything sharper</p>':''}</div>
+<div class="card sec"><h4>Planets</h4><table class="ptab"><tr><th>Planet</th><th>Sign</th><th>House</th><th>Nakshatra</th></tr>${Tara.PL.map(n=>{const x=c.pl[n];return `<tr><td>${n} <span style="color:var(--muted)">${Tara.HI[n]!==n?Tara.HI[n]:''}</span>${x.retro&&n!=='Rahu'&&n!=='Ketu'?'<span class="pill">℞</span>':''}${x.dignity?`<span class="pill">${x.dignity}</span>`:''}</td><td>${R[x.sign]} ${Math.floor(x.deg)}°</td><td>${x.house}</td><td>${x.nak.name} ${x.nak.pada}</td></tr>`}).join('')}</table></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="#/ask">Ask a question ✦</a><a class="btn" href="#/years">See the next 2 years</a></div></div></div>`;
+}
+
+/* ---------- ask ---------- */
+function askPage(qid){
+ const q=TaraQ.Q.find(x=>x[0]===qid);if(q)CAT=q[1];
+ const qs=TaraQ.Q.filter(x=>x[1]===CAT);
+ let right='<div class="empty">✦<br>Pick a question on the left to see what your chart says about the next 2 years</div>';
+ if(q){const a=TaraQ.answer(CH,qid,new Date());const nat=q[6]&&q[6].kind==='nature';
+  right=`<div class="q">${esc(a.q)}</div><h2 class="gold">${esc(a.verdict[0])}</h2><div style="color:var(--muted);font-size:14.5px">${esc(a.verdict[1])}</div>
+${nat?'':`<div class="meter" style="--v:${a.score}"><i></i><b>${a.score}/100</b></div>
+<h4 style="margin-top:8px">Next 24 months</h4><div class="tl">${a.months.map(m=>`<i class="${m.v<40?'bad':m.v<55?'lo':''}" style="height:${Math.max(6,m.v)}%" title="${fmt(m.d)}: ${m.v}/100"></i>`).join('')}</div><div class="tlx"><span>${fmt(a.months[0].d)}</span><span>${fmt(a.months[12].d)}</span><span>${fmt(a.months[23].d)}</span></div>
+<div class="win"><div><small>✦ Best months</small><b>${a.good.join('<br>')||'No month stands out, so steady effort matters more than timing'}</b></div><div><small>Go slow in</small><b>${a.care.join('<br>')||'No hard months'}</b></div></div>`}
+<h4 style="margin-top:18px">Why your chart says this</h4><ul class="why">${a.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+${a.tip?`<div class="tip"><b>What you can do</b><br>${esc(a.tip)}</div>`:''}
+<p class="note">This looks at the houses for ${a.houses.map(h=>h[1].split(',')[0]).join(', ')}, your current planet periods, and where Jupiter, Saturn and Rahu move over the next 2 years. It is a guide for reflection, not a fixed fate</p>`}
+ return tabs('ask')+`<div class="grid2"><div class="card sec"><h4>Pick a topic</h4><div class="cats" id="cats">${TaraQ.CATS.map(c=>`<button data-c="${c[0]}" class="${c[0]===CAT?'on':''}">${c[2]} ${c[1]}</button>`).join('')}</div>
+<h4 style="margin-top:6px">Then a question</h4><div class="qs">${qs.map(x=>`<a href="#/ask/${x[0]}" class="${x[0]===qid?'on':''}">${esc(x[2])}<span>→</span></a>`).join('')}</div></div>
+<div class="card sec ans" id="ans">${right}</div></div>`;
+}
+function bindAsk(qid){
+ $('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;CAT=b.dataset.c;const keep=location.hash;render(qid&&TaraQ.Q.find(x=>x[0]===qid)[1]===CAT?qid:null,true)};
+ if(qid&&innerWidth<760)$('#ans').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- next 2 years ---------- */
+function yearsPage(){
+ const c=CH,from=new Date(),tr=Tara.transits(from,24),now=Tara.dashaAt(c,from);
+ const base=c.asc.sign,H=TaraQ.HOUSE;
+ const row=(p,x)=>{const h=((x.sign-base+12)%12)+1,hm=((x.sign-c.pl.Moon.sign+12)%12)+1;return `<div><span>${x.start-from<864e5?'Now':fmt(x.start)}</span><b>${p} in ${R[x.sign]}</b><span>${ord(h)} house: ${H[h].split(',').slice(0,2).join(' and')}</span></div>`};
+ const ads=[];for(const md of c.dasha)for(const ad of md.sub)if(ad.end>from&&ad.start<new Date(from.getTime()+2*365.25*864e5))ads.push([md.lord,ad]);
+ {const last=ads[ads.length-1];let nx=null;for(const md of c.dasha)for(const ad of md.sub)if(!nx&&last&&ad.start>=last[1].end)nx=[md.lord,ad];if(nx)ads.push(nx)}
+ const MEAN={Sun:'confidence, father, authority and health',Moon:'mind, mother, home and emotions',Mars:'energy, courage, property and conflicts',Mercury:'learning, business, talking and deals',Jupiter:'growth, wisdom, children and good advice',Venus:'love, comfort, money and beauty',Saturn:'hard work, discipline, delays and lasting results',Rahu:'big ambitions, foreign links, sudden changes and confusion',Ketu:'letting go, inner growth and detachment'};
+ return tabs('years')+`<div class="grid2"><div class="card sec"><h4>Your planet periods</h4><p class="note" style="margin-top:0">In Vedic astrology, life runs in planet periods (dasha). The planet in charge colours what you feel and what happens</p>
+<div class="dl">${ads.map(([ml,ad])=>`<div class="${ad.start<=from&&from<ad.end?'now':''}"><span>${fmt(ad.start)}</span><b>${ml} · ${ad.lord}</b><span>till ${fmt(ad.end)}</span></div>`).join('')}</div>
+${now?`<div class="tip"><b>Right now: ${now.md.lord} and ${now.ad.lord}</b><br>${now.ad.lord} brings focus on ${MEAN[now.ad.lord]}. In your chart it sits in the ${ord(c.pl[now.ad.lord].house)} house of ${H[c.pl[now.ad.lord].house].split(',').slice(0,2).join(' and')}</div>`:''}</div>
+<div class="card sec"><h4>Big planet moves</h4><p class="note" style="margin-top:0">Jupiter, Saturn and Rahu move slowly, so their changes shape whole seasons of life. Houses are counted from your ${c.noTime?'Moon sign':'rising sign'}</p>
+<div class="dl mv">${['Jupiter','Saturn','Rahu'].map(p=>tr[p].map(x=>row(p,x)).join('')).join('')}</div>
+<div class="tip"><b>Sade Sati</b><br>${sadeSati(c,from)==='No'?'You are not in Sade Sati right now':'You are in Sade Sati ('+sadeSati(c,from).replace('Yes, ','')+'). It asks for patience and steady effort, and it often ends with lasting rewards'}</div>
+<div style="margin-top:14px"><a class="btn pri" href="#/ask">Ask a question ✦</a></div></div></div>`;
+}
+
+/* ---------- router ---------- */
+function render(qOverride,keepScroll){
+ const h=location.hash.slice(1)||'/',app=$('#app');let m;
+ if(h!=='/'&&!prof()){location.hash='#/';return}
+ if(prof()&&h!=='/'){try{CH=chartOf(prof())}catch(e){app.innerHTML='<div class="card empty">Something is wrong with these birth details. <a href="#/">Enter them again</a></div>';return}}
+ if(h.startsWith('/chart'))app.innerHTML=chartPage();
+ else if((m=h.match(/^\/ask\/?([\w-]*)/))){const qid=qOverride!==undefined?qOverride:m[1]||null;app.innerHTML=askPage(qid);bindAsk(qid)}
+ else if(h.startsWith('/years'))app.innerHTML=yearsPage();
+ else{app.innerHTML=start();bindStart()}
+ if(!keepScroll&&!(m&&m[1]&&innerWidth<760))scrollTo(0,0);
+}
+addEventListener('hashchange',()=>render());
+render();
+</script></body></html>
