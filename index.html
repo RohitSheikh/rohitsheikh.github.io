@@ -9,12 +9,12 @@
 <meta property="og:description" content="9+ years building consumer businesses at Zomato, CARS24, Dwelly and Navi. Builder of 21 everyday apps for India.">
 <meta name="theme-color" content="#0d0220">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0220;--white:#fff;--light:#dccbff;--muted:#a593cf;--dim:#6f5f9a;--acc:#a77bff;--acc2:#7c4dff;--line:rgba(220,203,255,.14);--card:rgba(25,8,58,.62);--mono:"Roboto Mono",ui-monospace,monospace}
+:root{--bg:#0d0220;--white:#fff;--light:#dccbff;--muted:#a593cf;--dim:#6f5f9a;--acc:#a77bff;--acc2:#7c4dff;--line:rgba(220,203,255,.14);--card:rgba(25,8,58,.62);--mono:"Ubuntu Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;scroll-snap-type:y proximity;overflow-x:clip}
-body{margin:0;font:17px/1.6 Roboto,system-ui,sans-serif;color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;font:17px/1.6 Ubuntu,system-ui,sans-serif;color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 ::selection{background:var(--acc2);color:#fff}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
@@ -390,7 +390,7 @@ $('#yr').textContent=new Date().getFullYear();
       cx.strokeStyle=`rgba(167,123,255,${(.12*al).toFixed(3)})`;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p[0],p[1]);cx.stroke();
       const gl=cx.createRadialGradient(p[0],p[1],0,p[0],p[1],sz*1.6);gl.addColorStop(0,`rgba(167,123,255,${(.45*al).toFixed(3)})`);gl.addColorStop(1,'rgba(167,123,255,0)');cx.fillStyle=gl;cx.beginPath();cx.arc(p[0],p[1],sz*1.6,0,6.283);cx.fill();
       cx.fillStyle=`rgba(30,10,70,${(.85*al).toFixed(3)})`;cx.strokeStyle=`rgba(220,203,255,${(.55*al).toFixed(3)})`;cx.lineWidth=1;cx.beginPath();cx.arc(p[0],p[1],sz*.78,0,6.283);cx.fill();cx.stroke();
-      cx.globalAlpha=al;cx.font=`${Math.round(sz*.8)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Roboto,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=o.ic==='₹'?'#fff':'#fff';cx.fillText(o.ic,p[0],p[1]+1);cx.globalAlpha=1;
+      cx.globalAlpha=al;cx.font=`${Math.round(sz*.8)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Ubuntu,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=o.ic==='₹'?'#fff':'#fff';cx.fillText(o.ic,p[0],p[1]+1);cx.globalAlpha=1;
       if(!reduce&&Math.random()<.006)pulses.push({o,k:0});
     }
     // pulses: orders and users flowing from the network to each product
@@ -431,13 +431,13 @@ const JOBS=[
  {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Business Manager, Navi General Insurance',when:'May 2025 — Now',loc:'Bangalore',y:'2025',
   pts:['Built an AI sales bot from scratch for motor insurance, achieving a conversion rate of over 5%','Built the offline telesales team end to end: hiring, daily performance management and better lead allocation','Designed channel strategy and targeting from data cuts','Now leading growth strategy and app top-of-funnel'],
   k:[[5,'','%+','AI Sales Bot Conversion'],[60,'~','%','Top-of-Funnel Growth'],[50,'~','%','More New Sales in 4 Months']]},
- {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Head of Control Tower',when:'Oct 2024 — May 2025',loc:'Bangalore',y:'2024',
+ {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Head of Control Tower, Navi FinServe',when:'Oct 2024 — May 2025',loc:'Bangalore',y:'2024',
   pts:['Built the Control Tower team from 0 to 1 with live tracking across Collections, Video KYC, Customer Experience and Claims','Designed one review framework to catch problems early across teams','Ran weekly reviews of 60+ low-performing agencies; contactability rose 12%'],
   k:[[55,'','%','Agencies Improved Target Achievement'],[12,'+','%','Contactability'],[null,'0 → 1','','Team Built']]},
- {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Program Manager, Collections',when:'Jan 2024 — Oct 2024',loc:'Bangalore',y:'2024',
+ {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Program Manager, Collections, Navi FinServe',when:'Jan 2024 — Oct 2024',loc:'Bangalore',y:'2024',
   pts:['Introduced performance and language based case allocation, cutting collection time by ~2.5 days','Led vendor onboarding and cost work; contactability up 14%','Built tools with product and tech that cut escalations and kept collections RBI-compliant'],
   k:[[20,'~','%','Vendor Cost Reduction'],[14,'+','%','Telecalling Contactability'],[2.5,'~',' days','Faster Collection Time']]},
- {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Operations Manager, Collections',when:'Dec 2022 — Jan 2024',loc:'Bangalore',y:'2022',
+ {logo:'navi',co:'Navi',ic:'N',col:'#7c4dff',role:'Operations Manager, Collections, Navi FinServe',when:'Dec 2022 — Jan 2024',loc:'Bangalore',y:'2022',
   pts:['Led a ~400-member telecollections team; EMI collection efficiency up 32 basis points in 10 months','Redesigned agent tools and workflows with product and analytics; suspicious cases fell to near zero','Set up reviews, performance-based allocation and incentives for top performers','Recognised: Spearhead award (2024) and best ever EMI collection efficiency'],
   k:[[400,'~','','Member Team Led'],[32,'+',' bps','EMI Collection Efficiency'],[null,'Best Ever','','EMI Collection Efficiency']]},
  {logo:'cars24',co:'CARS24',ic:'C',col:'#3d5be0',role:'General Manager, Business',when:'May 2021 — Oct 2022',loc:'Gurgaon',y:'2021',
