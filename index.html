@@ -174,7 +174,7 @@ h2{font-size:clamp(34px,4.8vw,60px);font-weight:900;letter-spacing:-.03em;line-h
 .inst h4{margin:0;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
 .inst .deg{color:var(--light);font-size:16px;margin-top:3px}
 .inst .sm{color:var(--muted);font-size:14px;margin-top:2px}
-.caps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.caps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
 .cap{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;padding:7px 13px}
 .cap b{color:#fff;font-weight:500}
 .cap.hl{background:linear-gradient(135deg,rgba(167,123,255,.4),rgba(124,77,255,.25));border-color:rgba(167,123,255,.6);color:#ece3ff}
@@ -239,6 +239,70 @@ footer a{color:var(--light)}
 }
 @media (max-width:1180px) and (min-width:981px){.skgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.hstats span{font-size:12px}}
 @media (max-width:560px){.skgrid{grid-template-columns:1fr}}
+/* phone layout: desktop untouched */
+@media (max-width:560px){
+ section{padding:96px 0 56px}
+ h2{font-size:34px}
+ .sub{font-size:15px;line-height:1.55}
+ .brand span{display:block;font-size:8.4px;letter-spacing:.02em;white-space:nowrap}
+ /* experience: all 7 companies fit on screen, no sideways scrolling */
+ .track{margin-top:28px;overflow:visible;padding:6px 0 0}
+ .track .in{min-width:0}
+ .track .beam{top:22px;left:6%;right:6%}
+ .orb{gap:7px}
+ .orb .o{width:44px;height:44px}
+ .orb .o img{width:34px;height:34px}
+ .orb.on .o{transform:scale(1.1);box-shadow:0 0 0 4px rgba(167,123,255,.2),0 0 22px rgba(167,123,255,.7)}
+ .orb .d{font-size:9.5px;letter-spacing:0}
+ .panel{margin-top:22px;gap:12px}
+ .pc{padding:20px 18px;border-radius:20px}
+ .pc .when{font-size:11px;letter-spacing:.08em}
+ .pc h3{font-size:22px}
+ .pc .co{font-size:15px}
+ .pc ul{margin-top:12px}
+ .pc li{font-size:15px;line-height:1.5;margin:6px 0}
+ .metric{padding:18px 16px;border-radius:20px}
+ .metric .kn{gap:8px;margin-top:10px}
+ .kb{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px}
+ .kb::before,.kb::after{border-radius:14px}
+ .kb b{font-size:26px;min-width:86px}
+ .kb span{margin:0;font-size:13.5px;line-height:1.35}
+ .ctrl{margin-top:14px;justify-content:center}
+ .ctrl button{width:40px;height:40px;font-size:16px}
+ /* education */
+ .ecard{padding:20px 18px;border-radius:20px}
+ .ehead{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:14px;margin-bottom:18px}
+ .ehead h3{font-size:22px}
+ .crest{width:60px;height:60px;border-radius:16px}.crest img{width:54px;height:54px}
+ .inst{gap:14px}
+ .inst h4{font-size:20px}
+ .inst .deg{font-size:14.5px}
+ .inst .sm{font-size:13px}
+ .cap{font-size:11.5px;padding:6px 11px;flex-wrap:wrap;justify-content:center;text-align:center}
+ .acad-row{gap:20px}.ablock+.ablock{padding-top:20px}
+ /* skills: compact cards with keyword chips */
+ .skhead{margin:34px 0 14px}
+ .skgrid{gap:10px}
+ .skc{padding:16px 16px 16px;border-radius:18px;display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:center}
+ .ski{width:38px;height:38px;border-radius:11px;font-size:15px;grid-row:span 2}
+ .skc h4{margin:0;font-size:17px}
+ .skc p{min-height:0;margin:2px 0 0;font-size:13px}
+ .skc ul{grid-column:1/-1;margin-top:12px;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+ .skc li{font-size:12.5px;font-weight:500;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+ .skc li::before{display:none}
+ .skc:hover{transform:none}
+ .ehead h3{margin:0}
+ .cap{border-radius:14px}
+ /* projects: show the short line under each name */
+ .rh{grid-template-columns:minmax(0,1fr) 36px;row-gap:4px;padding:16px 4px}
+ .rh .t{grid-column:1;grid-row:1;font-size:19px}
+ .rh .s{display:block;grid-column:1;grid-row:2;font-size:13.5px}
+ .rh .a{grid-column:2;grid-row:1/span 2}
+ .rh:hover{padding-left:4px}
+ /* contact */
+ .cl{padding:18px 20px;border-radius:18px}
+ .cl b{font-size:20px}
+}
 @media (hover:none){.peek{display:none}}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -283,7 +347,7 @@ footer a{color:var(--light)}
 <section id="education"><div class="wrap">
   <div class="tag rv"><b>Education</b></div>
   <h2 class="rv">Where I learned</h2>
-  <p class="sub rv">IIT Guwahati engineering, a Lean Six Sigma Green Belt certification from KPMG, and skills built over 9+ years of running consumer businesses and fintech.</p>
+  <p class="sub rv">I am an IIT Guwahati engineering graduate and a Lean Six Sigma Green Belt holder from KPMG, with skills built over 9+ years of running consumer and fintech businesses</p>
   <div class="ecard acad rv">
     <div class="ehead"><h3>Academic Excellence</h3><span class="badge">Degree &amp; Certification</span></div>
     <div class="acad-row">
@@ -292,7 +356,7 @@ footer a{color:var(--light)}
           <div class="crest"><img src="assets/iitg-logo.png" alt="IIT Guwahati logo"></div>
           <div><h4>IIT Guwahati</h4><div class="deg">B.Tech, Chemical Science &amp; Technology</div><div class="sm">Indian Institute of Technology Guwahati · 2012 – 2016</div></div>
         </div>
-        <div class="caps"><span class="cap hl"><b>AIR 3734</b>·IIT-JEE 2012</span><span class="cap hl"><b>99.2 Percentile</b></span><span class="cap"><b>B.Tech</b>·Class of 2016</span></div>
+        <div class="caps"><span class="cap hl"><b>AIR 3734</b>·IIT-JEE 2012</span><span class="cap hl"><b>99.2 Percentile</b></span></div>
       </div>
       <div class="ablock">
         <div class="inst">
@@ -317,7 +381,7 @@ footer a{color:var(--light)}
 <section id="experience"><div class="wrap">
   <div class="tag rv"><b>Professional experience</b></div>
   <h2 class="rv">Where I've built</h2>
-  <p class="sub rv">From food delivery and used cars to my own startup and fintech. Building teams, fixing how work flows and growing consumer businesses.</p>
+  <p class="sub rv">I have worked across sectors, from food delivery and used cars to my own startup and fintech, and I love building teams, managing performance, fixing workflows and growing consumer and fintech businesses</p>
   <div class="track rv" id="track"><div class="in"><div class="beam"></div></div></div>
   <div class="panel rv">
     <div class="pc" id="pc"></div>
@@ -327,7 +391,7 @@ footer a{color:var(--light)}
 
 <section id="projects"><div class="wrap">
   <div class="ptop">
-    <div><div class="tag rv"><b>Projects</b></div><h2 class="rv">What I've shipped</h2><p class="sub rv">21 consumer apps, each solving one everyday Indian problem. No sign-up, no ads, and data stays on your phone. Tap a row to see it.</p></div>
+    <div><div class="tag rv"><b>Projects</b></div><h2 class="rv">What I've shipped</h2><p class="sub rv">I have built 21 apps that each solve one everyday Indian problem, with no sign-up, no ads and your data staying on your phone</p></div>
     <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
   </div>
   <div class="rows rv" id="rows"></div>
@@ -336,7 +400,7 @@ footer a{color:var(--light)}
 <section id="contact"><div class="wrap">
   <div class="tag rv"><b>Contact</b></div>
   <div class="big-cta rv">Let's build<br><span>for India.</span></div>
-  <p class="sub rv" style="margin-inline:auto">Open to conversations about growth, operations and consumer products.</p>
+  <p class="sub rv" style="margin-inline:auto">I am open to conversations about growth, operations, consumer tech and fintech</p>
   <div class="cgrid">
     <a class="cl rv" href="tel:+919844444205"><small>PHONE</small><b>+91 98444 44205</b><span>The best way to reach me</span></a>
     <a class="cl rv" href="mailto:iamatifayub@gmail.com"><small>EMAIL</small><b>Email ↗</b><span>iamatifayub@gmail.com</span></a>
@@ -345,7 +409,7 @@ footer a{color:var(--light)}
   </div>
 </div></section>
 </main>
-<footer>© <span id="yr"></span> ATIF AYUB // BUILT FOR EVERYDAY INDIA</footer>
+<footer>© <span id="yr"></span> ATIF AYUB | BUILT FOR EVERYDAY INDIA</footer>
 <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 
 <script>
@@ -483,47 +547,47 @@ $('#experience').addEventListener('pointerenter',stopAuto);
 
 /* ---------- projects accordion ---------- */
 const P=[
-['Health Policy Ka Sach','Money','health-policy-ka-sach/','Upload a health insurance policy and see the hidden catches in simple words.',
+['Health Policy Ka Sach','Money','health-policy-ka-sach/','Upload a health insurance policy and see the hidden catches in simple words',
  'Most people buy health insurance without reading the 40-page policy, and find the catches only when a claim is cut. Upload the policy PDF and the app reads it on your phone. It finds room-rent limits, co-pay, waiting periods, disease caps and exclusions. Each catch is explained in plain words and marked by how serious it is. It comes from my own work in insurance at Navi.'],
-['Gold Bill Check','Money','gold-bill-check/','Check a gold jewellery bill: fair price, markup and old-gold value.',
+['Gold Bill Check','Money','gold-bill-check/','Check a gold jewellery bill: fair price, markup and old-gold value',
  'Jewellery bills mix gold rate, making charges, wastage and GST, so overcharging is easy to hide. Enter the weight, purity and the numbers on your bill. The app works out what a fair price would be and shows any extra markup in rupees. It also tells you roughly what your old gold should fetch in exchange. I built it as my own idea, for a purchase almost every Indian family makes.'],
-['Salary Slip Explained','Money','salary-slip-explained/','Every payslip deduction explained, plus tax you could save.',
+['Salary Slip Explained','Money','salary-slip-explained/','Every payslip deduction explained, plus tax you could save',
  'Many people do not know what PF, TDS, professional tax or HRA on their payslip mean. Type in the numbers from your slip. The app explains each line in one simple sentence. It then points out tax you could still save, like HRA or 80C. It turns a confusing slip into a clear picture of your money.'],
-['Old vs New Tax Regime','Money','old-vs-new-tax-regime/','Which tax regime saves you more, in rupees.',
+['Old vs New Tax Regime','Money','old-vs-new-tax-regime/','Which tax regime saves you more, in rupees',
  'Every year salaried people must choose between the old and new tax regimes, and most guess. Enter your salary, rent and investments. The app calculates tax under both regimes for FY 2025-26, including the latest slabs and rebate. It shows the saving in rupees and a checklist of documents to keep ready. One clear answer instead of a confusing spreadsheet.'],
-['Red Flag Detector','Love','red-flag-detector/','Upload a chat or screenshots and see 10 relationship traits, with proof.',
+['Red Flag Detector','Love','red-flag-detector/','Upload a chat or screenshots and see 10 relationship traits, with proof',
  'People often ask friends to read their chats and say whether someone is a red flag. Upload a WhatsApp chat export or screenshots. The app reads them on your phone, even the screenshots, and scores 10 traits like reply speed, effort and who starts conversations. Each score shows the actual messages as proof. Nothing is uploaded anywhere.'],
-['Kundli Milan Score','Love','kundli-milan-score/','Guna milan score, mangal dosha check and a plain summary.',
+['Kundli Milan Score','Love','kundli-milan-score/','Guna milan score, mangal dosha check and a plain summary',
  'Kundli matching is a big step in many Indian marriages, but most tools are full of jargon or ads. Enter both birth dates, times and cities. The app calculates the moon positions and the 36-point Ashtakoota score, plus a Mangal dosha check. Each of the 8 parts is explained in one simple line. It is presented as tradition, not science.'],
-['Date Night Planner','Love','date-night-planner/','Give a budget and a vibe; get a plan with a backup ready.',
+['Date Night Planner','Love','date-night-planner/','Give a budget and a vibe; get a plan with a backup ready',
  'Planning a date often ends in endless scrolling and a last-minute choice. Pick your city, budget and the mood you want. The app suggests a plan with a main choice and a backup, so a full restaurant does not ruin the evening. It gives quick links to book. It saves the back-and-forth and makes the evening feel planned.'],
-['Shagun Hisaab','Home','shagun-hisaab/','Track shagun given and received at every function.',
+['Shagun Hisaab','Home','shagun-hisaab/','Track shagun given and received at every function',
  'Indian families give and receive shagun at weddings and functions, and nobody remembers who gave what. Add each event, the family and the amount. The app keeps a clean record on your phone and shows totals by family. When you are invited back, it suggests a fair amount to give. It is a small habit that saves awkward moments.'],
-['House Help Tracker','Home','house-help-tracker/','Track attendance, leaves and pay for your maid or cook.',
+['House Help Tracker','Home','house-help-tracker/','Track attendance, leaves and pay for your maid or cook',
  'Millions of homes track their maid or cook on paper or from memory, which leads to pay disputes. Mark each day on a calendar, or just say "aaj Sunita nahi aayi" in Hinglish. The app counts leaves and extra days and works out the month’s pay. Everything stays on your phone. It makes pay day simple and fair for both sides.'],
-['Baby Name Finder','Home','baby-name-finder/','Names by nakshatra letter, meaning and numerology.',
+['Baby Name Finder','Home','baby-name-finder/','Names by nakshatra letter, meaning and numerology',
  'Choosing a baby name often involves the nakshatra letter, the meaning, numerology and how it sounds with the surname. Enter the birth details or pick a starting letter. The app finds the nakshatra syllables and suggests names with their meanings and number. It also checks how each name sounds with your surname. Families can shortlist together in minutes.'],
-['Festival Party Planner','Home','festival-party-planner/','Festival, guest count and vrat guests in; menu and lists out.',
+['Festival Party Planner','Home','festival-party-planner/','Festival, guest count and vrat guests in; menu and lists out',
  'Hosting a festival means planning food, shopping and puja items for many guests, some of whom are fasting. Pick the festival and the number of guests, including those doing vrat. The app builds a menu, a shopping list with quantities and a puja samagri list. Vrat guests get suitable dishes. One screen replaces a long, messy list.'],
-['My Daily Rashifal','Faith','my-daily-rashifal/','A short daily rashifal from your own birth chart, read aloud.',
+['My Daily Rashifal','Faith','my-daily-rashifal/','A short daily rashifal from your own birth chart, read aloud',
  'Most horoscopes are the same for everyone with your sign. Enter your birth details once. The app works out your moon sign and today’s moon position, and writes a short reading for you. It can read it aloud in Hindi or English. It is meant as a gentle daily habit, not a prediction.'],
-['Shubh Muhurat Finder','Faith','shubh-muhurat-finder/','Best dates for a car, griha pravesh and more.',
+['Shubh Muhurat Finder','Faith','shubh-muhurat-finder/','Best dates for a car, griha pravesh and more',
  'Families often call a pandit just to ask for a good date to buy a car or move into a new home. Pick the event and the month. The app checks the panchang for each day: tithi, nakshatra, Rahu kaal and seasons to avoid. It lists the best dates with simple reasons. Good for a first shortlist before you confirm with your pandit.'],
-['Vrat Food Guide','Faith','vrat-food-guide/','Pick the fast and see what you can eat, with simple recipes.',
+['Vrat Food Guide','Faith','vrat-food-guide/','Pick the fast and see what you can eat, with simple recipes',
  'Rules for Navratri, Ekadashi, Sawan or Roza are different, and people often are not sure what is allowed. Pick the fast. The app shows what you can and cannot eat, in clear lists. It adds simple recipes and quick links to order the ingredients. It helps first-timers and busy families eat right during fasts.'],
-['Pilgrimage Planner','Faith','pilgrimage-planner/','Char Dham, Vaishno Devi, Tirupati and more, planned simply.',
+['Pilgrimage Planner','Faith','pilgrimage-planner/','Char Dham, Vaishno Devi, Tirupati and more, planned simply',
  'A yatra needs the right month, registrations, darshan bookings and a packing list, spread across many websites. Pick one of 9 yatras and your month. The app shows if it is a good time, what to book with official links, a day-by-day plan and what to pack. It also warns about weather and closures. Elders in the family can plan with confidence.'],
 ['Train Connection Check','Travel','train-connection-check/','Will a late train still make your connection?',
  'Indian trains run late, and people worry about missing the next train or flight. Enter your arrival time, the delay and your next departure. The app tells you clearly if you will make it, how much buffer you have and what to do if not. It suggests options like other trains or a refund. It turns panic into a clear plan.'],
-['Tatkal Booking Planner','Travel','tatkal-booking-planner/','Exact Tatkal time, live countdown and a booking checklist.',
+['Tatkal Booking Planner','Travel','tatkal-booking-planner/','Exact Tatkal time, live countdown and a booking checklist',
  'Tatkal seats go in the first minute, and many people miss them because they are not ready. Enter your journey date and class. The app shows the exact minute booking opens, with a live countdown. It gives a minute-by-minute checklist and which quota to try next if seats run out. Being prepared makes the difference.'],
-['Weekend Trip Finder','Travel','weekend-trip-finder/','Trips within 300 km of your city, with a day plan.',
+['Weekend Trip Finder','Travel','weekend-trip-finder/','Trips within 300 km of your city, with a day plan',
  'Every Friday the same question comes up: where should we go this weekend? Pick your city, budget and the kind of place you like. The app suggests trips within driving distance that suit the current month. Each comes with a two-day plan and a rough cost. Less searching, more travelling.'],
-['Interview Practice (Hinglish)','Career','interview-practice/','Mock interviews with simple feedback in Hinglish.',
+['Interview Practice (Hinglish)','Career','interview-practice/','Mock interviews with simple feedback in Hinglish',
  'Many job seekers in India feel more comfortable preparing in Hinglish. Pick a role: bank PO, MBA, startup or fresher. The app asks real questions, and you answer by typing or speaking. It gives quick feedback on length, structure, examples and numbers, in simple Hinglish. It is a safe place to practise before the real interview.'],
-['Resume to Website','Career','resume-to-website/','Turn a resume into a simple personal website.',
+['Resume to Website','Career','resume-to-website/','Turn a resume into a simple personal website',
  'A personal website helps you stand out, but most people do not know how to build one. Paste your resume text and pick a colour. The app turns it into a clean one-page website with a live preview. Download it and put it online for free with the steps shown. No coding needed.'],
-['NCERT Doubt Solver','Career','ncert-doubt-solver/','Snap or type an NCERT question and get the method step by step.',
+['NCERT Doubt Solver','Career','ncert-doubt-solver/','Snap or type an NCERT question and get the method step by step',
  'Students often get stuck on homework when no one at home can help. Type the question or take a photo of the page. The app finds the subject and chapter and shows the method step by step in English or Hinglish. A button then asks Claude for the full answer, explained like a patient tutor. It teaches the method, not just the answer.']
 ];
 const CATS=['All','Money','Love','Home','Faith','Travel','Career'];let cat='All';
