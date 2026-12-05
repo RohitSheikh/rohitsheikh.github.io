@@ -135,6 +135,16 @@ h2{font-size:clamp(34px,4.8vw,60px);font-weight:900;letter-spacing:-.03em;line-h
 .filters button:hover{color:#fff}
 .filters button[aria-pressed=true]{background:#fff;color:#14052e;border-color:#fff}
 .rows{margin-top:34px;border-top:1px solid var(--line)}
+.tiles{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:20px;padding:20px 22px;transition:transform .3s,border-color .3s,box-shadow .3s;animation:tin .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.tile::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(167,123,255,.5),transparent 70%);opacity:.18;transition:opacity .3s,transform .4s}
+.tile:hover{transform:translateY(-5px);border-color:rgba(220,203,255,.4);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.tile:hover::after{opacity:.45;transform:scale(1.3)}
+.tile .c{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.tile h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.tile p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45}
+.tile .go{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:#fff}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .row{border-bottom:1px solid var(--line)}
 .rh{position:relative;overflow:hidden;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 120px 40px;align-items:center;gap:18px;padding:22px 8px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .3s,padding .3s}
 .rh:hover{background:rgba(167,123,255,.07);padding-left:16px}
@@ -175,6 +185,7 @@ h2{font-size:clamp(34px,4.8vw,60px);font-weight:900;letter-spacing:-.03em;line-h
 .inst .deg{color:var(--light);font-size:16px;margin-top:3px}
 .inst .sm{color:var(--muted);font-size:14px;margin-top:2px}
 .caps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.kcaps{justify-content:flex-start;padding-left:94px}
 .cap{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;padding:7px 13px}
 .cap b{color:#fff;font-weight:500}
 .cap.hl{background:linear-gradient(135deg,rgba(167,123,255,.4),rgba(124,77,255,.25));border-color:rgba(167,123,255,.6);color:#ece3ff}
@@ -234,6 +245,7 @@ footer a{color:var(--light)}
  .rh .s,.rh .c{display:none}
  .rbi{grid-template-columns:1fr;padding:0 4px 26px 4px}
  .rbi img{width:100%;max-width:300px;height:240px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cgrid{grid-template-columns:1fr}
  .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats .wide{grid-column:span 2;order:9}
 }
@@ -292,6 +304,11 @@ footer a{color:var(--light)}
  .skc li::before{display:none}
  .skc:hover{transform:none}
  .ehead h3{margin:0}
+ .kcaps{padding-left:0}.kcaps .cap{justify-content:flex-start;text-align:left}
+ .tiles{grid-template-columns:1fr;gap:10px;margin-top:22px}
+ .tile{padding:16px 18px;border-radius:18px}
+ .tile h3{font-size:18px}
+ .tile p{font-size:14px}
  .cap{border-radius:14px}
  /* projects: show the short line under each name */
  .rh{grid-template-columns:minmax(0,1fr) 36px;row-gap:4px;padding:16px 4px}
@@ -306,7 +323,7 @@ footer a{color:var(--light)}
 @media (hover:none){.peek{display:none}}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .kb{opacity:1;transform:none;animation:none}.kb::before{animation:none}
+ .kb{opacity:1;transform:none;animation:none}.tile{animation:none}.kb::before{animation:none}
  .rv,.name .w span,.edu,.roles,.hstats{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
  .track .beam::after,.cue i::after{animation:none}
 }
@@ -363,7 +380,7 @@ footer a{color:var(--light)}
           <div class="crest k"><b>KPMG</b></div>
           <div><h4>Lean Six Sigma</h4><div class="deg">Green Belt Certification by KPMG</div><div class="sm">Process Improvement &amp; Waste Reduction</div></div>
         </div>
-        <div class="caps"><span class="cap"><b>Green Belt</b>·KPMG</span><span class="cap"><b>Applied In</b>·Collections, Telesales, Control Tower, Operations</span></div>
+        <div class="caps kcaps"><span class="cap"><b>Green Belt</b>·KPMG</span><span class="cap"><b>Applied In</b>·Sales, Operations, Program Management</span></div>
       </div>
     </div>
   </div>
@@ -394,7 +411,7 @@ footer a{color:var(--light)}
     <div><div class="tag rv"><b>Projects</b></div><h2 class="rv">What I've shipped</h2><p class="sub rv">I have built 21 apps that each solve one everyday Indian problem, with no sign-up, no ads and your data staying on your phone</p></div>
     <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
   </div>
-  <div class="rows rv" id="rows"></div>
+  <div class="tiles" id="rows"></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
@@ -410,7 +427,7 @@ footer a{color:var(--light)}
 </div></section>
 </main>
 <footer>© <span id="yr"></span> ATIF AYUB | BUILT FOR EVERYDAY INDIA</footer>
-<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+
 
 <script>
 {
@@ -594,29 +611,10 @@ const CATS=['All','Money','Love','Home','Faith','Travel','Career'];let cat='All'
 $('#filters').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 const slug=p=>p[2].replace('/','');
 function rows(){
-  $('#rows').innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>cat==='All'||p[1]===cat).map(([p,i])=>`<div class="row" data-i="${i}">
-   <button class="rh" aria-expanded="false" aria-controls="rb${i}"><span class="t">${esc(p[0])}</span><span class="s">${esc(p[3])}</span><span class="c">${p[1]}</span><span class="a" aria-hidden="true">+</span></button>
-   <div class="rb" id="rb${i}" role="region"><div><div class="rbi"><img data-src="assets/shots/${slug(p)}.jpg" alt="Screenshot of ${esc(p[0])}" width="220" height="300"><div><p>${esc(p[4])}</p><a class="open-btn" href="${p[2]}">Open ${esc(p[0])} <span aria-hidden="true">↗</span></a></div></div></div></div></div>`).join('');
+  $('#rows').innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map((p,i)=>`<a class="tile" href="${p[2]}" style="--d:${Math.min(i,12)*35}ms"><span class="c">${p[1]}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><span class="go">Open app ↗</span></a>`).join('');
 }
 rows();
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()});
-$('#rows').addEventListener('click',e=>{
-  const h=e.target.closest('.rh');if(!h)return;const row=h.parentElement,was=row.classList.contains('open');
-  if(!reduce){const r=h.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;h.append(d);setTimeout(()=>d.remove(),700)}
-  $$('.row.open').forEach(r=>{r.classList.remove('open');r.querySelector('.rh').setAttribute('aria-expanded','false')});
-  if(!was){row.classList.add('open');h.setAttribute('aria-expanded','true');const im=row.querySelector('img[data-src]');if(im){im.src=im.dataset.src;im.removeAttribute('data-src')}peekOff()}
-});
-// floating preview that follows the cursor
-const peek=$('#peek'),pimg=peek.querySelector('img');let px=0,py=0,tx=0,ty=0,pon=false;
-const peekOff=()=>{pon=false;peek.classList.remove('on')};
-$('#rows').addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse')return;const row=e.target.closest('.row');tx=e.clientX+130;ty=e.clientY;
-  if(!row||row.classList.contains('open')||!e.target.closest('.rh')){peekOff();return}
-  const src='assets/shots/'+slug(P[+row.dataset.i])+'.jpg';if(!pimg.src.endsWith(src))pimg.src=src;
-  if(!pon){pon=true;px=tx;py=ty;peek.classList.add('on')}
-});
-$('#rows').addEventListener('pointerleave',peekOff);
-(function follow(){px+=(tx-px)*.16;py+=(ty-py)*.16;peek.style.left=px+'px';peek.style.top=py+'px';requestAnimationFrame(follow)})();
 }
 </script>
 </body>
