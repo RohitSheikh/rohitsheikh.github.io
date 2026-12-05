@@ -1,0 +1,31 @@
+name: Compoundly data refresh
+on:
+  schedule:
+    - cron: '37 20 * * *'   # every night, 2:07 am India time
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Download fund list, fees and price history
+        run: |
+          mkdir -p /tmp/raw /tmp/out
+          curl -sSf --retry 4 https://portal.amfiindia.com/spages/NAVAll.txt -o /tmp/raw/NAVAll.txt
+          python3 compoundly/tools/ter.py /tmp/raw
+          python3 compoundly/tools/fetch.py /tmp/raw
+      - name: Work out scores
+        run: |
+          python3 compoundly/tools/build.py /tmp/raw /tmp/out
+          test "$(python3 -c "import json;print(len(json.load(open('/tmp/out/funds.json'))['funds']))")" -gt 500
+          rsync -a --delete /tmp/out/ compoundly/data/
+      - name: Save if anything changed
+        run: |
+          git config user.name "compoundly-bot"
+          git config user.email "iamatifayub@users.noreply.github.com"
+          git add compoundly/data
+          git diff --cached --quiet || (git commit -m "Compoundly data refresh" && git push)
