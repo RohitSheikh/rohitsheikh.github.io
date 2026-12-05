@@ -123,7 +123,7 @@ function answer(c,qid,from){
  if(H.includes(sa))why.push(W.satHere);
  if([12,1,2].includes(fromSign(P.months[0].Saturn,c.pl.Moon.sign)))why.push(W.sadeWhy);
  const ty=qtype(q),V=W.V;let head,sub;
- if(ty==='when'){head=good.length?V.whenH(good[0]):V.whenNone;sub=V.when[g[0]]}
+ if(ty==='when'){head=good.length?V.whenH(good[0],g[0]):V.whenNone;sub=V.when[g[0]]}
  else if(ty==='sade'){const r=fromSign(P.months[0].Saturn,c.pl.Moon.sign),ph=r===12?1:r===1?2:r===2?3:0;head=ph?V.sadeYes(W.u.sadePh[ph]):V.sadeNo;sub=ph?V.sadeYesL:V.sadeNoL}
  else if(ty==='phase'&&pi){[head,sub]=V.phase[pi.L]}
  else if(ty==='choice'){[head,sub]=V.choice[id][g[0]<2?0:g[0]===2?1:2]}
