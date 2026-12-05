@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flagged</title>
+<meta name="description" content="Add a chat file, screenshots or pasted text and swipe through 10 cards showing how each person really shows up. Runs privately on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and warm, honest about red flags without drama
+   IDEA a stack of story cards, one trait per card, like a year-in-review recap
+   PICTURE the input card itself, with a fanned stack of sample result cards beside it
+   COLOUR light red ground, darker red for headings and red flags, green for green flags, text black, links and person one blue
+   TYPE Unbounded 800 for the name and big numbers + Roboto for everything else
+   LAYOUT laptop: name, words and card stack left, input card right; phone: name, input card, then the rest stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0a);--ground:light-dark(#ffdcd8,#2b1212);--card:light-dark(#ffffff,#1f1111);--ink:light-dark(#111111,#f6eceb);--soft:light-dark(#4a4a4a,#c9b8b6);--line:light-dark(#f1c9c4,#4a2626);--red:light-dark(#9e1b1b,#ff8a80);--blue:light-dark(#1a3fa8,#8fb0ff);--green:light-dark(#1f7a45,#6fd39b);--pa:light-dark(#1a3fa8,#8fb0ff);--pb:light-dark(#111111,#f0e4e2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.name{font-family:Unbounded,Roboto,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.top{background:var(--ground);padding-block:14px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top .name{font-size:18px;color:var(--red);text-decoration:none}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:500;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px}
+.top nav a:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.hero{background:var(--ground)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1.name{font-size:clamp(40px,6.2vw,72px);color:var(--red);margin:6px 0 16px;text-wrap:balance}
+.lede{font-size:18px;max-width:46ch;margin:0 0 22px}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;color:var(--red);font-family:Unbounded,Roboto,sans-serif;font-weight:700;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+.sub{color:var(--soft);max-width:68ch;margin:0 0 24px}
+.note{font-size:14px;color:var(--soft)}
+.fan{position:relative;height:290px;margin-top:8px}
+.mini{position:absolute;width:210px;height:270px;border-radius:22px;padding:18px;box-shadow:0 6px 18px #6b111122;color:#111;font-size:14px}
+.mini b{display:block;font-family:Unbounded,Roboto,sans-serif;font-size:24px;line-height:1.1;margin:6px 0 12px}
+.mini .r{display:flex;justify-content:space-between;margin-top:8px}
+.mini .bar{height:8px;border-radius:4px;background:#0001;margin-top:4px;overflow:hidden}
+.mini .bar i{display:block;height:100%}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.6vw,28px);box-shadow:0 10px 30px #6b11111a}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--ground);padding:5px;border-radius:14px;margin-bottom:18px}
+.tabs button{border:0;background:none;border-radius:10px;font-weight:500;padding:10px 6px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--red);box-shadow:0 1px 4px #0002}
+.pane[hidden]{display:none}
+.drop{display:grid;place-items:center;text-align:center;gap:4px;border:2px dashed var(--red);border-radius:18px;padding:30px 16px;cursor:pointer;position:relative}
+.drop.over{background:var(--ground)}
+.drop strong{font-size:19px;color:var(--red)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+textarea,input[type=text]{width:100%;font:16px/1.5 Roboto,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:170px;font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.who label{font-size:14px;font-weight:500}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.thumbs img{width:56px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button{font:500 16px Roboto,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1a0a0a)}
+button.link{border:0;background:none;color:var(--blue);text-decoration:underline;padding:10px 4px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.status{font-weight:500;margin-top:12px;min-height:1.5em}
+.status.err{color:var(--red)}
+.prog{height:8px;background:var(--ground);border-radius:4px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.ready{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:light-dark(#ddf2e3,#12301f);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.ready[hidden]{display:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+.steps svg{width:100%;max-width:220px;height:auto;display:block;margin-bottom:12px}
+.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.trait{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.trait .ends{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;margin-top:8px}
+.trait .ends span:first-child{color:var(--red)}.trait .ends span:last-child{color:var(--green)}
+.trait .grad{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red),#f28b82 50%,var(--green));margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+ol{margin:6px 0 0;padding-left:1.25em}
+.soft{background:var(--ground)}
+footer{background:var(--ground);font-size:14px;color:var(--soft)}
+/* story */
+.story{position:fixed;inset:0;z-index:20;background:#ffdcd8;color:#111;display:flex;flex-direction:column}
+.story[hidden]{display:none}
+.bars{position:absolute;top:10px;left:12px;right:60px;display:flex;gap:4px;z-index:2}
+.bars i{flex:1;height:4px;border-radius:2px;background:#0002;overflow:hidden}
+.bars i.on{background:#111}
+.x{position:absolute;top:4px;right:8px;z-index:3;border:0;background:none;font-size:30px;line-height:1;padding:6px 12px;color:#111}
+.deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.sc{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;color:#111}
+.sc .in{max-width:580px;margin:0 auto;padding:54px 22px 26px;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.sc .k{font-size:15px;font-weight:500;color:#1a3fa8}
+.sc .big{font-family:Unbounded,Roboto,sans-serif;font-weight:800;font-size:clamp(36px,9vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0;color:#9e1b1b;overflow-wrap:anywhere}
+.sc .say{font-size:clamp(19px,2.6vw,23px);font-weight:500;line-height:1.35;margin:0}
+.sc .mean{color:#1a3fa8;margin:0}
+.pr{background:#ffffffcc;border-radius:16px;padding:12px 14px}
+.pr .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pr .n{font-weight:700;font-size:17px}
+.pr .v{font-family:Unbounded,Roboto,sans-serif;font-weight:800;font-size:26px;white-space:nowrap}
+.pr .v small{font-size:14px;font-weight:700;color:#444}
+.seg{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:8px}
+.seg i{height:10px;border-radius:3px;background:#0000001a}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.c-g{background:#ddf2e3;color:#1f7a45}.c-w{background:#ffdcd8;color:#9e1b1b}.c-r{background:#9e1b1b;color:#fff}
+.quote{background:#fff;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:17px;box-shadow:0 2px 8px #0000000f}
+.quote div{font-size:13px;color:#1a3fa8;margin-top:4px}
+mark{background:#ffdcd8;color:inherit;border-radius:3px;padding:0 2px}
+.quote.good mark{background:#ddf2e3}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scores .pr .v{font-size:clamp(40px,10vw,64px);line-height:1}
+.hab{display:grid;gap:12px}
+.hab .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.hab .r .lab{grid-column:1/-1;font-weight:500}
+.split{display:flex;height:22px;border-radius:6px;overflow:hidden;font-size:13px;font-weight:700;color:#fff}
+.split span{display:flex;align-items:center;padding:0 8px;white-space:nowrap}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));max-width:620px;width:100%;margin:0 auto}
+.ctrl button{background:#fff;border-color:#0002;color:#111}
+.ctrl button.main{background:#9e1b1b;border-color:#9e1b1b;color:#fff}
+.ctrl span{font-size:14px;color:#444}
+.pill{display:flex;flex-wrap:wrap;gap:8px}
+/* report */
+#report[hidden],#home[hidden]{display:none}
+details.p{border-top:1px solid var(--line);padding:14px 0}
+details.p summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;list-style:none}
+details.p summary::-webkit-details-marker{display:none}
+details.p summary h3{margin:0;min-width:9em}
+details.p summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--soft)}
+details.p[open] summary::after{content:"−"}
+.vals{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+.why{color:var(--soft);margin:8px 0}
+.q{margin:8px 0;padding:9px 13px;border-left:4px solid var(--c);background:var(--bg);border-radius:0 12px 12px 0}
+.q div{font-size:13px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:140px;margin-top:10px}
+.hours div{display:flex;gap:1px;align-items:end;height:100%}
+.hours i{flex:1;border-radius:3px 3px 0 0;min-height:1px}
+.hlab{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));font-size:13px;color:var(--soft);margin-top:4px}
+.hlab span:nth-child(odd){visibility:hidden}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:5px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.fan{display:none}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}.steps svg{max-width:160px}.scores{grid-template-columns:1fr}.hlab span:nth-child(4n+3){visibility:hidden}th,td{padding:7px 5px;font-size:13px}.top nav a{padding:10px 8px}}
+@media(prefers-reduced-motion:no-preference){.sc .in>*{animation:up .45s ease both}.sc .in>*:nth-child(2){animation-delay:.06s}.sc .in>*:nth-child(3){animation-delay:.12s}.sc .in>*:nth-child(n+4){animation-delay:.18s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <a class="name" href="#home">Flagged</a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#checks">What it checks</a><a href="#help">Get your chat</a></nav>
+</div></header>
+
+<div id="home">
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1 class="name">Flagged</h1>
+    <p class="lede"><strong>The red flag detector.</strong> Add a chat and swipe through 10 cards that show how each person really shows up: effort, care, trust, respect and more, with the messages that prove it.</p>
+    <p class="note">Free and private. Your chat is read on this phone or laptop and never sent anywhere.</p>
+    <div class="fan" aria-hidden="true">
+      <div class="mini" style="left:0;top:22px;transform:rotate(-7deg);background:#ddf2e3"><span style="color:#1a3fa8">Trait 2 of 10</span><b style="color:#1f7a45">Care</b><div class="r"><span>Aarav</span><strong>10/10</strong></div><div class="bar"><i style="width:100%;background:#1f7a45"></i></div><div class="r"><span>Meera</span><strong>7/10</strong></div><div class="bar"><i style="width:70%;background:#1f7a45"></i></div><p>Both check in: food, rest, getting home safe.</p></div>
+      <div class="mini" style="left:215px;top:10px;transform:rotate(5deg);background:#fff"><span style="color:#1a3fa8">Trait 9 of 10</span><b style="color:#9e1b1b">Trust</b><div class="r"><span>Aarav</span><strong>0/10</strong></div><div class="bar"><i style="width:2%;background:#9e1b1b"></i></div><div class="r"><span>Meera</span><strong>5/10</strong></div><div class="bar"><i style="width:50%;background:#e0665c"></i></div><p>“who were you with”</p></div>
+    </div>
+  </div>
+  <div class="box" id="input">
+    <div class="ready" id="ready" hidden><span id="readyTxt"></span><span class="pill"><button class="main" id="reopen">See the cards</button><button id="toReport">Full report</button></span></div>
+    <div class="tabs" role="tablist" aria-label="How to add your chat">
+      <button role="tab" id="t-file" aria-selected="true" aria-controls="p-file">Chat file</button>
+      <button role="tab" id="t-shot" aria-selected="false" aria-controls="p-shot">Screenshots</button>
+      <button role="tab" id="t-text" aria-selected="false" aria-controls="p-text">Paste text</button>
+    </div>
+    <div class="pane" id="p-file" role="tabpanel" aria-labelledby="t-file">
+      <label class="drop" id="dropFile" for="file"><strong>Drop your chat .txt file</strong><span>or tap to choose it</span><input type="file" id="file" accept=".txt,text/plain"></label>
+      <p class="note">Best for WhatsApp: it has every message and the times, so reply speed counts too. <a href="#help">How to export it</a></p>
+    </div>
+    <div class="pane" id="p-shot" role="tabpanel" aria-labelledby="t-shot" hidden>
+      <label class="drop" id="dropShot" for="shots"><strong>Add chat screenshots</strong><span>pick them in order, oldest first</span><input type="file" id="shots" accept="image/*" multiple></label>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="who"><div><label for="nameL">Person on the left</label><input type="text" id="nameL" value="Them" autocomplete="off"></div><div><label for="nameR">Person on the right</label><input type="text" id="nameR" value="Me" autocomplete="off"></div></div>
+      <div class="row"><button class="main" id="readShots" disabled>Read screenshots</button><button class="link" id="sampleShots">Try 3 sample screenshots</button></div>
+      <div class="prog" id="prog" hidden><i></i></div>
+      <p class="note">Works with Bumble, Hinge, Instagram, WhatsApp, iMessage and most chat apps. You can check and fix the text before it is scored.</p>
+    </div>
+    <div class="pane" id="p-text" role="tabpanel" aria-labelledby="t-text" hidden>
+      <label for="paste" class="note">One message per line, as <em>Name: message</em>, or a pasted WhatsApp export.</label>
+      <textarea id="paste" placeholder="Aisha: hey, how was your day?&#10;Kabir: long! but better now"></textarea>
+      <div class="row"><button class="main" id="go">Analyse this chat</button></div>
+    </div>
+    <div class="status" id="status" role="status"></div>
+    <div class="row" style="border-top:1px solid var(--line);padding-top:14px;margin-top:16px"><span class="note" style="flex:1 1 200px">No chat handy? See a full result from a made-up couple.</span><button id="sample">Try the sample chat</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Three steps, about two minutes. Nothing to install and no sign-in.</p>
+  <div class="steps">
+    <div><svg viewBox="0 0 220 140" aria-hidden="true"><rect x="70" y="8" width="80" height="128" rx="14" fill="#ffdcd8" stroke="#9e1b1b" stroke-width="3"/><rect x="80" y="30" width="42" height="14" rx="7" fill="#fff"/><rect x="98" y="52" width="42" height="14" rx="7" fill="#9e1b1b"/><rect x="80" y="74" width="34" height="14" rx="7" fill="#fff"/><path d="M160 70h40m-14-14 14 14-14 14" stroke="#1a3fa8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>1. Add your chat</h3><p class="note">Export the chat as a .txt file, add screenshots, or paste the text.</p></div>
+    <div><svg viewBox="0 0 220 140" aria-hidden="true"><rect x="50" y="20" width="120" height="84" rx="10" fill="#fff" stroke="#111" stroke-width="3"/><rect x="30" y="104" width="160" height="12" rx="6" fill="#111"/><rect x="92" y="46" width="36" height="32" rx="6" fill="#1f7a45"/><path d="M98 46v-8a12 12 0 0 1 24 0v8" stroke="#1f7a45" stroke-width="5" fill="none"/><circle cx="110" cy="62" r="4" fill="#fff"/></svg><h3>2. It reads on your device</h3><p class="note">Words and timing are scored right here. No account, no upload, no server.</p></div>
+    <div><svg viewBox="0 0 220 140" aria-hidden="true"><rect x="40" y="26" width="76" height="104" rx="12" fill="#ddf2e3" transform="rotate(-8 78 78)"/><rect x="72" y="16" width="76" height="104" rx="12" fill="#fff" stroke="#9e1b1b" stroke-width="3"/><rect x="104" y="22" width="76" height="104" rx="12" fill="#ffdcd8" transform="rotate(8 142 74)"/><rect x="84" y="40" width="40" height="8" rx="4" fill="#9e1b1b"/><rect x="84" y="56" width="52" height="6" rx="3" fill="#1f7a45"/><rect x="84" y="68" width="30" height="6" rx="3" fill="#9e1b1b"/></svg><h3>3. Swipe your 10 cards</h3><p class="note">One trait per card, a score for each person, and the real messages behind it.</p></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="checks"><div class="wrap">
+  <h2>What it checks</h2>
+  <p class="sub">Ten things people look for in how a partner texts. Each runs from its red-flag end to its green-flag end. Warning signs draw on John Gottman's research on couples and on common signs of controlling behaviour.</p>
+  <div class="traits" id="traitList"></div>
+</div></section>
+
+<section class="band" id="help"><div class="wrap">
+  <h2>Get your chat</h2>
+  <p class="sub">A chat file is the most accurate. Screenshots work for apps that can't export.</p>
+  <div class="two">
+    <div class="box"><h3>WhatsApp on iPhone</h3><ol><li>Open the chat and tap the person's name.</li><li>Scroll down and tap <strong>Export Chat</strong>.</li><li>Pick <strong>Without Media</strong> and save it to Files.</li><li>If you get a .zip, open it and use <em>_chat.txt</em>.</li></ol>
+      <h3 style="margin-top:18px">WhatsApp on Android</h3><ol><li>Open the chat and tap the three dots.</li><li>Tap <strong>More</strong>, then <strong>Export chat</strong>.</li><li>Pick <strong>Without media</strong> and save the .txt.</li></ol></div>
+    <div class="box"><h3>Bumble, Hinge, Instagram and others</h3><ol><li>Open the chat and scroll to where you want to start.</li><li>Take a screenshot, scroll down, take the next. Overlaps are fine.</li><li>Add them in order under <strong>Screenshots</strong> and type who is on the left and right.</li><li>Check the text it reads, fix any mistakes, then tap <strong>Analyse</strong>.</li></ol>
+      <p class="note" style="margin-top:14px">Why no "log in with WhatsApp or Bumble"? Neither app lets outside sites read your messages, and a site that asked for your login could read everything. So this one never asks.</p></div>
+  </div>
+  <p class="note" style="margin-top:22px">It spots patterns in words and timing. It can't hear tone, jokes or what happens off the phone, so read the proof before you decide anything. If you feel unsafe, contact local emergency services (112 in India, 911 in the US, 999 in the UK) or a domestic-abuse helpline.</p>
+</div></section>
+</div>
+
+<section id="report" class="band" hidden><div class="wrap">
+  <div class="row" style="margin:0 0 18px"><button id="back">Back to home</button><button class="main" id="again">Watch the cards again</button></div>
+  <h2 id="rhead">Full report</h2>
+  <p class="sub" id="rmeta"></p>
+  <div class="box" id="rtraits"></div>
+  <h2 style="margin-top:40px" id="phead">Texting habits</h2>
+  <div class="box scroll"><table id="stats"></table></div>
+  <div class="box" style="margin-top:20px" id="hourBox"><h3>When each person texts</h3><div class="vals" id="hkey"></div><div class="hours" id="hours"></div><div class="hlab" id="hlab"></div></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><a href="../">More apps in Pocket Apps</a>. Flagged scores word and timing patterns, tuned for English and Hinglish chats. A guide, not a judge.</div></footer>
+
+<div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="Your result cards">
+  <div class="bars" id="bars"></div>
+  <button class="x" id="close" aria-label="Close cards">×</button>
+  <div class="deck" id="deck" tabindex="0" aria-roledescription="carousel"></div>
+  <div class="ctrl"><button id="prev">Back</button><span id="pos" aria-live="polite"></span><button class="main" id="next">Next</button></div>
+</div>
+
+<script>
+{
+const SAMPLE=`02/09/25, 9:14 am - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them. Learn more.
+02/09/25, 9:14 am - Aarav: good morning meera ☀️ did you sleep well?
+02/09/25, 9:20 am - Meera: morning! yes finally, 8 hours 😭 how about you
+02/09/25, 9:21 am - Aarav: barely 5 lol. big presentation today
+02/09/25, 9:22 am - Meera: you'll kill it. what's it on?
+02/09/25, 9:25 am - Aarav: quarterly numbers for the client. i'm nervous ngl
+02/09/25, 9:26 am - Meera: you've got this. text me after?
+02/09/25, 1:42 pm - Aarav: it went really well!! they loved it
+02/09/25, 1:43 pm - Meera: told youuu. proud of you 🥳
+02/09/25, 1:44 pm - Aarav: thank you, honestly your message this morning helped
+02/09/25, 1:45 pm - Aarav: did you eat lunch?
+02/09/25, 1:50 pm - Meera: just about to. dal chawal day
+02/09/25, 1:51 pm - Aarav: lucky. take care, talk tonight ❤️
+02/09/25, 10:30 pm - Meera: hey, long day? you went quiet
+03/09/25, 8:05 am - Aarav: sorry fell asleep early. how was your evening?
+03/09/25, 8:10 am - Meera: it was nice, went for a walk with Priya and Rohan
+03/09/25, 8:11 am - Aarav: who is rohan?
+03/09/25, 8:12 am - Meera: Priya's cousin. he's visiting from Pune
+03/09/25, 8:12 am - Aarav: hmm ok
+03/09/25, 8:13 am - Aarav: send me a pic next time you go out
+03/09/25, 8:15 am - Meera: why? it was just a walk
+03/09/25, 8:16 am - Aarav: nothing, just like seeing you. relax
+04/09/25, 7:30 pm - Meera: I made that pasta you told me about! it actually turned out good
+04/09/25, 7:31 pm - Aarav: omg send pic!!
+04/09/25, 7:32 pm - Meera: <Media omitted>
+04/09/25, 7:33 pm - Aarav: that looks amazing. you're amazing. i miss you
+04/09/25, 7:34 pm - Meera: miss you too ❤️
+04/09/25, 7:35 pm - Aarav: let's go to that new cafe in Bandra on saturday? i'll pick you up at 5
+04/09/25, 7:36 pm - Meera: yes!! perfect
+06/09/25, 4:10 pm - Meera: still on for 5?
+06/09/25, 6:48 pm - Aarav: shit sorry something came up with the boys. tomorrow?
+06/09/25, 6:50 pm - Meera: I was ready for an hour Aarav. you could have told me earlier
+06/09/25, 6:52 pm - Aarav: you're overreacting. it's one evening
+06/09/25, 6:53 pm - Meera: I'm not overreacting, I'm telling you how it felt
+06/09/25, 6:58 pm - Aarav: whatever. i said sorry na
+06/09/25, 7:20 pm - Meera: I just want you to understand. it's not about the cafe, it's that I felt like an afterthought. can we talk about it properly when you're free?
+06/09/25, 9:45 pm - Aarav: k
+07/09/25, 11:02 am - Aarav: hey. i thought about yesterday. you're right, i should have told you earlier. my bad
+07/09/25, 11:05 am - Meera: thank you for saying that. it means a lot
+07/09/25, 11:06 am - Aarav: lunch today to make up? my treat
+07/09/25, 11:07 am - Meera: deal 😊
+07/09/25, 11:08 am - Aarav: i'll be there at 1. reach safely ok
+09/09/25, 11:40 pm - Aarav: where are you
+09/09/25, 11:40 pm - Aarav: you were online 10 min ago
+09/09/25, 11:41 pm - Aarav: why aren't you replying
+09/09/25, 11:58 pm - Meera: was on a call with my sister, she's going through a breakup
+09/09/25, 11:59 pm - Aarav: at midnight? who were you with
+10/09/25, 12:01 am - Meera: Aarav, my SISTER. I just told you
+10/09/25, 12:02 am - Aarav: ok ok. i just worry about you
+10/09/25, 12:03 am - Meera: I know. but I need you to trust me
+10/09/25, 12:05 am - Aarav: i do trust you. sorry. is she okay?
+10/09/25, 12:07 am - Meera: she will be. thanks for asking
+12/09/25, 6:15 pm - Meera: I got the internship!!!!
+12/09/25, 9:40 pm - Aarav: nice
+12/09/25, 9:41 pm - Meera: that's it? 😅
+12/09/25, 9:43 pm - Aarav: i'm happy for you, just tired. we'll celebrate
+13/09/25, 10:00 am - Aarav: hey congrats again, for real. how are you feeling about it?
+13/09/25, 10:04 am - Meera: excited and scared. it's a big team
+13/09/25, 10:05 am - Aarav: you'll be great. you always figure it out
+15/09/25, 8:20 pm - Meera: my first day was so overwhelming. everyone already knows everything
+15/09/25, 8:21 pm - Aarav: first days are always like that. take your time, no pressure to be perfect
+15/09/25, 8:22 pm - Meera: that helps. thank you
+15/09/25, 8:30 pm - Aarav: did you eat? don't skip dinner
+15/09/25, 8:31 pm - Meera: eating now haha
+18/09/25, 10:15 pm - Meera: my manager asked me to stay late again
+18/09/25, 10:16 pm - Aarav: your manager is a guy right
+18/09/25, 10:16 pm - Meera: yes? why does that matter
+18/09/25, 10:18 pm - Aarav: just asking. don't talk to him outside work
+18/09/25, 10:20 pm - Meera: that's not okay to say. he's my manager
+18/09/25, 10:25 pm - Aarav: fine. do whatever you want. you never listen to me anyway
+18/09/25, 10:26 pm - Meera: I do listen. I'm saying this is a boundary for me
+19/09/25, 3:30 pm - Aarav: hey. i was wrong last night. i get insecure sometimes, i'm working on it
+19/09/25, 3:35 pm - Meera: I appreciate you saying that. really
+19/09/25, 3:36 pm - Aarav: love you
+19/09/25, 3:36 pm - Meera: love you too
+21/09/25, 1:30 am - Aarav: CAN YOU JUST PICK UP
+21/09/25, 1:31 am - Aarav: answer me
+21/09/25, 9:00 am - Meera: I was asleep Aarav. it was 1:30 am
+21/09/25, 9:30 am - Aarav: sorry. bad night. i'll explain
+21/09/25, 9:31 am - Meera: okay. are you alright?
+21/09/25, 9:33 am - Aarav: yeah. thanks for checking on me`;
+const T=[
+ {id:'effort',name:'Effort',lo:'Dry',hi:'Effortful',d:'Message length, and whether long messages get a real reply instead of "k".',bad:'{a} often answers long messages with a word or two.',good:'Both put real effort into their messages.'},
+ {id:'care',name:'Care',lo:'Careless',hi:'Caring',d:'Checking in: "did you eat?", "reach safely", "are you okay?".',bad:'{a} rarely checks in on how the other is doing.',good:'Both check in: food, rest, getting home safe.',pos:/\b(did|have) (you|u) (eat|eaten|have (lunch|dinner|breakfast))\b|\breach(ed)? (home )?safe(ly)?\b|\btake care\b|\bare (you|u) (ok|okay|alright|fine)\b|\bget (some )?rest\b|\bdrink (some )?water\b|\bhow are (you|u) feeling\b|\bis (she|he) (ok|okay|alright)\b|\btext me when you reach\b|\bfeel better\b|\bdon'?t skip\b|\bi'?ll pick (you|u) up\b|\bthanks for checking\b|\bi was worried about you\b/gi},
+ {id:'affection',name:'Affection',lo:'Distant',hi:'Affectionate',d:'Saying it: "miss you", "love you", hearts, pet names, compliments.',bad:'{a} rarely says it: few "miss you"s or kind words.',good:'Plenty of warmth from both sides.',pos:/\b(love|miss) (you|u|ya)\b|❤️?|😘|🥰|😍|💕|<3|\b(babe|baby|jaan|cutie|sweetheart|darling)\b|\byou'?re (so )?(amazing|beautiful|cute|gorgeous|the best)\b|\bhugs?\b/gi},
+ {id:'consistency',name:'Consistency',lo:'Hot and cold',hi:'Steady',d:'Steady replies and kept plans, versus instant replies one day and hours of silence the next.',bad:'{a} runs hot and cold, or drops plans.',good:'Steady replies and kept plans.',neg:/\bsomething came up\b|\bcan'?t make it\b|\b(have to|need to|gotta) cancel\b|\bforgot (to|about)\b|\braincheck\b/gi},
+ {id:'initiative',name:'Initiative',lo:'Waits',hi:'Initiates',d:'Who starts conversations and who makes plans.',bad:'{a} mostly waits for the other to start or plan.',good:'Both start chats and make plans.',pos:/\blet'?s (go|meet|do|get|grab|watch|try|plan)\b|\bshall we\b|\b(want|wanna) to? (go|meet|come|hang)\b|\bi'?ll pick (you|u) up\b|\bmy treat\b|\bare (you|u) free\b|\bplan (for|on)\b/gi},
+ {id:'curiosity',name:'Curiosity',lo:'Self-focused',hi:'Curious',d:"Questions about the other person's day, views and feelings.",bad:"{a} asks few questions about the other's life.",good:"Both ask about each other's day and feelings.",pos:/\bhow (was|is|are|did) (your|you|u|ur|it)\b|\bwhat do (you|u) think\b|\bhow do (you|u) feel\b|\bhow'?s (your|ur)\b|\bwhat'?s it (on|about)\b|\btell me (more|about)\b/gi},
+ {id:'respect',name:'Respect',lo:'Dismissive',hi:'Respectful',d:'No insults or shouting, no one-word brush-offs, patience with the other person.',bad:'{a} brushes off, shouts at or puts down the other.',good:'Kind and patient, even when they disagree.',pos:/\btake your time\b|\bno pressure\b|\bi understand\b|\bi hear you\b|\bthat makes sense\b|\bi respect\b|\byour (choice|call|decision)\b|\bwhenever (you'?re|ur) ready\b|\bno worries\b/gi,neg:/\b(stupid|idiot|pathetic|loser|dumb|useless|worthless|moron|bitch)\b|\bshut up\b|\bno one cares\b|\bwhat'?s wrong with you\b|\bwhatever\b/gi},
+ {id:'accountability',name:'Accountability',lo:'Defensive',hi:'Owns it',d:'Real apologies and "you\'re right", versus "not my fault" and "you always".',bad:'{a} gets defensive instead of owning mistakes.',good:'Both own their mistakes and say sorry.',pos:/\b(i'?m|i am|im|really|so) (really |so )?sorry\b|^sorry\b|\bmy bad\b|\bi was wrong\b|\bi apologi[sz]e\b|\byou'?re right\b|\bmy mistake\b|\bi should (have|'?ve)\b|\bi'?m working on it\b/gi,neg:/\b(it'?s|its) not my fault\b|\bi didn'?t do anything\b|\bwhat about (you|when you)\b|\byou do it too\b|\byou (always|never)\b|\b(it'?s|its) (all )?your fault\b|\bbecause of you\b|\byou made me\b|\bi said sorry na\b/gi},
+ {id:'trust',name:'Trust',lo:'Controlling',hi:'Trusting',d:"Checking where you are, who you're with, asking for proof, deciding who you can talk to.",bad:"{a} checks where the other is and who they're with.",good:'Both give each other space.',pos:/\bi trust (you|u)\b|\bi believe (you|u)\b|\bhave fun\b|\benjoy\b/gi,neg:/\bwhere (are|were) (you|u)\b|\bwho (are|were|is) (you|u)? ?(with|going)\b|\bwho is (he|she|that|rohan)\b|\bsend (me )?(a )?(pic|photo|selfie|your location|location|live location)\b|\bshare (your )?(live )?location\b|\bwhy (didn'?t|did not|aren'?t|don'?t) (you|u) (reply|answer|pick up|respond|replying)\b|\bdon'?t (talk|text|speak) to (him|her|them)\b|\byou (can'?t|cannot) go\b|\banswer (me|my calls?)\b|\bjust pick up\b|\byou were online\b|\b(he|she)'?s? a (guy|girl) right\b|\bgive me your password\b/gi},
+ {id:'safety',name:'Emotional safety',lo:'Unsafe',hi:'Safe',d:'Free of gaslighting ("you\'re overreacting"), guilt trips, threats and over-the-top love bombing.',bad:'{a} says things like "you\'re overreacting" or guilt-trips.',good:'Both make it safe to share feelings.',pos:/\bi'?m (here|there) for you\b|\byou can tell me\b|\bi'?ve got you\b|\bproud of you\b|\byou'?ve got this\b|\byou'?ll (be great|kill it)\b/gi,neg:/\b(you'?re|ur|you are) (over ?reacting|crazy|imagining|too sensitive|being dramatic|paranoid)\b|\bthat never happened\b|\bi never said\b|\bstop being (so )?(dramatic|sensitive)\b|\btwist(ing)? my words\b|\bafter (everything|all) i('?ve| have)? done\b|\bif you (really )?loved me\b|\byou don'?t (even )?care\b|\bdo whatever you want\b|\bor else\b|\byou'?ll regret\b|\blast chance\b|\bi('?ll| will) (leave|end (this|it))\b|\bsoul ?mate\b|\bmeant to be\b|\bcan'?t live without you\b/gi}
+];
+const BRUSH=new Set(['k','kk','ok','okay','fine','whatever','hmm','mhm','sure','cool','nice','ok.','k.','fine.','hmm ok']);
+const SKIP=/^(<media omitted>|.*\bomitted>?$|this message was deleted|you deleted this message|null|messages and calls are end-to-end encrypted.*|missed (voice|video) call.*)$/i;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL=['var(--pa)','var(--pb)'];
+const status=(t,err)=>{$('#status').className='status'+(err?' err':'');$('#status').textContent=t};
+
+function parse(raw){
+  const lines=raw.replace(/[  ]/g,' ').replace(/[‎‏]/g,'').replace(/’/g,"'").split(/\r?\n/);
+  const IOS=/^\[(\d{1,4})[\/.\-](\d{1,2})[\/.\-](\d{1,4}),?\s+(\d{1,2})[:.](\d{2})(?:[:.]\d{2})?\s*([ap]\.?\s?m\.?)?\]\s*([^:]{1,60}?):\s?(.*)$/i;
+  const AND=/^(\d{1,4})[\/.\-](\d{1,2})[\/.\-](\d{1,4}),?\s+(\d{1,2})[:.](\d{2})(?:[:.]\d{2})?\s*([ap]\.?\s?m\.?)?\s*[-–]\s*([^:]{1,60}?):\s?(.*)$/i;
+  const DATEISH=/^\[?\d{1,4}[\/.\-]\d{1,2}[\/.\-]\d{1,4}/;
+  const raws=[];let last=null;
+  for(const l of lines){
+    const m=l.match(IOS)||l.match(AND);
+    if(m){last={a:+m[1],b:+m[2],c:+m[3],h:+m[4],mi:+m[5],ap:(m[6]||'').replace(/[.\s]/g,'').toLowerCase(),from:m[7].trim(),text:m[8]};raws.push(last);continue}
+    if(DATEISH.test(l)){last=null;continue}
+    if(last&&l.trim())last.text+='\n'+l;
+  }
+  if(!raws.length){
+    for(const l of lines){const m=l.match(/^([^:\d][^:]{0,39}):\s?(.+)$/);if(m)raws.push({from:m[1].trim(),text:m[2]})}
+    return raws.filter(r=>!SKIP.test(r.text.trim())).map(r=>({from:r.from,text:r.text,t:null}));
+  }
+  const ymd=raws.some(r=>r.a>31),dayFirst=raws.some(r=>r.a>12)||!raws.some(r=>r.b>12);
+  return raws.filter(r=>!SKIP.test(r.text.trim())).map(r=>{
+    let y,mo,d;if(ymd){y=r.a;mo=r.b;d=r.c}else{y=r.c;[d,mo]=dayFirst?[r.a,r.b]:[r.b,r.a]}
+    if(y<100)y+=2000;let h=r.h;if(r.ap==='pm'&&h<12)h+=12;if(r.ap==='am'&&h===12)h=0;
+    return {from:r.from,text:r.text,t:new Date(y,mo-1,d,h,r.mi)};
+  });
+}
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),i=s.length>>1;return s.length%2?s[i]:(s[i-1]+s[i])/2};
+const clamp=v=>Math.max(0,Math.min(10,Math.round(v)));
+// 5 is neutral; good signs pull toward 10, warning signs toward 0 (rates are per 100 messages)
+const sc=(pos,neg)=>clamp(5+5*(1-Math.exp(-pos/7))-5.5*(1-Math.exp(-neg/5)));
+
+function analyse(msgs){
+  const counts={};for(const m of msgs)counts[m.from]=(counts[m.from]||0)+1;
+  const names=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,2);
+  const timed=msgs.some(m=>m.t);
+  const P={};for(const n of names)P[n]={name:n,n:0,words:0,q:0,late:0,starts:0,dbl:0,replies:[],hours:Array(24).fill(0),pos:{},neg:{},ev:{}};
+  const add=(p,id,kind,m,match)=>{p[kind][id]=(p[kind][id]||0)+1;(p.ev[id]=p.ev[id]||[]).push({m,match,good:kind==='pos'})};
+  msgs.forEach((m,i)=>{
+    const p=P[m.from];if(!p)return;const prev=msgs[i-1],txt=m.text.trim(),low=txt.toLowerCase();
+    p.n++;p.words+=txt.split(/\s+/).length;if(txt.includes('?'))p.q++;
+    if(m.t){p.hours[m.t.getHours()]++;if(m.t.getHours()<5)p.late++}
+    const gap=prev&&prev.t&&m.t?(m.t-prev.t)/6e4:null;
+    if(!prev||(gap!==null&&gap>=360))p.starts++;
+    if(prev&&prev.from!==m.from&&gap!==null&&gap<=720)p.replies.push(gap);
+    if(prev&&prev.from===m.from&&gap!==null&&gap>=60)p.dbl++;
+    for(const t of T)for(const k of['pos','neg'])if(t[k]){t[k].lastIndex=0;const f=t[k].exec(txt);if(f)add(p,t.id,k,m,f[0])}
+    if(BRUSH.has(low)&&prev&&prev.from!==m.from&&prev.text.length>=40){add(p,'effort','neg',m,txt);add(p,'respect','neg',m,txt)}
+    const letters=txt.replace(/[^a-z]/gi,'');if(letters.length>=6&&letters===letters.toUpperCase())add(p,'respect','neg',m,txt);
+  });
+  const allStarts=names.reduce((s,n)=>s+P[n].starts,0)||1;
+  for(const p of Object.values(P)){
+    const base=Math.max(p.n,20),r=(k,id)=>(p[k][id]||0)*100/base;
+    p.fast=p.replies.filter(g=>g<5).length;p.slow=p.replies.filter(g=>g>=180).length;p.med=median(p.replies);
+    const wpm=p.words/p.n;
+    p.s={
+      effort:clamp(Math.min(10,wpm*1.1)-1.5*(p.neg.effort||0)),
+      care:sc(r('pos','care'),0),
+      affection:sc(r('pos','affection'),0),
+      consistency:p.replies.length>=6?clamp(10-Math.min(7,p.slow/p.replies.length*30)-2*(p.neg.consistency||0)):sc(0,r('neg','consistency')),
+      initiative:timed?clamp(7*Math.min(1,(p.starts/allStarts)/0.6)+Math.min(3,r('pos','initiative')/3)):sc(r('pos','initiative'),0),
+      curiosity:sc(r('pos','curiosity')*1.5+p.q*100/base*0.3,0),
+      respect:sc(r('pos','respect'),r('neg','respect')*2),
+      accountability:sc(r('pos','accountability'),r('neg','accountability')*1.5),
+      trust:sc(r('pos','trust'),r('neg','trust')*1.5),
+      safety:sc(r('pos','safety'),r('neg','safety')*1.4)
+    };
+    p.score=Math.round(T.reduce((s,t)=>s+p.s[t.id],0));
+  }
+  return {names,P,total:msgs.length,group:Object.keys(counts).length>2,timed,first:msgs.find(m=>m.t)?.t,last:[...msgs].reverse().find(m=>m.t)?.t};
+}
+
+const band=s=>s>=75?'Mostly green flags':s>=58?'Mixed signals':s>=40?'Some red flags':'Lots of red flags';
+const bandCol=s=>s>=75?'#1f7a45':'#9e1b1b';
+const lvl=v=>v>=7?['Green flag','c-g','#1f7a45']:v>=5?['Mixed','c-w','#e0665c']:['Red flag','c-r','#9e1b1b'];
+const fmtMin=m=>m==null?'–':m<1?'under 1 min':m<60?Math.round(m)+' min':(m/60).toFixed(1)+' h';
+const fmtDate=d=>d?d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
+const fmtWhen=t=>t?t.toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+const hl=(tx,match)=>{const k=tx.toLowerCase().indexOf(match.toLowerCase());return k<0?esc(tx):esc(tx.slice(0,k))+'<mark>'+esc(tx.slice(k,k+match.length))+'</mark>'+esc(tx.slice(k+match.length))};
+let R=null,isSample=false,idx=0;
+
+$('#traitList').innerHTML=T.map(t=>`<div class="trait"><h3>${t.name}</h3><div class="note">${esc(t.d)}</div><div class="ends"><span>${t.lo}</span><span>${t.hi}</span></div><div class="grad"></div></div>`).join('');
+
+/* ---------- story cards ---------- */
+const seg=(v,c)=>`<div class="seg">${Array.from({length:10},(_,i)=>`<i style="${i<v?'background:'+c:''}"></i>`).join('')}</div>`;
+function cards(){
+  const ps=R.names.map(n=>R.P[n]),two=ps.length>1,out=[];
+  const both=two?`${ps[0].name} & ${ps[1].name}`:ps[0].name;
+  out.push({bg:'#ffdcd8',h:`<span class="k">${isSample?'Sample chat, made up for the demo':'Your chat'}</span><p class="big">${esc(both)}</p><p class="say">${R.total} messages${R.timed?` from ${fmtDate(R.first)} to ${fmtDate(R.last)}`:''}.${R.group?' Group chat, so this shows the two most active people.':''}</p><p class="mean">Next: 10 cards, one trait each. Each person gets a score out of 10 and the messages behind it.</p>`});
+  out.push({bg:'#fff',h:`<span class="k">The love score</span><p class="big">Out of 100</p><div class="scores">${ps.map(p=>`<div class="pr" style="background:${p.score>=75?'#ddf2e3':'#ffdcd8'}"><div class="n">${esc(p.name)}</div><div class="v" style="color:${bandCol(p.score)}">${p.score}</div><div style="font-weight:700;color:${bandCol(p.score)}">${band(p.score)}</div><div class="note" style="color:#444">${T.filter(t=>p.s[t.id]>=7).length} green, ${T.filter(t=>p.s[t.id]<=4).length} red${p.n<15?'. Too few messages to be sure':''}</div></div>`).join('')}</div><p class="mean">It adds up the 10 trait scores. Swipe to see where each point came from.</p>`});
+  T.forEach((t,ti)=>{
+    const lowest=[...ps].sort((a,b)=>a.s[t.id]-b.s[t.id])[0],min=lowest.s[t.id],max=Math.max(...ps.map(p=>p.s[t.id]));
+    const kind=min<=4?'bad':min>=7?'good':'mid';
+    const line=kind==='bad'?t.bad.replace('{a}',lowest.name):kind==='good'?(two?t.good:t.good.replace(/^Both/,lowest.name).replace(/\beach other's\b/,'the other\'s')):`${lowest.name} is in the middle here: some good signs, some to watch.`;
+    const all=ps.flatMap(p=>(p.ev[t.id]||[]).map(e=>({...e,who:p.name})));
+    const pick=kind==='bad'?(all.find(e=>!e.good&&e.who===lowest.name)||all.find(e=>!e.good)):all.find(e=>e.good)||all[0];
+    let stat='';
+    if(t.id==='effort')stat=ps.map(p=>`${esc(p.name)} writes ${(p.words/p.n).toFixed(1)} words a message`).join('; ')+'.';
+    if(t.id==='consistency'&&R.timed)stat=ps.map(p=>`${esc(p.name)}: ${p.slow} replies took 3 hours or more`).join('; ')+'.';
+    if(t.id==='initiative'&&R.timed)stat=ps.map(p=>`${esc(p.name)} started ${p.starts} chat${p.starts===1?'':'s'}`).join('; ')+'.';
+    out.push({bg:kind==='good'?'#ddf2e3':kind==='bad'?'#ffdcd8':'#fff',h:`<span class="k">Trait ${ti+1} of 10</span><p class="big" style="color:${kind==='good'?'#1f7a45':'#9e1b1b'}">${t.name}</p><p class="say">${esc(line)}</p>
+      ${ps.map(p=>{const [lab,cls,c]=lvl(p.s[t.id]);return `<div class="pr"><div class="t"><span class="n">${esc(p.name)} <span class="chip ${cls}">${lab}</span></span><span class="v" style="color:${c}">${p.s[t.id]}<small>/10</small></span></div>${seg(p.s[t.id],c)}</div>`}).join('')}
+      ${pick?`<div class="quote${pick.good?' good':''}">${hl(pick.m.text,pick.match)}<div>${esc(pick.who)}${pick.m.t?', '+fmtWhen(pick.m.t):''}. ${pick.good?'Good sign':'Warning sign'}</div></div>`:''}
+      <p class="mean">${esc(t.d)}${stat?' '+stat:''}</p>`});
+  });
+  if(two){
+    const [a,b]=ps,tot=a.n+b.n,st=(a.starts+b.starts)||1;
+    const split=(x,y,lab)=>{const pa=Math.round(100*x/((x+y)||1));return `<div class="r"><span class="lab">${lab}</span><div class="split" style="grid-column:1/-1"><span style="flex:${pa||1};background:#1a3fa8">${pa}%</span><span style="flex:${100-pa||1};background:#111">${100-pa}%</span></div></div>`};
+    out.push({bg:'#fff',h:`<span class="k">Texting habits</span><p class="big">Who does the work</p><div class="pill"><span class="chip" style="background:#1a3fa8;color:#fff">${esc(a.name)}</span><span class="chip" style="background:#111;color:#fff">${esc(b.name)}</span></div><div class="hab">
+      ${split(a.n,b.n,'Share of messages')}${split(a.words,b.words,'Share of words')}${split(a.q,b.q,'Questions asked')}${R.timed?split(a.starts,b.starts,'Starts the chat'):''}
+      ${R.timed?`<div class="r"><span class="lab">Typical reply time</span><span>${esc(a.name)}: <b>${fmtMin(a.med)}</b></span><span>${esc(b.name)}: <b>${fmtMin(b.med)}</b></span></div><div class="r"><span class="lab">Messages between midnight and 5 am</span><span>${esc(a.name)}: <b>${a.late}</b></span><span>${esc(b.name)}: <b>${b.late}</b></span></div>`:'<p class="mean">Screenshots have no reliable times, so reply speed is left out.</p>'}</div>`});
+  }
+  out.push({bg:'#ffdcd8',h:`<span class="k">The short version</span><p class="big">${two?'Who shows up how':'How they show up'}</p>${ps.map(p=>{const srt=[...T].sort((x,y)=>p.s[y.id]-p.s[x.id]),best=srt.slice(0,2),worst=srt.slice(-2).reverse();
+      return `<div class="pr"><div class="t"><span class="n">${esc(p.name)}</span><span class="chip ${p.score>=75?'c-g':p.score>=58?'c-w':'c-r'}">${p.score}/100 · ${band(p.score)}</span></div><p style="margin:8px 0 0"><b style="color:#1f7a45">Best at</b> ${best.map(x=>`${x.name} ${p.s[x.id]}`).join(', ')}<br><b style="color:#9e1b1b">Weakest at</b> ${worst.map(x=>`${x.name} ${p.s[x.id]}`).join(', ')}</p></div>`}).join('')}
+      <div class="pill"><button class="main" data-act="report" style="background:#9e1b1b;color:#fff;border-color:#9e1b1b">See full report</button><button data-act="copy" style="background:#fff;color:#111">Copy summary</button><button data-act="new" style="background:#fff;color:#111">Try another chat</button></div><p class="mean" id="copied" role="status"></p>`});
+  return out;
+}
+function buildDeck(){
+  const cs=cards();
+  $('#deck').innerHTML=cs.map((c,i)=>`<section class="sc" style="background:${c.bg}" aria-label="Card ${i+1} of ${cs.length}"><div class="in">${c.h}</div></section>`).join('');
+  $('#bars').innerHTML=cs.map(()=>'<i></i>').join('');
+  idx=0;mark();
+}
+const deck=$('#deck'),count=()=>deck.children.length;
+function mark(){
+  [...$('#bars').children].forEach((b,i)=>b.classList.toggle('on',i<=idx));
+  $('#pos').textContent=`${idx+1} of ${count()}`;$('#prev').disabled=idx===0;$('#next').textContent=idx===count()-1?'Done':'Next';
+  $('#story').style.background=deck.children[idx]?.style.background||'';
+}
+function go(i){if(i>=count()){closeStory();return}idx=Math.max(0,i);deck.children[idx]?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'});mark()}
+let raf=0;deck.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==idx){idx=i;mark()}})});
+$('#next').addEventListener('click',()=>go(idx+1));
+$('#prev').addEventListener('click',()=>go(idx-1));
+deck.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b){const a=b.dataset.act;if(a==='report')location.hash='report';if(a==='new'){closeStory();$('#t-file').focus()}
+    if(a==='copy'){const ps=R.names.map(n=>R.P[n]);const txt=ps.map(p=>`${p.name}: ${p.score}/100, ${band(p.score)}. `+T.map(t=>`${t.name} ${p.s[t.id]}`).join(', ')).join('\n')+'\nFrom Flagged';
+      navigator.clipboard.writeText(txt).then(()=>$('#copied').textContent='Copied.',()=>$('#copied').textContent='Copy was blocked here. Select and copy from the full report instead.')}
+    return}
+  if(e.target.closest('a,mark,.quote'))return;
+  const x=e.clientX/deck.clientWidth;if(x>0.66)go(idx+1);else if(x<0.25)go(idx-1);
+});
+function openStory(){if(!R)return;$('#story').hidden=false;document.body.classList.add('lock');requestAnimationFrame(()=>{deck.scrollLeft=idx*deck.clientWidth;deck.focus({preventScroll:true})})}
+function closeStory(){if(location.hash==='#story')location.hash='home';else{$('#story').hidden=true;document.body.classList.remove('lock')}}
+$('#close').addEventListener('click',closeStory);
+document.addEventListener('keydown',e=>{if($('#story').hidden)return;if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}if(e.key==='Escape')closeStory()});
+addEventListener('resize',()=>{if(!$('#story').hidden)deck.scrollLeft=idx*deck.clientWidth});
+
+/* ---------- full report ---------- */
+function renderReport(){
+  const ps=R.names.map(n=>R.P[n]);
+  $('#rhead').textContent=ps.length>1?`${ps[0].name} and ${ps[1].name}: full report`:`${ps[0].name}: full report`;
+  $('#rmeta').textContent=`${isSample?'Sample chat, made up for the demo. ':''}${R.total} messages${R.timed?`, ${fmtDate(R.first)} to ${fmtDate(R.last)}`:''}. Open a trait to see every message behind its score. `+ps.map(p=>`${p.name} ${p.score}/100`).join(', ')+'.';
+  $('#rtraits').innerHTML=T.map((t,ti)=>{
+    const ev=ps.flatMap((p,i)=>(p.ev[t.id]||[]).map(e=>({...e,who:p.name}))).sort((a,b)=>(a.m.t||0)-(b.m.t||0)).slice(0,10);
+    return `<details class="p"${ti===0?' open':''}><summary><h3>${t.name}</h3><span class="vals">${ps.map(p=>`<span style="color:${lvl(p.s[t.id])[2]}"><b>${esc(p.name)}</b> ${p.s[t.id]}/10, ${lvl(p.s[t.id])[0].toLowerCase()}</span>`).join('')}</span></summary>
+      <p class="why">${esc(t.d)}</p>
+      ${ev.length?ev.map(e=>`<div class="q" style="--c:${e.good?'var(--green)':'var(--red)'}">${hl(e.m.text,e.match)}<div>${esc(e.who)}, ${e.good?'good sign':'warning sign'}${e.m.t?', '+fmtWhen(e.m.t):''}</div></div>`).join(''):'<p class="note">No single messages for this trait; the score comes from length, timing or is neutral.</p>'}</details>`}).join('');
+  const total=ps.reduce((s,p)=>s+p.n,0),starts=ps.reduce((s,p)=>s+p.starts,0)||1;
+  $('#phead').textContent=ps.length>1?`How ${ps[0].name} and ${ps[1].name} text`:`How ${ps[0].name} texts`;
+  const row=(l,f)=>`<tr><td>${l}</td>${ps.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`;
+  $('#stats').innerHTML=`<thead><tr><th>Measure</th>${ps.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${row('Share of messages',p=>Math.round(100*p.n/total)+'%')}${row('Words per message',p=>(p.words/p.n).toFixed(1))}${row('Questions asked',p=>p.q)}
+    ${R.timed?row('Typical reply time',p=>fmtMin(p.med))+row('Starts the chat',p=>Math.round(100*p.starts/starts)+'%')+row('Double texts (1 h+ unanswered)',p=>p.dbl)+row('Messages midnight to 5 am',p=>p.late):''}</tbody>`;
+  $('#hourBox').hidden=!R.timed;
+  if(R.timed){const max=Math.max(1,...ps.flatMap(p=>p.hours));
+    $('#hours').innerHTML=Array.from({length:24},(_,h)=>`<div title="${h}:00">${ps.map((p,i)=>`<i style="height:${(100*p.hours[h]/max).toFixed(1)}%;background:${COL[i]}"></i>`).join('')}</div>`).join('');
+    $('#hlab').innerHTML=Array.from({length:24},(_,h)=>`<span>${h===0?'12a':h<12?h+'a':h===12?'12p':(h-12)+'p'}</span>`).join('');
+    $('#hkey').innerHTML=ps.map((p,i)=>`<span><span class="sw" style="background:${COL[i]}"></span>${esc(p.name)}</span>`).join('')}
+}
+
+/* ---------- routing ---------- */
+function show(){
+  const v=location.hash.slice(1);
+  const view=R&&(v==='story'||v==='report')?v:'home';
+  $('#home').hidden=view==='report';$('#report').hidden=view!=='report';
+  if(view==='story')openStory();else{$('#story').hidden=true;document.body.classList.remove('lock')}
+  if(view==='home'&&v&&v!=='home'&&!['story','report'].includes(v))document.getElementById(v)?.scrollIntoView();
+  if(view==='report')scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+$('#back').addEventListener('click',()=>location.hash='home');
+$('#again').addEventListener('click',()=>{idx=0;location.hash='story'});
+$('#reopen').addEventListener('click',()=>{idx=0;location.hash='story'});
+$('#toReport').addEventListener('click',()=>location.hash='report');
+
+function load(text,sample){
+  const msgs=parse(text);
+  if(msgs.length<4){status('No chat messages found. Use a WhatsApp .txt export, or lines like "Name: message".',true);return}
+  isSample=sample;R=analyse(msgs);
+  buildDeck();renderReport();
+  status(`Read ${msgs.length} messages from ${new Set(msgs.map(m=>m.from)).size} people.`);
+  $('#ready').hidden=false;$('#readyTxt').textContent=`${isSample?'Sample':'Your'} result is ready.`;
+  location.hash==='#story'?show():location.hash='story';
+}
+
+/* ---------- inputs ---------- */
+const tabs=['file','shot','text'];
+function tab(n){for(const t of tabs){$('#t-'+t).setAttribute('aria-selected',t===n);$('#p-'+t).hidden=t!==n}}
+for(const t of tabs)$('#t-'+t).addEventListener('click',()=>tab(t));
+$('.tabs').addEventListener('keydown',e=>{const i=tabs.findIndex(t=>$('#t-'+t).getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:2))%3];tab(n);$('#t-'+n).focus()}});
+const readTxt=f=>f.text().then(t=>load(t,false));
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)readTxt(f)});
+function dropper(el,fn){el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over')});el.addEventListener('dragleave',()=>el.classList.remove('over'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');fn([...e.dataTransfer.files])})}
+dropper($('#dropFile'),fs=>fs[0]&&readTxt(fs[0]));
+$('#go').addEventListener('click',()=>load($('#paste').value,false));
+$('#sample').addEventListener('click',()=>{$('#paste').value=SAMPLE;load(SAMPLE,true)});
+
+/* ---------- screenshots: read text on this device ---------- */
+let shots=[],worker=null;
+function setShots(fs){
+  shots=fs.filter(f=>/^image\//.test(f.type));
+  $('#thumbs').innerHTML='';for(const f of shots){const im=new Image();im.alt='';im.src=URL.createObjectURL(f);$('#thumbs').append(im)}
+  $('#readShots').disabled=!shots.length;
+  status(shots.length?`${shots.length} screenshot${shots.length>1?'s':''} added. Check the names, then tap Read screenshots.`:'Those files are not images.',!shots.length);
+}
+$('#shots').addEventListener('change',e=>setShots([...e.target.files]));
+dropper($('#dropShot'),setShots);
+const prog=p=>{$('#prog').hidden=false;$('#prog i').style.width=Math.round(p*100)+'%'};
+function loadLib(){return window.Tesseract?Promise.resolve():new Promise((ok,bad)=>{const s=document.createElement('script');s.src='ocr/tesseract.min.js';s.onload=ok;s.onerror=()=>bad(new Error('lib'));document.head.append(s)})}
+let cur=[0,1];
+async function getWorker(){
+  if(worker)return worker;
+  status('Getting the reader ready. The first time downloads about 7 MB.');
+  await loadLib();
+  const base=new URL('ocr/',location.href).href;
+  const resp=await fetch(base+'eng-data.txt');if(!resp.ok)throw new Error('data');
+  const b64=await resp.text(),bin=atob(b64),data=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)data[i]=bin.charCodeAt(i);
+  worker=await Tesseract.createWorker([{code:'eng',data}],1,{workerPath:base+'worker.min.js',corePath:base,workerBlobURL:false,cacheMethod:'none',
+    logger:m=>{if(m.status==='recognizing text')prog((cur[0]+m.progress)/cur[1])}});
+  return worker;
+}
+const MON='jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec';
+const DAYRE=new RegExp(`^(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\\s*)?(?:(\\d{1,2})\\s+(${MON})[a-z]*|(${MON})[a-z]*\\s+(\\d{1,2}))(?:,?\\s+(\\d{4}))?$|^(today|yesterday)$`,'i');
+const TIMEEND=/\s*(\d{1,2})[:.](\d{2})\s*([ap]\.?\s?m\.?)?\s*[✓✔√vV/]*\s*$/i;
+const BADTIME=/\s+[\dsSoOlI]{1,2}[:.][\dsSoOlI]{2}\s*[ap]\.?\s?m\.?\s*$/i;
+const NOISE=/^(type a message|message|send|write a message|aa|start typing|online|typing\.*|seen|delivered|read \d.*)$/i;
+function readLines(data,W,H){
+  const lines=[];
+  for(const b of data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines){const t=l.text.replace(/\s+/g,' ').trim();if(t)lines.push({t,...l.bbox})}
+  lines.sort((a,b)=>a.y0-b.y0);
+  const out=[];let msg=null;
+  for(const l of lines){
+    const cy=(l.y0+l.y1)/2,h=l.y1-l.y0;
+    if(cy<H*0.11||cy>H*0.94||NOISE.test(l.t))continue;
+    const lg=l.x0,rg=W-l.x1,mid=Math.abs(lg-rg)<W*0.08&&l.x1-l.x0<W*0.5;
+    if(mid){const d=l.t.match(DAYRE);if(d)out.push({day:l.t});msg=null;continue}
+    let t=l.t.replace(/(^|\s)\|(?=[\s'])/g,'$1I'),time=null;const tm=t.match(TIMEEND);if(tm){time=tm[0].trim();t=t.slice(0,tm.index).trim()}
+    else{const g=t.match(BADTIME);if(g){t=t.slice(0,g.index).trim();time=''}}
+    if(!/[a-z]/i.test(t)&&!/[\u0080-￿]/.test(t)){if(msg&&time)msg.time=time,msg.done=true;continue}
+    const side=rg<lg?'R':'L';
+    if(msg&&!msg.done&&msg.side===side&&l.y0-msg.y1<h*0.9){msg.text+=' '+t;msg.y1=l.y1}
+    else{msg={side,text:t,y1:l.y1};out.push(msg)}
+    if(time!==null){if(time)msg.time=time;msg.done=true}
+  }
+  return out;
+}
+function toChat(items,L,R2){
+  const name=s=>s==='R'?R2:L,msgs=[];let day=null,ok=true;const now=new Date();
+  for(const it of items){
+    if(it.day){const d=it.day.match(DAYRE);if(d[6]){day=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(/yes/i.test(d[6])?1:0))}else{const dd=+(d[1]||d[4]),mo=MON.split('|').indexOf((d[2]||d[3]).slice(0,3).toLowerCase()),y=d[5]?+d[5]:now.getFullYear();day=new Date(y,mo,dd);if(!d[5]&&day>now)day.setFullYear(y-1)}continue}
+    if(msgs.slice(-8).some(m=>m.side===it.side&&m.text===it.text))continue;
+    msgs.push({...it,day});if(!day||!it.time)ok=false;
+  }
+  const pad=n=>String(n).padStart(2,'0');
+  return msgs.map(m=>{const who=name(m.side),txt=m.text.replace(/\n/g,' ');
+    if(!ok)return `${who}: ${txt}`;
+    const tm=m.time.match(/(\d{1,2})[:.](\d{2})\s*([ap])?/i);
+    return `${pad(m.day.getDate())}/${pad(m.day.getMonth()+1)}/${m.day.getFullYear()}, ${tm[1]}:${tm[2]}${tm[3]?' '+tm[3].toLowerCase()+'m':''} - ${who}: ${txt}`}).join('\n');
+}
+async function readShots(files,L,R2){
+  $('#readShots').disabled=true;$('#sampleShots').disabled=true;
+  try{
+    const w=await getWorker(),items=[];
+    for(let i=0;i<files.length;i++){
+      cur=[i,files.length];status(`Reading screenshot ${i+1} of ${files.length}…`);prog(i/files.length);
+      const url=URL.createObjectURL(files[i]),im=new Image();im.src=url;await im.decode();
+      const {data}=await w.recognize(files[i],{},{blocks:true,text:false});
+      items.push(...readLines(data,im.naturalWidth,im.naturalHeight));URL.revokeObjectURL(url);
+    }
+    prog(1);
+    const chat=toChat(items,L,R2),n=chat?chat.split('\n').length:0;
+    if(n<2){status('Could not find chat bubbles in those screenshots. Try clearer screenshots, or paste the text instead.',true);return null}
+    $('#paste').value=chat;tab('text');
+    status(`Read ${n} messages. Check the text below and fix any mistakes, then tap Analyse this chat.`);
+    $('#paste').focus();
+    return chat;
+  }catch(err){status('The screenshot reader could not start here. Try the chat file or paste the text instead.',true);console.error(err);return null}
+  finally{$('#readShots').disabled=!shots.length;$('#sampleShots').disabled=false;setTimeout(()=>$('#prog').hidden=true,800)}
+}
+$('#readShots').addEventListener('click',()=>readShots(shots,$('#nameL').value.trim()||'Them',$('#nameR').value.trim()||'Me'));
+$('#sampleShots').addEventListener('click',async()=>{
+  status('Loading 3 sample screenshots of a made-up chat…');
+  try{const fs=await Promise.all([1,2,3].map(i=>fetch(`samples/chat-${i}.png`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new File([b],`chat-${i}.png`,{type:'image/png'}))));
+    $('#nameL').value='Meera';$('#nameR').value='Aarav';setShots(fs);
+    await readShots(fs,'Meera','Aarav');
+  }catch(e){status('Could not load the sample screenshots.',true)}
+});
+
+window.RFD={parse,analyse,readLines,toChat};
+show();
+}
+</script>
+</body>
+</html>
