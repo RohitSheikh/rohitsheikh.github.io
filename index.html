@@ -6,7 +6,7 @@
 <title>Atif Ayub · Growth, operations and consumer tech</title>
 <meta name="description" content="Atif Ayub: IIT Guwahati, growth and operations leader at Navi, ex Zomato and CARS24, co-founder of Dwelly, builder of 21 consumer apps for India.">
 <meta property="og:title" content="Atif Ayub · Growth, operations and consumer tech">
-<meta property="og:description" content="8+ years building consumer businesses at Zomato, CARS24, Dwelly and Navi. Builder of 21 everyday apps for India.">
+<meta property="og:description" content="9+ years building consumer businesses at Zomato, CARS24, Dwelly and Navi. Builder of 21 everyday apps for India.">
 <meta name="theme-color" content="#0d0220">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ main,header,footer{position:relative;z-index:2}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
 .brand{text-decoration:none;line-height:1.15}
 .brand b{display:block;font-weight:900;font-size:17px;letter-spacing:-.01em}
-.brand span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.brand span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
 .links{display:flex;gap:4px}
 .links a{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:9px 12px;border-radius:99px;transition:color .2s,background .2s}
 .links a i{font-style:normal;color:var(--dim);margin-right:6px}
@@ -75,6 +75,7 @@ h2{font-size:clamp(38px,5.6vw,72px);font-weight:900;letter-spacing:-.035em;line-
 .hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px;max-width:860px;opacity:0;animation:fade .8s .9s forwards}
 .hstats div{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:18px;padding:16px 18px}
 .hstats b{display:block;font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.hstats b.word{font-size:clamp(22px,2.4vw,30px);line-height:1.27}
 .hstats span{display:block;font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.35}
 .cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);text-decoration:none}
 .cue i{width:22px;height:34px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
@@ -85,7 +86,7 @@ h2{font-size:clamp(38px,5.6vw,72px);font-weight:900;letter-spacing:-.035em;line-
 /* experience */
 .track{position:relative;margin-top:54px;overflow-x:auto;scrollbar-width:none;padding:10px 4px 6px}
 .track::-webkit-scrollbar{display:none}
-.track .in{position:relative;min-width:760px;display:grid;grid-template-columns:repeat(7,1fr);align-items:start}
+.track .in{position:relative;min-width:840px;display:grid;grid-template-columns:repeat(7,1fr);align-items:start}
 .track .beam{position:absolute;left:7%;right:7%;top:38px;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(167,123,255,.15),rgba(167,123,255,.6),rgba(167,123,255,.15))}
 .track .beam::after{content:"";position:absolute;top:-3px;height:9px;width:120px;border-radius:9px;background:radial-gradient(closest-side,#fff,rgba(167,123,255,.8),transparent);animation:run 3.5s linear infinite}
 @keyframes run{from{left:-10%}to{left:100%}}
@@ -109,6 +110,17 @@ h2{font-size:clamp(38px,5.6vw,72px);font-weight:900;letter-spacing:-.035em;line-
 .metric{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,rgba(124,77,255,.55),rgba(60,20,150,.45))}
 .metric .big{font-size:clamp(56px,7vw,96px);font-weight:900;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
 .metric p{margin:12px 0 0;color:#ece3ff;font-size:17px}
+.metric .kn{display:grid;gap:10px;margin-top:14px}
+.kb{position:relative;border-radius:16px;padding:14px 16px;background:rgba(13,2,32,.45);overflow:hidden;opacity:0;transform:translateX(16px);animation:kin .55s cubic-bezier(.2,.8,.2,1) var(--d) forwards}
+.kb::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1.5px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#fff 80%,#c6a8ff 88%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3.2s linear infinite}
+.kb::after{content:"";position:absolute;inset:0;border-radius:16px;border:1px solid rgba(255,255,255,.16);pointer-events:none}
+.kb b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.kb span{display:block;margin-top:6px;color:#ece3ff;font-size:14.5px}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+@keyframes kin{to{opacity:1;transform:none}}
+.orb .kp{font-family:var(--mono);font-size:11.5px;color:#fff;background:rgba(124,77,255,.35);border:1px solid rgba(167,123,255,.5);border-radius:99px;padding:3px 9px;white-space:nowrap;transition:background .3s}
+.orb.on .kp{background:#fff;color:#14052e;border-color:#fff}
 .ctrl{display:flex;gap:10px;margin-top:20px}
 .ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer;transition:background .2s}
 .ctrl button:hover{background:rgba(255,255,255,.18)}
@@ -228,6 +240,7 @@ footer a{color:var(--light)}
 @media (hover:none){.peek{display:none}}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
+ .kb{opacity:1;transform:none;animation:none}.kb::before{animation:none}
  .rv,.name .w span,.edu,.roles,.hstats{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
  .track .beam::after,.cue i::after{animation:none}
 }
@@ -237,13 +250,13 @@ footer a{color:var(--light)}
 <canvas id="bg" aria-hidden="true"></canvas><div class="veil"></div>
 
 <header class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="#home"><b>Atif Ayub</b><span>IIT GUWAHATI // CONSUMER TECH</span></a>
+  <a class="brand" href="#home"><b>Atif Ayub</b><span>CURIOSITY, AGENCY &amp; DATA | BUSINESS LEADERSHIP | CONSUMER TECH | FINTECH</span></a>
   <nav class="links" aria-label="Sections"><a href="#home"><i>00</i>Home</a><a href="#education"><i>01</i>Education</a><a href="#experience"><i>02</i>Experience</a><a href="#projects"><i>03</i>Projects</a><a href="#contact"><i>04</i>Contact</a></nav>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 </div></header>
 <div class="drawer" id="drawer" aria-hidden="true">
   <button class="burger x" id="close" aria-label="Close menu">✕</button>
-  <div class="tag">00 // Navigation</div>
+  <div class="tag">Navigation</div>
   <a href="#home"><i>00</i>Home</a><a href="#education"><i>01</i>Education</a><a href="#experience"><i>02</i>Experience</a><a href="#projects"><i>03</i>Projects</a><a href="#contact"><i>04</i>Contact</a>
   <div class="ext"><a href="https://www.linkedin.com/in/iamatifayub" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/iamatifayub-hash" target="_blank" rel="noopener">GitHub ↗</a></div>
 </div>
@@ -251,24 +264,24 @@ footer a{color:var(--light)}
 
 <main>
 <section id="home"><div class="wrap">
-  <div class="tag">00 // <b>Home</b></div>
+  <div class="tag"><b>Home</b></div>
   <h1 class="name" aria-label="Atif Ayub"><span class="w"><span>Atif</span></span> <span class="w"><span>Ayub</span></span></h1>
-  <div class="edu">IIT GUWAHATI // CHEMICAL SCIENCE &amp; TECHNOLOGY // B.TECH 2016</div>
+  <div class="edu">B.TECH 2016 | IIT GUWAHATI | CHEMICAL SCIENCE &amp; TECHNOLOGY</div>
   <div class="roles" aria-live="off"><span id="role"></span><span class="cur"></span></div>
   <div class="hstats">
-    <div><b data-n="8" data-suf="+">8+</b><span>years in consumer tech</span></div>
-    <div><b data-n="30" data-pre="$" data-suf="M">$30M</b><span>ARR built at Zomato North East</span></div>
+    <div><b data-n="9" data-suf="+">9+</b><span>years in consumer tech</span></div>
     <div><b data-n="400" data-suf="+">400+</b><span>people led at Navi</span></div>
-    <div><b data-n="21">21</b><span>apps built and live</span></div>
+    <div><b data-n="30" data-pre="$" data-suf="M">$30M</b><span>ARR built at Zomato North East</span></div>
+    <div><b class="word">Multiple</b><span>apps built and live</span></div>
   </div>
 </div>
 <a class="cue" href="#education" aria-label="Scroll to education"><i></i>SCROLL</a>
 </section>
 
 <section id="education"><div class="wrap">
-  <div class="tag rv">01 // <b>Education</b></div>
+  <div class="tag rv">01 | <b>Education</b></div>
   <h2 class="rv">Where I learned</h2>
-  <p class="sub rv">IIT Guwahati engineering, a Lean Six Sigma certification from KPMG, and skills built over 8+ years of running consumer businesses.</p>
+  <p class="sub rv">IIT Guwahati engineering, a Lean Six Sigma Green Belt certification from KPMG, and skills built over 9+ years of running consumer businesses and fintech.</p>
   <div class="ecard acad rv">
     <div class="ehead"><h3>Academic Excellence</h3><span class="badge">Degree &amp; Certification</span></div>
     <div class="acad-row">
@@ -282,25 +295,25 @@ footer a{color:var(--light)}
       <div class="ablock">
         <div class="inst">
           <div class="crest k"><b>KPMG</b></div>
-          <div><h4>Lean Six Sigma</h4><div class="deg">Certification by KPMG</div><div class="sm">Process Improvement &amp; Waste Reduction</div></div>
+          <div><h4>Lean Six Sigma</h4><div class="deg">Green Belt Certification by KPMG</div><div class="sm">Process Improvement &amp; Waste Reduction</div></div>
         </div>
-        <div class="caps"><span class="cap"><b>Certified</b>·KPMG</span><span class="cap"><b>Applied In</b>·Collections, Telesales, Control Tower</span></div>
+        <div class="caps"><span class="cap"><b>Green Belt</b>·KPMG</span><span class="cap"><b>Applied In</b>·Collections, Telesales, Control Tower</span></div>
       </div>
     </div>
   </div>
 
   <div class="skhead rv"><h3>Skills</h3><span class="badge">5 Categories</span></div>
   <div class="skgrid">
-    <div class="skc rv" style="--c1:#a77bff;--c2:#6d3fe0"><div class="ski">◆</div><h4>Strategy</h4><p>Where to play and how to win.</p><ul><li>Business Strategy</li><li>Go-To-Market</li><li>P&amp;L Ownership</li><li>Market Expansion</li><li>Product Strategy</li></ul></div>
-    <div class="skc rv" style="--c1:#d07bff;--c2:#9b3fc8"><div class="ski">●</div><h4>Leadership</h4><p>Building teams that hit targets.</p><ul><li>Team Building 0 → 1</li><li>Hiring &amp; Talent</li><li>Performance Management</li><li>Incentive Design</li><li>Stakeholder Management</li></ul></div>
-    <div class="skc rv" style="--c1:#8b9bff;--c2:#4f46e5"><div class="ski">▲</div><h4>Operations</h4><p>Making work run smoothly at scale.</p><ul><li>Process Design</li><li>Program Management</li><li>Lean Six Sigma</li><li>Vendor Management</li><li>Cost Optimisation</li></ul></div>
-    <div class="skc rv" style="--c1:#c9a8ff;--c2:#7c4dff"><div class="ski">■</div><h4>Data &amp; Growth</h4><p>Finding what users really do.</p><ul><li>Data Analysis</li><li>User Centricity</li><li>Growth Marketing</li><li>Funnel Strategy</li><li>Channel Strategy</li></ul></div>
-    <div class="skc rv" style="--c1:#f0b4ff;--c2:#a43fd8"><div class="ski">✦</div><h4>AI &amp; Building</h4><p>Turning ideas into live products.</p><ul><li>Building With AI</li><li>Prompt Engineering</li><li>Rapid Prototyping</li><li>Shipping Web Apps</li><li>21 Live Apps</li></ul></div>
+    <div class="skc rv" style="--c1:#a77bff;--c2:#6d3fe0"><div class="ski">◆</div><h4>Strategy</h4><p>Where to play and how to win</p><ul><li>Business Strategy</li><li>Go-To-Market</li><li>P&amp;L Ownership</li><li>Market Expansion</li><li>Product Strategy</li></ul></div>
+    <div class="skc rv" style="--c1:#d07bff;--c2:#9b3fc8"><div class="ski">●</div><h4>Leadership</h4><p>Building teams that hit targets</p><ul><li>Team Building 0 → 1</li><li>Hiring &amp; Talent</li><li>Performance Management</li><li>Incentive Design</li><li>Stakeholder Management</li></ul></div>
+    <div class="skc rv" style="--c1:#8b9bff;--c2:#4f46e5"><div class="ski">▲</div><h4>Operations</h4><p>Making work run smoothly at scale</p><ul><li>Process Design</li><li>Program Management</li><li>Lean Six Sigma</li><li>Vendor Management</li><li>Cost Optimisation</li></ul></div>
+    <div class="skc rv" style="--c1:#c9a8ff;--c2:#7c4dff"><div class="ski">■</div><h4>Data &amp; Growth</h4><p>Finding what users really do</p><ul><li>Data Analysis</li><li>User Centricity</li><li>Growth Marketing</li><li>Funnel Strategy</li><li>Channel Strategy</li></ul></div>
+    <div class="skc rv" style="--c1:#f0b4ff;--c2:#a43fd8"><div class="ski">✦</div><h4>AI &amp; Building</h4><p>Turning ideas into live products</p><ul><li>Building With AI</li><li>Prompt Engineering</li><li>Rapid Prototyping</li><li>Shipping Web &amp; Mobile Apps</li></ul></div>
   </div>
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="tag rv">02 // <b>Professional experience</b></div>
+  <div class="tag rv">02 | <b>Professional experience</b></div>
   <h2 class="rv">Where I've built</h2>
   <p class="sub rv">From food delivery and used cars to my own startup and fintech. Building teams, fixing how work flows and growing consumer businesses.</p>
   <div class="track rv" id="track"><div class="in"><div class="beam"></div></div></div>
@@ -312,20 +325,20 @@ footer a{color:var(--light)}
 
 <section id="projects"><div class="wrap">
   <div class="ptop">
-    <div><div class="tag rv">03 // <b>Projects</b></div><h2 class="rv">What I've shipped</h2><p class="sub rv">21 consumer apps, each solving one everyday Indian problem. No sign-up, no ads, and data stays on your phone. Tap a row to see it.</p></div>
+    <div><div class="tag rv">03 | <b>Projects</b></div><h2 class="rv">What I've shipped</h2><p class="sub rv">21 consumer apps, each solving one everyday Indian problem. No sign-up, no ads, and data stays on your phone. Tap a row to see it.</p></div>
     <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
   </div>
   <div class="rows rv" id="rows"></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <div class="tag rv">04 // <b>Contact</b></div>
+  <div class="tag rv">04 | <b>Contact</b></div>
   <div class="big-cta rv">Let's build<br><span>for India.</span></div>
   <p class="sub rv" style="margin-inline:auto">Open to conversations about growth, operations and consumer products.</p>
   <div class="cgrid">
-    <a class="cl rv" href="https://www.linkedin.com/in/iamatifayub" target="_blank" rel="noopener"><small>01 // MESSAGE</small><b>LinkedIn ↗</b><span>The best way to reach me</span></a>
-    <a class="cl rv" href="https://github.com/iamatifayub-hash" target="_blank" rel="noopener"><small>02 // CODE</small><b>GitHub ↗</b><span>Source for all 21 apps</span></a>
-    <a class="cl rv" href="apps/"><small>03 // APPS</small><b>All apps ↗</b><span>One simple list</span></a>
+    <a class="cl rv" href="https://www.linkedin.com/in/iamatifayub" target="_blank" rel="noopener"><small>01 | MESSAGE</small><b>LinkedIn ↗</b><span>The best way to reach me</span></a>
+    <a class="cl rv" href="https://github.com/iamatifayub-hash" target="_blank" rel="noopener"><small>02 | CODE</small><b>GitHub ↗</b><span>Source for all 21 apps</span></a>
+    <a class="cl rv" href="apps/"><small>03 | APPS</small><b>All apps ↗</b><span>One simple list</span></a>
   </div>
 </div></section>
 </main>
@@ -400,13 +413,13 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const 
 secs.forEach(s=>so.observe(s));
 
 /* ---------- reveal + counters ---------- */
-const count=el=>{const n=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(reduce){el.textContent=pre+n+suf;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const count=el=>{const n=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(reduce){el.textContent=pre+n+suf;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200),v=n*(1-Math.pow(1-k,3));el.textContent=pre+(n%1?v.toFixed(1):Math.round(v))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 setTimeout(()=>$$('.hstats [data-n]').forEach(count),900);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));watch();
 
 /* ---------- hero roles typing ---------- */
-(()=>{const R=['Growth Manager @ Navi','Built teams at Zomato & CARS24','Co-founder, Dwelly','Builder of 21 consumer apps'],el=$('#role');
+(()=>{const R=['Multiple Roles @ Navi','Built Collections for Navi from scratch','Built regional businesses at Zomato & CARS24','Failed attempt at creating Dwelly, a full stack property management solution','Curious Learner'],el=$('#role');
  if(reduce){el.textContent=R.join(' · ');return}
  let i=0,j=0,del=false;(function tick(){const w=R[i];el.textContent=w.slice(0,j);if(!del&&j<w.length){j++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1700)}else if(j>0){j--;setTimeout(tick,22)}else{del=false;i=(i+1)%R.length;setTimeout(tick,300)}})();
 })();
@@ -414,31 +427,39 @@ const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));watch();
 /* ---------- experience timeline ---------- */
 const JOBS=[
  {co:'Navi',ic:'N',col:'#7c4dff',role:'Growth Manager, Health Insurance',when:'May 2025 — Now',loc:'Bangalore',y:'2025',
-  pts:['Built the offline telesales team end to end: hiring, daily reviews and better lead allocation.','Designed channel strategy and targeting from data cuts.','Now leading growth strategy and app top-of-funnel.'],m:[60,'~','%','more top-of-funnel from the new channel strategy']},
+  pts:['Built the offline telesales team end to end: hiring, daily performance management and better lead allocation','Designed channel strategy and targeting from data cuts','Now leading growth strategy and app top-of-funnel'],
+  k:[[60,'~','%','Top-of-Funnel Growth'],[50,'~','%','More New Sales in 4 Months']]},
  {co:'Navi',ic:'N',col:'#7c4dff',role:'Head of Control Tower',when:'Oct 2024 — May 2025',loc:'Bangalore',y:'2024',
-  pts:['Built the Control Tower team from 0 to 1 with live tracking across Collections, Video KYC, Customer Experience and Claims.','Designed one review framework to catch problems early across teams.','Ran weekly reviews of 60+ low-performing agencies; contactability rose 12%.'],m:[55,'','%','of low-performing agencies improved target achievement']},
+  pts:['Built the Control Tower team from 0 to 1 with live tracking across Collections, Video KYC, Customer Experience and Claims','Designed one review framework to catch problems early across teams','Ran weekly reviews of 60+ low-performing agencies; contactability rose 12%'],
+  k:[[55,'','%','Agencies Improved Target Achievement'],[12,'+','%','Contactability'],[null,'0 → 1','','Team Built']]},
  {co:'Navi',ic:'N',col:'#7c4dff',role:'Program Manager, Collections',when:'Jan 2024 — Oct 2024',loc:'Bangalore',y:'2024',
-  pts:['Introduced performance and language based case allocation, cutting collection time by ~2.5 days.','Led vendor onboarding and cost work; contactability up 14%.','Built tools with product and tech that cut escalations and kept collections RBI-compliant.'],m:[20,'~','%','lower vendor cost in collections']},
+  pts:['Introduced performance and language based case allocation, cutting collection time by ~2.5 days','Led vendor onboarding and cost work; contactability up 14%','Built tools with product and tech that cut escalations and kept collections RBI-compliant'],
+  k:[[20,'~','%','Vendor Cost Reduction'],[14,'+','%','Telecalling Contactability'],[2.5,'~',' days','Faster Collection Time']]},
  {co:'Navi',ic:'N',col:'#7c4dff',role:'Operations Manager, Collections',when:'Dec 2022 — Jan 2024',loc:'Bangalore',y:'2022',
-  pts:['Led a ~400-member telecollections team; EMI collection efficiency up 32 basis points in 10 months.','Redesigned agent tools and workflows with product and analytics; suspicious cases fell to near zero.','Set up reviews, performance-based allocation and incentives for top performers.','Recognised: Spearhead award (2024) and best ever EMI collection efficiency.'],m:[400,'~','','people in the telecollections team I led']},
+  pts:['Led a ~400-member telecollections team; EMI collection efficiency up 32 basis points in 10 months','Redesigned agent tools and workflows with product and analytics; suspicious cases fell to near zero','Set up reviews, performance-based allocation and incentives for top performers','Recognised: Spearhead award (2024) and best ever EMI collection efficiency'],
+  k:[[400,'~','','Member Team Led'],[32,'+',' bps','EMI Collection Efficiency'],[null,'Best Ever','','EMI Collection Efficiency']]},
  {co:'CARS24',ic:'C',col:'#3d5be0',role:'General Manager, Business',when:'May 2021 — Oct 2022',loc:'Gurgaon',y:'2021',
-  pts:['As Business Head, North East: led a 45+ member team and took the regional P&L to break even.','As GM, New Initiatives: grew revenue through partnerships and zero-cost channels in metro cities.','Recognised for the best input metrics in the Tier 2 group for 6 months.'],m:[3,'','%','bottom-line growth in 4 months from new channels']},
+  pts:['As Business Head, North East: led a 45+ member team and took the regional P&L to break even','As GM, New Initiatives: grew revenue through partnerships and zero-cost channels in metro cities','Recognised for the best input metrics in the Tier 2 group for 6 months'],
+  k:[[45,'','+','Member Team Led'],[null,'Break-even','','Regional P&L'],[3,'','%','Bottom-Line Growth in 4 Months']]},
  {co:'Dwelly',ic:'D',col:'#2f9e7a',role:'Co-founder and Head of Supply',when:'Nov 2019 — May 2021',loc:'Guwahati',y:'2019',
-  pts:['Co-founded a property management partner that maintained, managed and maximised returns on homes for their owners.','Built supply and owner relationships from scratch.'],m:[110,'','','homes managed at peak in Guwahati']},
+  pts:['Co-founded a property management partner that maintained, managed and maximised returns on homes for their owners','Built supply and owner relationships from scratch'],
+  k:[[110,'','','Homes Managed at Peak'],[null,'0 → 1','','Company Built']]},
  {co:'Zomato',ic:'Z',col:'#d0344f',role:'Cluster Business Head, North East',when:'Jul 2018 — Nov 2019',loc:'Guwahati',y:'2018',
-  pts:['Launched and scaled online ordering to 11 cities in the North East within a year.','Led marketing, partnerships and sales strategy with a 70+ member team.'],m:[30,'$','M','ARR built across the North East']}
+  pts:['Launched and scaled online ordering to 11 cities in the North East within a year','Led marketing, partnerships and sales strategy with a 70+ member team'],
+  k:[[30,'$','M','ARR Revenue'],[11,'','','Cities Launched in 1 Year'],[70,'','+','Member Team Led']]}
 ];
+const kv=k=>k[0]===null?k[1]:k[1]+k[0]+k[2];
 const tin=$('#track .in');
-tin.insertAdjacentHTML('beforeend',JOBS.map((j,i)=>`<button class="orb" data-i="${i}" aria-label="${esc(j.co+', '+j.role)}"><span class="o"><em style="background:${j.col}">${j.ic}</em></span><span class="d"><b>${esc(j.co)}</b>${j.y}</span></button>`).join(''));
+tin.insertAdjacentHTML('beforeend',JOBS.map((j,i)=>`<button class="orb" data-i="${i}" aria-label="${esc(j.co+', '+j.role)}"><span class="o"><em style="background:${j.col}">${j.ic}</em></span><span class="d"><b>${esc(j.co)}</b>${j.y}</span><span class="kp">${esc(kv(j.k[0]))}</span></button>`).join(''));
 let cur=0,timer=null;
 function show(i,first){
   cur=(i+JOBS.length)%JOBS.length;const j=JOBS[cur];
   $$('.orb').forEach(o=>o.classList.toggle('on',+o.dataset.i===cur));
   const pc=$('#pc'),pm=$('#pm');
   const paint=()=>{
-    pc.innerHTML=`<div class="when">${esc(j.when)} // ${esc(j.loc)}</div><h3>${esc(j.role)}</h3><div class="co">${esc(j.co)}</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
-    pm.innerHTML=`<div><div class="tag" style="color:#ece3ff">Key number</div><div class="big" data-n="${j.m[0]}" data-pre="${j.m[1]}" data-suf="${j.m[2]}">${j.m[1]}0${j.m[2]}</div><p>${esc(j.m[3])}</p></div><div class="ctrl"><button id="prev" aria-label="Previous role">←</button><button id="next" aria-label="Next role">→</button><span>${String(cur+1).padStart(2,'0')} / ${String(JOBS.length).padStart(2,'0')}</span></div>`;
-    count(pm.querySelector('.big'));
+    pc.innerHTML=`<div class="when">${esc(j.when)} | ${esc(j.loc)}</div><h3>${esc(j.role)}</h3><div class="co">${esc(j.co)}</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
+    pm.innerHTML=`<div class="tag" style="color:#ece3ff">Key Numbers</div><div class="kn">${j.k.map((k,x)=>`<div class="kb" style="--d:${x*120}ms"><b ${k[0]===null?'':`data-n="${k[0]}" data-pre="${k[1]}" data-suf="${k[2]}"`}>${esc(kv(k))}</b><span>${esc(k[3])}</span></div>`).join('')}</div><div class="ctrl"><button id="prev" aria-label="Previous role">←</button><button id="next" aria-label="Next role">→</button><span>${String(cur+1).padStart(2,'0')} / ${String(JOBS.length).padStart(2,'0')}</span></div>`;
+    pm.querySelectorAll('[data-n]').forEach(count);
     $('#prev').onclick=()=>{show(cur-1);stopAuto()};$('#next').onclick=()=>{show(cur+1);stopAuto()};
     pc.classList.remove('swap');pm.classList.remove('swap');
   };
