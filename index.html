@@ -144,6 +144,7 @@ h2{font-size:clamp(34px,4.8vw,60px);font-weight:900;letter-spacing:-.03em;line-h
 .tile h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
 .tile p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45}
 .tile .go{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:#fff}
+.tile.soon{cursor:default}.tile.soon .go{color:var(--acc);font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}.tile.soon:hover{transform:none}
 @keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .row{border-bottom:1px solid var(--line)}
 .rh{position:relative;overflow:hidden;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 120px 40px;align-items:center;gap:18px;padding:22px 8px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .3s,padding .3s}
@@ -408,7 +409,7 @@ footer a{color:var(--light)}
 
 <section id="projects"><div class="wrap">
   <div class="ptop">
-    <div><div class="tag rv"><b>Projects</b></div><h2 class="rv">What I've shipped</h2><p class="sub rv">I have built 21 apps that each solve one everyday Indian problem, with no sign-up, no ads and your data staying on your phone</p></div>
+    <div><div class="tag rv"><b>Projects</b></div><h2 class="rv">What I'm building</h2><p class="sub rv">I am building 9 apps that each solve one everyday problem, from money and insurance to dating, travel, jobs and food</p></div>
     <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
   </div>
   <div class="tiles" id="rows"></div>
@@ -564,54 +565,21 @@ $('#experience').addEventListener('pointerenter',stopAuto);
 
 /* ---------- projects accordion ---------- */
 const P=[
-['Health Policy Ka Sach','Money','health-policy-ka-sach/','Upload a health insurance policy and see the hidden catches in simple words',
- 'Most people buy health insurance without reading the 40-page policy, and find the catches only when a claim is cut. Upload the policy PDF and the app reads it on your phone. It finds room-rent limits, co-pay, waiting periods, disease caps and exclusions. Each catch is explained in plain words and marked by how serious it is. It comes from my own work in insurance at Navi.'],
-['Gold Bill Check','Money','gold-bill-check/','Check a gold jewellery bill: fair price, markup and old-gold value',
- 'Jewellery bills mix gold rate, making charges, wastage and GST, so overcharging is easy to hide. Enter the weight, purity and the numbers on your bill. The app works out what a fair price would be and shows any extra markup in rupees. It also tells you roughly what your old gold should fetch in exchange. I built it as my own idea, for a purchase almost every Indian family makes.'],
-['Salary Slip Explained','Money','salary-slip-explained/','Every payslip deduction explained, plus tax you could save',
- 'Many people do not know what PF, TDS, professional tax or HRA on their payslip mean. Type in the numbers from your slip. The app explains each line in one simple sentence. It then points out tax you could still save, like HRA or 80C. It turns a confusing slip into a clear picture of your money.'],
-['Old vs New Tax Regime','Money','old-vs-new-tax-regime/','Which tax regime saves you more, in rupees',
- 'Every year salaried people must choose between the old and new tax regimes, and most guess. Enter your salary, rent and investments. The app calculates tax under both regimes for FY 2025-26, including the latest slabs and rebate. It shows the saving in rupees and a checklist of documents to keep ready. One clear answer instead of a confusing spreadsheet.'],
-['Red Flag Detector','Love','red-flag-detector/','Upload a chat or screenshots and see 10 relationship traits, with proof',
- 'People often ask friends to read their chats and say whether someone is a red flag. Upload a WhatsApp chat export or screenshots. The app reads them on your phone, even the screenshots, and scores 10 traits like reply speed, effort and who starts conversations. Each score shows the actual messages as proof. Nothing is uploaded anywhere.'],
-['Kundli Milan Score','Love','kundli-milan-score/','Guna milan score, mangal dosha check and a plain summary',
- 'Kundli matching is a big step in many Indian marriages, but most tools are full of jargon or ads. Enter both birth dates, times and cities. The app calculates the moon positions and the 36-point Ashtakoota score, plus a Mangal dosha check. Each of the 8 parts is explained in one simple line. It is presented as tradition, not science.'],
-['Date Night Planner','Love','date-night-planner/','Give a budget and a vibe; get a plan with a backup ready',
- 'Planning a date often ends in endless scrolling and a last-minute choice. Pick your city, budget and the mood you want. The app suggests a plan with a main choice and a backup, so a full restaurant does not ruin the evening. It gives quick links to book. It saves the back-and-forth and makes the evening feel planned.'],
-['Shagun Hisaab','Home','shagun-hisaab/','Track shagun given and received at every function',
- 'Indian families give and receive shagun at weddings and functions, and nobody remembers who gave what. Add each event, the family and the amount. The app keeps a clean record on your phone and shows totals by family. When you are invited back, it suggests a fair amount to give. It is a small habit that saves awkward moments.'],
-['House Help Tracker','Home','house-help-tracker/','Track attendance, leaves and pay for your maid or cook',
- 'Millions of homes track their maid or cook on paper or from memory, which leads to pay disputes. Mark each day on a calendar, or just say "aaj Sunita nahi aayi" in Hinglish. The app counts leaves and extra days and works out the month’s pay. Everything stays on your phone. It makes pay day simple and fair for both sides.'],
-['Baby Name Finder','Home','baby-name-finder/','Names by nakshatra letter, meaning and numerology',
- 'Choosing a baby name often involves the nakshatra letter, the meaning, numerology and how it sounds with the surname. Enter the birth details or pick a starting letter. The app finds the nakshatra syllables and suggests names with their meanings and number. It also checks how each name sounds with your surname. Families can shortlist together in minutes.'],
-['Festival Party Planner','Home','festival-party-planner/','Festival, guest count and vrat guests in; menu and lists out',
- 'Hosting a festival means planning food, shopping and puja items for many guests, some of whom are fasting. Pick the festival and the number of guests, including those doing vrat. The app builds a menu, a shopping list with quantities and a puja samagri list. Vrat guests get suitable dishes. One screen replaces a long, messy list.'],
-['My Daily Rashifal','Faith','my-daily-rashifal/','A short daily rashifal from your own birth chart, read aloud',
- 'Most horoscopes are the same for everyone with your sign. Enter your birth details once. The app works out your moon sign and today’s moon position, and writes a short reading for you. It can read it aloud in Hindi or English. It is meant as a gentle daily habit, not a prediction.'],
-['Shubh Muhurat Finder','Faith','shubh-muhurat-finder/','Best dates for a car, griha pravesh and more',
- 'Families often call a pandit just to ask for a good date to buy a car or move into a new home. Pick the event and the month. The app checks the panchang for each day: tithi, nakshatra, Rahu kaal and seasons to avoid. It lists the best dates with simple reasons. Good for a first shortlist before you confirm with your pandit.'],
-['Vrat Food Guide','Faith','vrat-food-guide/','Pick the fast and see what you can eat, with simple recipes',
- 'Rules for Navratri, Ekadashi, Sawan or Roza are different, and people often are not sure what is allowed. Pick the fast. The app shows what you can and cannot eat, in clear lists. It adds simple recipes and quick links to order the ingredients. It helps first-timers and busy families eat right during fasts.'],
-['Pilgrimage Planner','Faith','pilgrimage-planner/','Char Dham, Vaishno Devi, Tirupati and more, planned simply',
- 'A yatra needs the right month, registrations, darshan bookings and a packing list, spread across many websites. Pick one of 9 yatras and your month. The app shows if it is a good time, what to book with official links, a day-by-day plan and what to pack. It also warns about weather and closures. Elders in the family can plan with confidence.'],
-['Train Connection Check','Travel','train-connection-check/','Will a late train still make your connection?',
- 'Indian trains run late, and people worry about missing the next train or flight. Enter your arrival time, the delay and your next departure. The app tells you clearly if you will make it, how much buffer you have and what to do if not. It suggests options like other trains or a refund. It turns panic into a clear plan.'],
-['Tatkal Booking Planner','Travel','tatkal-booking-planner/','Exact Tatkal time, live countdown and a booking checklist',
- 'Tatkal seats go in the first minute, and many people miss them because they are not ready. Enter your journey date and class. The app shows the exact minute booking opens, with a live countdown. It gives a minute-by-minute checklist and which quota to try next if seats run out. Being prepared makes the difference.'],
-['Weekend Trip Finder','Travel','weekend-trip-finder/','Trips within 300 km of your city, with a day plan',
- 'Every Friday the same question comes up: where should we go this weekend? Pick your city, budget and the kind of place you like. The app suggests trips within driving distance that suit the current month. Each comes with a two-day plan and a rough cost. Less searching, more travelling.'],
-['Interview Practice (Hinglish)','Career','interview-practice/','Mock interviews with simple feedback in Hinglish',
- 'Many job seekers in India feel more comfortable preparing in Hinglish. Pick a role: bank PO, MBA, startup or fresher. The app asks real questions, and you answer by typing or speaking. It gives quick feedback on length, structure, examples and numbers, in simple Hinglish. It is a safe place to practise before the real interview.'],
-['Resume to Website','Career','resume-to-website/','Turn a resume into a simple personal website',
- 'A personal website helps you stand out, but most people do not know how to build one. Paste your resume text and pick a colour. The app turns it into a clean one-page website with a live preview. Download it and put it online for free with the steps shown. No coding needed.'],
-['NCERT Doubt Solver','Career','ncert-doubt-solver/','Snap or type an NCERT question and get the method step by step',
- 'Students often get stuck on homework when no one at home can help. Type the question or take a photo of the page. The app finds the subject and chapter and shows the method step by step in English or Hinglish. A button then asks Claude for the full answer, explained like a patient tutor. It teaches the method, not just the answer.']
+['Tara AI','Astrology','','Your birth chart worked out with real math, plus an AI chat for daily guidance'],
+['Compoundly','Money','','Screen mutual funds and see how your SIP could grow over time'],
+['Red Flag Radar','Love','red-flag-detector/','Spot red flags in chats from WhatsApp, Shaadi.com, Bumble and more'],
+['Bima Decoder','Money','health-policy-ka-sach/','Pick your health policy by name or upload it, and see the catches in simple words'],
+['Plan My Date','Love','date-night-planner/','Give a budget and a mood, and get a date plan with a backup ready'],
+['Nikal Chalo','Travel','weekend-trip-finder/','Short trips from your city with a day by day plan and a rough cost'],
+['Folio Forge','Career','resume-to-website/','Turn your resume into a live personal website on GitHub, automatically'],
+['Open Role','Career','','Find job openings that match your skills'],
+['Food By Mood','Food','','Tell it your mood and it picks a dish and a restaurant you will love']
 ];
-const CATS=['All','Money','Love','Home','Faith','Travel','Career'];let cat='All';
+const CATS=['All','Money','Love','Career','Travel','Astrology','Food'];let cat='All';
 $('#filters').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 const slug=p=>p[2].replace('/','');
 function rows(){
-  $('#rows').innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map((p,i)=>`<a class="tile" href="${p[2]}" style="--d:${Math.min(i,12)*35}ms"><span class="c">${p[1]}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><span class="go">Open app ↗</span></a>`).join('');
+  $('#rows').innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map((p,i)=>(p[2]?`<a class="tile" href="${p[2]}"`:`<div class="tile soon"`)+` style="--d:${Math.min(i,12)*35}ms"><span class="c">${p[1]}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><span class="go">${p[2]?'Open app ↗':'Coming soon'}</span>`+(p[2]?'</a>':'</div>')).join('');
 }
 rows();
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()});
