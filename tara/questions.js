@@ -87,6 +87,14 @@ function ranges(months,flags){
  return out.map(r=>r.s===r.e?fmt(months[r.s].d):fmt(months[r.s].d)+X().to+fmt(months[r.e].d));
 }
 const CUT=[64,55,45,36,0];
+/* what kind of answer fits the question */
+const NEG=new Set(['will-i-get-divorced','will-ai-affect-my-job','will-i-lose-my-job','will-office-politics-trouble-me','will-i-lose-money-in-the-coming-months','will-my-business-partner-cheat-me-with-money','will-i-have-a-surgery-soon','will-my-old-health-problem-come-back','will-i-face-any-legal-trouble','will-layoffs-affect-me']);
+const SNEG=new Set(['should-i-end-my-relationship','should-i-close-my-business']);
+function qtype(q){const id=q[0],t=q[2];
+ if(id==='is-sade-sati-affecting-me')return'sade';if(['will-i-have-a-love-marriage-or-arranged-marriage','is-coaching-or-self-study-better-for-me','will-i-live-with-my-family-or-separately'].includes(id))return'choice';if(id==='am-i-going-through-a-bad-phase')return'phase';
+ if(['does-my-partner-really-love-me','is-my-partner-being-loyal-to-me','are-my-friends-loyal-to-me','is-this-person-right-for-me'].includes(id))return'bond';if(NEG.has(id))return'neg';if(SNEG.has(id))return'shouldNeg';
+ if(/^Should /.test(t))return'should';if(/^When /.test(t))return'when';if(/^How /.test(t))return'how';if(/^Why /.test(t))return'why';
+ return'yn'}
 const grade=v=>{const i=CUT.findIndex(c=>v>=c);return[i,...X().GR[i]]};
 function helps(c,p,H){
  const rules=p==='Rahu'||p==='Ketu'?[]:c.lordOf(p),x=c.pl[p];
@@ -114,7 +122,14 @@ function answer(c,qid,from){
  why.push(H.includes(j)||[5,7,9].some(a=>((j+a-2)%12)+1===H[0])?W.jupYes:W.jupNo(W.KID[j]));
  if(H.includes(sa))why.push(W.satHere);
  if([12,1,2].includes(fromSign(P.months[0].Saturn,c.pl.Moon.sign)))why.push(W.sadeWhy);
- const out={q:text,cat,gi:g[0],grade:g[1],line:g[2],trend,score:Math.round(avg),months:P.months.map((m,i)=>({d:m.d,v:Math.round(abs[i])})),good,care,why,tip,houses:H.map(h=>[h,W.HOUSE[h]]),period:pi};
+ const ty=qtype(q),V=W.V;let head,sub;
+ if(ty==='when'){head=good.length?V.whenH(good[0]):V.whenNone;sub=V.when[g[0]]}
+ else if(ty==='sade'){const r=fromSign(P.months[0].Saturn,c.pl.Moon.sign),ph=r===12?1:r===1?2:r===2?3:0;head=ph?V.sadeYes(W.u.sadePh[ph]):V.sadeNo;sub=ph?V.sadeYesL:V.sadeNoL}
+ else if(ty==='phase'&&pi){[head,sub]=V.phase[pi.L]}
+ else if(ty==='choice'){[head,sub]=V.choice[id][g[0]<2?0:g[0]===2?1:2]}
+ else [head,sub]=V[ty==='phase'?'yn':ty][g[0]];
+ const n3=abs.slice(0,3).reduce((x,y)=>x+y,0)/3,tL=n3>=60&&avg>=45?'good':n3>=44?'normal':'testing';
+ const out={q:text,cat,ty,gi:g[0],scale:g[1],grade:head,line:sub,topicNow:W.topicNow(cat,tL),tL,trend,score:Math.round(avg),months:P.months.map((m,i)=>({d:m.d,v:Math.round(abs[i])})),good,care,why,tip,houses:H.map(h=>[h,W.HOUSE[h]]),period:pi};
  if(flags&&flags.kind)return nature(c,out,flags.kind);
  return out;
 }

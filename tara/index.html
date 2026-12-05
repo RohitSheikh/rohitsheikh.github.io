@@ -29,6 +29,7 @@ h1 span,.gold{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-b
 .rbar{display:flex;align-items:center;gap:12px}
 @media(max-width:560px){.bar{flex-wrap:wrap}.rbar{width:100%;justify-content:space-between;order:-1}.lang button{padding:6px 9px}}
 html[lang=hi] h4{letter-spacing:0;font-size:13.5px}
+.scaleh{display:block;color:var(--muted);font-size:12.5px;margin:14px 0 6px}.lg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.lg i.g{background:linear-gradient(var(--acc),var(--acc2))}.lg i.n{background:rgba(255,255,255,.18)}.lg i.s{background:rgba(255,143,158,.55)}.scaleh+.grades{margin-top:0}
 .start{text-align:center}.start .lede{margin-left:auto;margin-right:auto}.start .trust,.start .saved{justify-content:center}
 .form label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .form input[type=text],.form input[type=date],.form input[type=time],.form input[type=number]{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:15.5px Ubuntu;background:rgba(0,0,0,.18);color:#fff;outline:none;color-scheme:dark}
@@ -214,7 +215,7 @@ function matchQ(text){
  return sc.filter(x=>x[1]>.6).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 }
 const GCLS=['g5','g4','g3','g2','g1'];
-function periodCard(pi){if(!pi)return '';const u=U();return `<div class="tip pcard"><b>${u.timeNow}${u.L[pi.L]}</b><br>${esc(pi.line)}${SEP()}${esc(pi.after)}</div>`}
+function periodCard(pi){if(!pi)return '';const u=U();return `<div class="tip pcard"><b>${u.nowLine[pi.L]}</b><br>${esc(pi.line)}${SEP()}${esc(pi.after)}</div>`}
 function qList(qid){
  const words=QSEARCH.trim().toLowerCase().split(/\s+/).filter(Boolean);
  let qs=words.length?(()=>{const exact=TaraQ.Q.filter(x=>words.every(w=>QT(x).toLowerCase().includes(w)));return exact.length?exact:matchQ(QSEARCH).slice(0,12)})():TaraQ.Q.filter(x=>x[1]===CAT);
@@ -228,11 +229,12 @@ function askPage(qid){
  if(q){const a=TaraQ.answer(CH,qid,new Date());
   const alts=ASKED?matchQ(ASKED).filter(x=>x[0]!==qid).slice(0,3):[];
   right=`${ASKED?`<div class="asked"><small>${u.youAsked}</small><b>“${esc(ASKED)}”</b><small>${u.closest}</small></div>`:''}<div class="q">${esc(a.q)}</div><h2 class="gold">${esc(a.grade)}</h2><div class="gline">${esc(a.line)}</div>
-${a.nat?'':`<div class="grades">${[4,3,2,1,0].map(i=>`<span class="${i===a.gi?'on '+GCLS[i]:''}">${X().GR[i][0]}</span>`).join('')}</div>
-<h4 style="margin-top:16px">${u.monthH}</h4><div class="tl">${a.months.map(m=>`<i class="${m.v<40?'bad':m.v<55?'lo':''}" style="height:${Math.max(6,m.v)}%" title="${fmt(m.d)}"></i>`).join('')}</div><div class="tlx"><span>${fmt(a.months[0].d)}</span><span>${fmt(a.months[12].d)}</span><span>${fmt(a.months[23].d)}</span></div>
-<p class="note" style="margin-top:6px">${u.barsNote} ${esc(a.trend)}</p>
+${a.nat?'':`<small class="scaleh">${u.scaleH}</small><div class="grades">${[4,3,2,1,0].map(i=>`<span class="${i===a.gi?'on '+GCLS[i]:''}">${X().GR[i][0]}</span>`).join('')}</div>
+<h4 style="margin-top:16px">${u.monthH}</h4><div class="tl">${(()=>{const vs=a.months.map(m=>m.v),lo=Math.min(...vs),sp=Math.max(Math.max(...vs)-lo,12);return a.months.map(m=>`<i class="${m.v<40?'bad':m.v<55?'lo':''}" style="height:${Math.round(15+(m.v-lo)/sp*85)}%" title="${fmt(m.d)}"></i>`).join('')})()}</div><div class="tlx"><span>${fmt(a.months[0].d)}</span><span>${fmt(a.months[12].d)}</span><span>${fmt(a.months[23].d)}</span></div>
+<div class="lg"><span><i class="g"></i>${u.lgGood}</span><span><i class="n"></i>${u.lgNorm}</span><span><i class="s"></i>${u.lgSlow}</span></div>
+<p class="note" style="margin-top:6px">${u.graphNote}. ${esc(a.trend)}</p>
 <div class="win"><div><small>${u.best}</small><b>${a.good.join('<br>')||u.bestNone}</b></div><div><small>${u.slow}</small><b>${a.care.join('<br>')||u.slowNone}</b></div></div>`}
-${periodCard(a.period)}
+${a.period?`<div class="tip pcard"><b>${esc(a.topicNow)}</b><br>${u.lifeNow}${esc(a.period.line)}${SEP()}${esc(a.period.after)}</div>`:''}
 <h4 style="margin-top:18px">${u.whyH}</h4><ul class="why">${a.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
 ${a.tip?`<div class="tip"><b>${u.doH}</b><br>${esc(a.tip)}</div>`:''}
 ${alts.length?`<h4 style="margin-top:18px">${u.mean}</h4><div class="qs">${alts.map(x=>`<a href="#/ask/${x[0]}" data-keep>${esc(QT(x))}<span>→</span></a>`).join('')}</div>`:''}
@@ -262,7 +264,7 @@ function yearsPage(){
  {const last=ads[ads.length-1];let nx=null;for(const md of c.dasha)for(const ad of md.sub)if(!nx&&last&&ad.start>=last[1].end)nx=[md.lord,ad];if(nx)ads.push(nx)}
  return tabs('years')+`<div class="grid2"><div class="card sec"><h4>${u.periodsH}</h4><p class="note" style="margin-top:0">${u.periodsNote}</p>
 <div class="dl">${ads.map(([ml,ad])=>`<div class="${ad.start<=from&&from<ad.end?'now':''}"><span>${fmt(ad.start)}</span><b>${PN(ml)} · ${PN(ad.lord)}</b><span>${u.till} ${fmt(ad.end)}</span></div>`).join('')}</div>
-${(()=>{const pi=TaraQ.periodInfo(c,from);return pi?`<div class="tip"><b>${u.timeNow}${u.L[pi.L]}</b><br>${esc(pi.line)}${SEP()}${esc(pi.after)}<br><br>${esc(pi.md)}<br>${esc(pi.ad)}</div>`:''})()}</div>
+${(()=>{const pi=TaraQ.periodInfo(c,from);return pi?`<div class="tip"><b>${u.nowLine[pi.L]}</b><br>${esc(pi.line)}${SEP()}${esc(pi.after)}<br><br>${esc(pi.md)}<br>${esc(pi.ad)}</div>`:''})()}</div>
 <div class="card sec"><h4>${u.movesH}</h4><p class="note" style="margin-top:0">${u.movesNote(c.noTime)}</p>
 <div class="dl mv">${['Jupiter','Saturn','Rahu'].map(p=>tr[p].map(x=>row(p,x)).join('')).join('')}</div>
 <div class="tip"><b>${u.sadeH}</b><br>${sadeIdx(c,from)?u.sadeYes(u.sadePh[sadeIdx(c,from)]):u.sadeNo}</div>
