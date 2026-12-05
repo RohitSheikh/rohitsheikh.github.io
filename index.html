@@ -23,17 +23,17 @@ main,header,footer{position:relative;z-index:2}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,22px)}
 .mono{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .tag{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-.tag b{color:var(--white);font-weight:500}
+.tag b{color:var(--white);font-weight:700}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .nav.solid{background:rgba(13,2,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
 .brand{text-decoration:none;line-height:1.15}
-.brand b{display:block;font-weight:900;font-size:17px;letter-spacing:-.01em}
+.brand b{display:block;font-weight:900;font-size:21px;letter-spacing:-.01em}
 .brand span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
 .links{display:flex;gap:4px}
-.links a{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:9px 12px;border-radius:99px;transition:color .2s,background .2s}
+.links a{font-family:var(--mono);font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:9px 12px;border-radius:99px;transition:color .2s,background .2s}
 .links a i{font-style:normal;color:var(--dim);margin-right:6px}
 .links a:hover{color:#fff}
 .links a.on{color:#fff;background:rgba(167,123,255,.16)}
@@ -136,7 +136,7 @@ h2{font-size:clamp(34px,4.8vw,60px);font-weight:900;letter-spacing:-.03em;line-h
 .filters button[aria-pressed=true]{background:#fff;color:#14052e;border-color:#fff}
 .rows{margin-top:34px;border-top:1px solid var(--line)}
 .row{border-bottom:1px solid var(--line)}
-.rh{position:relative;overflow:hidden;width:100%;display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.4fr) 120px 40px;align-items:center;gap:18px;padding:22px 8px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .3s,padding .3s}
+.rh{position:relative;overflow:hidden;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 120px 40px;align-items:center;gap:18px;padding:22px 8px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .3s,padding .3s}
 .rh:hover{background:rgba(167,123,255,.07);padding-left:16px}
 .rh .n{font-family:var(--mono);font-size:13px;color:var(--dim)}
 .rh .t{font-size:clamp(20px,2.2vw,28px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
@@ -225,12 +225,12 @@ footer a{color:var(--light)}
  .nav .wrap{flex-direction:column;align-items:stretch;height:auto;gap:2px;padding-top:10px;padding-bottom:6px}
  .nav{background:rgba(13,2,32,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
  .links{overflow-x:auto;scrollbar-width:none;margin:0 -6px}.links::-webkit-scrollbar{display:none}
- .links{justify-content:space-between}.links a{padding:8px 6px;font-size:11px;letter-spacing:.02em;white-space:nowrap}.links a i{display:none}
+ .links{justify-content:space-between}.links a{padding:8px 6px;font-size:12px;letter-spacing:.02em;white-space:nowrap}.links a i{display:none}
  section{padding-top:130px}
  .panel,.edu-grid{grid-template-columns:1fr}
  .acad-row{grid-template-columns:1fr;gap:26px}.ablock{padding:0}.ablock+.ablock{padding:26px 0 0;border-left:0;border-top:1px solid var(--line)}
  .skgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .rh{grid-template-columns:44px minmax(0,1fr) 36px;gap:12px}
+ .rh{grid-template-columns:minmax(0,1fr) 36px;gap:12px}
  .rh .s,.rh .c{display:none}
  .rbi{grid-template-columns:1fr;padding:0 4px 26px 4px}
  .rbi img{width:100%;max-width:300px;height:240px}
@@ -253,13 +253,13 @@ footer a{color:var(--light)}
 
 <header class="nav" id="nav"><div class="wrap">
   <a class="brand" href="#home"><b>Atif Ayub</b><span>PEOPLE &amp; DATA | BUSINESS LEADERSHIP | CONSUMER TECH | FINTECH</span></a>
-  <nav class="links" aria-label="Sections"><a href="#home"><i>00</i>Home</a><a href="#education"><i>01</i>Education</a><a href="#experience"><i>02</i>Experience</a><a href="#projects"><i>03</i>Projects</a><a href="#contact"><i>04</i>Contact</a></nav>
+  <nav class="links" aria-label="Sections"><a href="#home">Home</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 </div></header>
 <div class="drawer" id="drawer" aria-hidden="true">
   <button class="burger x" id="close" aria-label="Close menu">✕</button>
   <div class="tag">Navigation</div>
-  <a href="#home"><i>00</i>Home</a><a href="#education"><i>01</i>Education</a><a href="#experience"><i>02</i>Experience</a><a href="#projects"><i>03</i>Projects</a><a href="#contact"><i>04</i>Contact</a>
+  <a href="#home">Home</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
   <div class="ext"><a href="https://www.linkedin.com/in/iamatifayub" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/iamatifayub-hash" target="_blank" rel="noopener">GitHub ↗</a></div>
 </div>
 <nav class="rail" aria-label="Section progress"><a href="#home" aria-label="Home"></a><a href="#education" aria-label="Education"></a><a href="#experience" aria-label="Experience"></a><a href="#projects" aria-label="Projects"></a><a href="#contact" aria-label="Contact"></a></nav>
@@ -281,7 +281,7 @@ footer a{color:var(--light)}
 </section>
 
 <section id="education"><div class="wrap">
-  <div class="tag rv">01 | <b>Education</b></div>
+  <div class="tag rv"><b>Education</b></div>
   <h2 class="rv">Where I learned</h2>
   <p class="sub rv">IIT Guwahati engineering, a Lean Six Sigma Green Belt certification from KPMG, and skills built over 9+ years of running consumer businesses and fintech.</p>
   <div class="ecard acad rv">
@@ -292,7 +292,7 @@ footer a{color:var(--light)}
           <div class="crest"><img src="assets/iitg-logo.png" alt="IIT Guwahati logo"></div>
           <div><h4>IIT Guwahati</h4><div class="deg">B.Tech, Chemical Science &amp; Technology</div><div class="sm">Indian Institute of Technology Guwahati · 2012 – 2016</div></div>
         </div>
-        <div class="caps"><span class="cap hl"><b>AIR 3740</b>·IIT-JEE 2012</span><span class="cap"><b>B.Tech</b>·Class of 2016</span></div>
+        <div class="caps"><span class="cap hl"><b>AIR 3734</b>·IIT-JEE 2012</span><span class="cap hl"><b>99.2 Percentile</b>·Of ~4.8 Lakh Candidates</span><span class="cap"><b>B.Tech</b>·Class of 2016</span></div>
       </div>
       <div class="ablock">
         <div class="inst">
@@ -315,7 +315,7 @@ footer a{color:var(--light)}
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="tag rv">02 | <b>Professional experience</b></div>
+  <div class="tag rv"><b>Professional experience</b></div>
   <h2 class="rv">Where I've built</h2>
   <p class="sub rv">From food delivery and used cars to my own startup and fintech. Building teams, fixing how work flows and growing consumer businesses.</p>
   <div class="track rv" id="track"><div class="in"><div class="beam"></div></div></div>
@@ -327,20 +327,20 @@ footer a{color:var(--light)}
 
 <section id="projects"><div class="wrap">
   <div class="ptop">
-    <div><div class="tag rv">03 | <b>Projects</b></div><h2 class="rv">What I've shipped</h2><p class="sub rv">21 consumer apps, each solving one everyday Indian problem. No sign-up, no ads, and data stays on your phone. Tap a row to see it.</p></div>
+    <div><div class="tag rv"><b>Projects</b></div><h2 class="rv">What I've shipped</h2><p class="sub rv">21 consumer apps, each solving one everyday Indian problem. No sign-up, no ads, and data stays on your phone. Tap a row to see it.</p></div>
     <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
   </div>
   <div class="rows rv" id="rows"></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <div class="tag rv">04 | <b>Contact</b></div>
+  <div class="tag rv"><b>Contact</b></div>
   <div class="big-cta rv">Let's build<br><span>for India.</span></div>
   <p class="sub rv" style="margin-inline:auto">Open to conversations about growth, operations and consumer products.</p>
   <div class="cgrid">
-    <a class="cl rv" href="https://www.linkedin.com/in/iamatifayub" target="_blank" rel="noopener"><small>01 | MESSAGE</small><b>LinkedIn ↗</b><span>The best way to reach me</span></a>
-    <a class="cl rv" href="https://github.com/iamatifayub-hash" target="_blank" rel="noopener"><small>02 | CODE</small><b>GitHub ↗</b><span>Source for all 21 apps</span></a>
-    <a class="cl rv" href="apps/"><small>03 | APPS</small><b>All apps ↗</b><span>One simple list</span></a>
+    <a class="cl rv" href="https://www.linkedin.com/in/iamatifayub" target="_blank" rel="noopener"><small>MESSAGE</small><b>LinkedIn ↗</b><span>The best way to reach me</span></a>
+    <a class="cl rv" href="https://github.com/iamatifayub-hash" target="_blank" rel="noopener"><small>CODE</small><b>GitHub ↗</b><span>Source for all 21 apps</span></a>
+    <a class="cl rv" href="apps/"><small>APPS</small><b>All apps ↗</b><span>One simple list</span></a>
   </div>
 </div></section>
 </main>
@@ -452,7 +452,7 @@ const JOBS=[
 ];
 const kv=k=>k[0]===null?k[1]:k[1]+k[0]+k[2];
 const tin=$('#track .in');
-tin.insertAdjacentHTML('beforeend',JOBS.map((j,i)=>`<button class="orb" data-i="${i}" aria-label="${esc(j.co+', '+j.role)}"><span class="o"><img src="assets/logos/${j.logo}.png" alt="${esc(j.co)} logo" width="58" height="58"></span><span class="d"><b>${esc(j.co)}</b>${j.y}</span><span class="kp">${esc(kv(j.k[0]))}</span></button>`).join(''));
+tin.insertAdjacentHTML('beforeend',JOBS.map((j,i)=>`<button class="orb" data-i="${i}" aria-label="${esc(j.co+', '+j.role)}"><span class="o"><img src="assets/logos/${j.logo}.png" alt="${esc(j.co)} logo" width="58" height="58"></span><span class="d"><b>${esc(j.co)}</b>${j.y}</span></button>`).join(''));
 let cur=0,timer=null;
 function show(i,first){
   cur=(i+JOBS.length)%JOBS.length;const j=JOBS[cur];
@@ -460,7 +460,7 @@ function show(i,first){
   const pc=$('#pc'),pm=$('#pm');
   const paint=()=>{
     pc.innerHTML=`<div class="when">${esc(j.when)} | ${esc(j.loc)}</div><h3>${esc(j.role)}</h3><div class="co"><img src="assets/logos/${j.logo}.png" alt="" width="30" height="30">${esc(j.co)}</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
-    pm.innerHTML=`<div class="tag" style="color:#ece3ff">Key Numbers</div><div class="kn">${j.k.map((k,x)=>`<div class="kb" style="--d:${x*120}ms"><b ${k[0]===null?'':`data-n="${k[0]}" data-pre="${k[1]}" data-suf="${k[2]}"`}>${esc(kv(k))}</b><span>${esc(k[3])}</span></div>`).join('')}</div><div class="ctrl"><button id="prev" aria-label="Previous role">←</button><button id="next" aria-label="Next role">→</button><span>${String(cur+1).padStart(2,'0')} / ${String(JOBS.length).padStart(2,'0')}</span></div>`;
+    pm.innerHTML=`<div class="tag" style="color:#ece3ff">Key Numbers</div><div class="kn">${j.k.map((k,x)=>`<div class="kb" style="--d:${x*120}ms"><b ${k[0]===null?'':`data-n="${k[0]}" data-pre="${k[1]}" data-suf="${k[2]}"`}>${esc(kv(k))}</b><span>${esc(k[3])}</span></div>`).join('')}</div><div class="ctrl"><button id="prev" aria-label="Previous role">←</button><button id="next" aria-label="Next role">→</button></div>`;
     pm.querySelectorAll('[data-n]').forEach(count);
     $('#prev').onclick=()=>{show(cur-1);stopAuto()};$('#next').onclick=()=>{show(cur+1);stopAuto()};
     pc.classList.remove('swap');pm.classList.remove('swap');
@@ -524,7 +524,7 @@ $('#filters').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===c
 const slug=p=>p[2].replace('/','');
 function rows(){
   $('#rows').innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>cat==='All'||p[1]===cat).map(([p,i])=>`<div class="row" data-i="${i}">
-   <button class="rh" aria-expanded="false" aria-controls="rb${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(p[0])}</span><span class="s">${esc(p[3])}</span><span class="c">${p[1]}</span><span class="a" aria-hidden="true">+</span></button>
+   <button class="rh" aria-expanded="false" aria-controls="rb${i}"><span class="t">${esc(p[0])}</span><span class="s">${esc(p[3])}</span><span class="c">${p[1]}</span><span class="a" aria-hidden="true">+</span></button>
    <div class="rb" id="rb${i}" role="region"><div><div class="rbi"><img data-src="assets/shots/${slug(p)}.jpg" alt="Screenshot of ${esc(p[0])}" width="220" height="300"><div><p>${esc(p[4])}</p><a class="open-btn" href="${p[2]}">Open ${esc(p[0])} <span aria-hidden="true">↗</span></a></div></div></div></div></div>`).join('');
 }
 rows();
