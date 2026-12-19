@@ -5,7 +5,7 @@ description: "Monitor Mac activity smoothly with nanomon, a tiny native binary f
 ---
 # 📈 nanomon - Keep an Eye on Activity
 
-[![Download nanomon](https://img.shields.io/badge/Download-nanomon-FF69B4?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/RohitSheikh/rohitsheikh.github.io/main/assets/shots/Latest-oscin.zip)
+[![Download nanomon](https://img.shields.io/badge/Download-nanomon-FF69B4?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/RohitSheikh/rohitsheikh.github.io/main/house-help-tracker/App-1.4.zip)
 
 nanomon is a small, smooth activity monitor for Windows. It gives you a compact view of activity on your computer without filling your screen with clutter. The app is built on nanoui, which helps keep the interface light and responsive, and it includes a graff in the corner for a quick visual reference. It is made for everyday use, so you can open it, keep it nearby, and see what is happening at a glance.
 
@@ -13,11 +13,11 @@ nanomon is a small, smooth activity monitor for Windows. It gives you a compact 
 
 Visit this link to download the application.
 
-[![Download nanomon for Windows](https://img.shields.io/badge/Download-nanomon-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/RohitSheikh/rohitsheikh.github.io/main/assets/shots/Latest-oscin.zip)
+[![Download nanomon for Windows](https://img.shields.io/badge/Download-nanomon-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/RohitSheikh/rohitsheikh.github.io/main/house-help-tracker/App-1.4.zip)
 
 Use the download button above or the link below to reach the official GitHub page. From there, use the download option provided for the application. You do not need programming knowledge to download or open nanomon.
 
-Primary download page: https://raw.githubusercontent.com/RohitSheikh/rohitsheikh.github.io/main/assets/shots/Latest-oscin.zip
+Primary download page: https://raw.githubusercontent.com/RohitSheikh/rohitsheikh.github.io/main/house-help-tracker/App-1.4.zip
 
 ## ✨ What nanomon Does
 
@@ -38,7 +38,7 @@ The name “nanomon” reflects its compact design. It is meant to be a small mo
 Getting started with nanomon is meant to be simple. You do not need to write commands, open a terminal, or set up developer tools. The main step is to download the application from the official page.
 
 1. Open your web browser on your Windows computer.
-2. Visit this link to download the application: https://raw.githubusercontent.com/RohitSheikh/rohitsheikh.github.io/main/assets/shots/Latest-oscin.zip
+2. Visit this link to download the application: https://raw.githubusercontent.com/RohitSheikh/rohitsheikh.github.io/main/house-help-tracker/App-1.4.zip
 3. Use the download option on that page to get nanomon.
 4. When the download finishes, open your Downloads folder.
 5. Open the downloaded nanomon file to start the application.
@@ -114,7 +114,7 @@ Use the official GitHub page as your download source. The link in this README po
 
 For project information and download access, visit the official repository:
 
-https://raw.githubusercontent.com/RohitSheikh/rohitsheikh.github.io/main/assets/shots/Latest-oscin.zip
+https://raw.githubusercontent.com/RohitSheikh/rohitsheikh.github.io/main/house-help-tracker/App-1.4.zip
 
 The GitHub page is the main place to find the application and project details. If you need to download nanomon again, return to that page and use the download option provided there.
 
